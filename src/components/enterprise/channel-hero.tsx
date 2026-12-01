@@ -1,5 +1,4 @@
 import { Link } from "@/components/router/link";
-import { HeroScene, type HeroSceneVariant } from "@/components/enterprise/hero-scenes";
 import type { ReactNode } from "react";
 import {
   Activity,
@@ -79,7 +78,6 @@ export function ChannelHero({
 
   return (
     <section className={`ep-channel-hero ep-full-bleed is-${variant}${titleOnly ? " is-title-only" : ""}`} aria-labelledby={titleId}>
-      <div className="ep-channel-hero-grid" aria-hidden="true" />
       <div className="ep-channel-hero-inner">
         <div className="ep-channel-hero-copy">
           <span className="ep-channel-hero-kicker">
@@ -137,18 +135,7 @@ export function ChannelHero({
             ))}
           </ul>
         </div>
-
-        <div className={`ep-channel-hero-stage is-${variant}`} aria-hidden="true">
-          <HeroScene variant={heroSceneByVariant[variant]} />
-        </div>
       </div>
     </section>
   );
 }
-
-const heroSceneByVariant: Record<ChannelHeroVariant, HeroSceneVariant> = {
-  courses: "factory-line",
-  assessment: "inspection",
-  projects: "modular-hoist",
-  employment: "urban-renewal",
-};

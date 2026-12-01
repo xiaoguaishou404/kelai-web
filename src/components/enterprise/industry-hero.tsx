@@ -1,5 +1,4 @@
 import { Link } from "@/components/router/link";
-import { HeroScene } from "@/components/enterprise/hero-scenes";
 
 export function IndustryHero() {
   return (
@@ -13,9 +12,6 @@ export function IndustryHero() {
             <Link className="ep-industry-hero-primary" href="/platform/resources">探索岗位与场景</Link>
             <Link className="ep-industry-hero-secondary" href="/platform/industry/company">了解中建科工</Link>
           </div>
-        </div>
-        <div className="ep-industry-hero-stage" aria-hidden="true">
-          <HeroScene variant="steel-frames" />
         </div>
       </div>
     </section>

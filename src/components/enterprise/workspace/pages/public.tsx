@@ -1,5 +1,4 @@
 import { Link } from "@/components/router/link";
-import { HeroScene } from "@/components/enterprise/hero-scenes";
 import { useState } from "react";
 import {
   Activity,
@@ -244,9 +243,6 @@ export function ResourcesView() {
                 </div>
               ))}
             </div>
-          </div>
-          <div className="ep-resource-hero-stage" aria-hidden="true">
-            <HeroScene variant="site-plan" />
           </div>
         </div>
       </section>

@@ -1,14 +1,4 @@
 
-@media (max-width: 1400px) {
-  .ep .ep-channel-hero-inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .ep .ep-channel-hero-stage {
-    --scale-base: calc(100vw / 1680);
-  }
-}
-
 @media (max-width: 1120px) {
   .ep .ep-channel-hero-inner {
     grid-template-columns: 1fr;
@@ -19,10 +9,6 @@
     max-width: calc(var(--scale-base) * 780);
     padding-top: calc(var(--scale-base) * 54);
     padding-bottom: calc(var(--scale-base) * 50);
-  }
-
-  .ep .ep-channel-hero-stage {
-    display: none;
   }
 
   .ep .ep-channel-hero.is-title-only .ep-channel-hero-copy {

@@ -1,42 +1,18 @@
 
 /* Shared channel hero */
 .ep .ep-channel-hero {
-  --channel-accent: rgb(226 138 61 / 18%);
-  --channel-accent-soft: rgb(255 214 175 / 12%);
   position: relative;
   isolation: isolate;
   margin-block: calc(var(--scale-base) * -24) calc(var(--scale-base) * 28);
   overflow: hidden;
-  background:
-    radial-gradient(circle at 84% 18%, rgb(255 255 255 / 34%), transparent 25%),
-    radial-gradient(circle at 63% 91%, var(--channel-accent), transparent 31%),
-    linear-gradient(108deg, #12496f 0%, #b9c6cf 31%, #f2f3f0 59%, #f2f3f0 82%, #f0f2ee 100%);
-  box-shadow:
-    0 calc(var(--scale-base) * 22) calc(var(--scale-base) * 48) rgb(11 35 56 / 14%),
-    inset 0 calc(var(--scale-base) * 1) 0 rgb(255 255 255 / 30%);
   color: white;
-}
-
-.ep .ep-channel-hero.is-assessment {
-  --channel-accent: rgb(116 179 214 / 20%);
-  --channel-accent-soft: rgb(205 228 244 / 13%);
-}
-
-.ep .ep-channel-hero.is-projects {
-  --channel-accent: rgb(163 199 255 / 17%);
-  --channel-accent-soft: rgb(219 231 255 / 11%);
-}
-
-.ep .ep-channel-hero.is-employment {
-  --channel-accent: rgb(226 138 61 / 16%);
-  --channel-accent-soft: rgb(255 224 194 / 11%);
 }
 
 .ep .ep-channel-hero-inner {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) calc(var(--scale-base) * 790);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   width: 100%;
   max-width: calc(var(--scale-base) * 1440);
@@ -256,15 +232,3 @@
   font-size: calc(var(--scale-base) * 20);
   letter-spacing: 0;
 }
-
-.ep .ep-channel-hero-stage {
-  --scale-base: 1px;
-  position: relative;
-  z-index: 2;
-  align-self: center;
-  width: calc(var(--scale-base) * 790);
-  max-width: 790px;
-  height: calc(var(--scale-base) * 500);
-  margin-left: auto;
-}
-
