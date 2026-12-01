@@ -28,7 +28,7 @@ export function CareerPositionsPanel({ notify }: { notify: (message: string) => 
   return (
     <>
       <div className="ep-catalog-head">
-        <PanelTitle title="岗位管理" description="岗位标准、能力模型、关联资源与审批状态。" />
+        <PanelTitle title="岗位管理" />
         <div className="ep-catalog-head-actions">
           <span>{positions.length} 条</span>
           {!readOnly && (
@@ -118,7 +118,6 @@ export function MajorGroupsPanel({ notify }: { notify: (message: string) => void
     <CatalogPanel<MajorGroup>
       entity="majorGroups"
       title="专业群适配"
-      description="维护专业群与专业、岗位的对应关系。"
       items={state.majorGroups}
       columns={[
         { key: "code", label: "编码" },

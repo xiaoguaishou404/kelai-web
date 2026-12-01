@@ -20,20 +20,15 @@ export interface CatalogColumn<T> {
   render?: (item: T) => ReactNode;
 }
 
-export function PanelTitle({ title, description }: { title: string; description?: string }) {
+export function PanelTitle({ title }: { title: string }) {
   const { pageTitle } = useConsoleAccess();
-  return (
-    <div>
-      {title !== pageTitle && <h3>{title}</h3>}
-      {description && <p>{description}</p>}
-    </div>
-  );
+  if (title === pageTitle) return null;
+  return <h3>{title}</h3>;
 }
 
 export function CatalogPanel<T extends { id: string }>({
   entity,
   title,
-  description,
   items,
   fields,
   columns,
@@ -42,7 +37,6 @@ export function CatalogPanel<T extends { id: string }>({
 }: {
   entity: keyof CatalogEntityMap;
   title: string;
-  description: string;
   items: T[];
   fields: CatalogField<T>[];
   columns: CatalogColumn<T>[];
@@ -79,7 +73,7 @@ export function CatalogPanel<T extends { id: string }>({
   return (
     <section className="ep-catalog-panel">
       <div className="ep-catalog-head">
-        <PanelTitle title={title} description={description} />
+        <PanelTitle title={title} />
         <div className="ep-catalog-head-actions">
           <span>{items.length} 条</span>
           {!readOnly && (

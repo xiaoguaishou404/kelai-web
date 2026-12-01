@@ -26,7 +26,6 @@ export function AbilityCatalogPanel() {
     <CatalogPanel<AbilityPointRecord>
       entity="abilityCatalog"
       title="能力点库"
-      description="岗位、场景和测评统一引用的能力点主数据。"
       items={state.abilityCatalog}
       columns={[
         { key: "code", label: "编码" },
@@ -64,7 +63,6 @@ export function KnowledgeCatalogPanel() {
     <CatalogPanel<KnowledgePoint>
       entity="knowledgeCatalog"
       title="知识点库"
-      description="岗位、场景与课程共享的知识点主数据。"
       items={state.knowledgeCatalog}
       columns={[
         { key: "code", label: "编码" },
@@ -103,7 +101,6 @@ export function MaterialCatalogPanel({ type }: { type: TeachingMaterial["type"] 
     <CatalogPanel<TeachingMaterial>
       entity="teachingMaterials"
       title={heading}
-      description="场景任务和课程章节统一引用的教学素材。"
       items={items}
       columns={[
         { key: "code", label: "编码" },
@@ -141,7 +138,6 @@ export function EvaluationMethodPanel() {
     <CatalogPanel<EvaluationMethodRecord>
       entity="evaluationMethodCatalog"
       title="测评方式"
-      description="笔试、实操、答辩等测评方式的统一配置。"
       items={state.evaluationMethodCatalog}
       columns={[
         { key: "code", label: "编码" },
@@ -181,7 +177,6 @@ export function CodeRulePanel() {
     <CatalogPanel<CodeRule>
       entity="codeRules"
       title="资源编码"
-      description="岗位、场景、课程、能力点等资源的统一编码规则。"
       items={state.codeRules}
       columns={[
         { key: "resourceType", label: "资源类型" },
@@ -209,19 +204,12 @@ export function CodeRulePanel() {
   );
 }
 
-export function TenantPanel({
-  heading = "租户信息",
-  subtitle = "服务院校的基础资料、套餐与有效期。",
-}: {
-  heading?: string;
-  subtitle?: string;
-} = {}) {
+export function TenantPanel({ heading = "租户信息" }: { heading?: string } = {}) {
   const { state } = useWorkspace();
   return (
     <CatalogPanel<School>
       entity="schools"
       title={heading}
-      description={subtitle}
       items={state.schools}
       columns={[
         { key: "name", label: "院校" },
@@ -264,7 +252,6 @@ export function OrganizationPanel() {
       <CatalogPanel<Department>
         entity="departments"
         title="院系"
-        description="校内教学组织。"
         items={state.departments}
         columns={[
           { key: "code", label: "编码" },
@@ -288,7 +275,6 @@ export function OrganizationPanel() {
       <CatalogPanel<SchoolMajor>
         entity="schoolMajors"
         title="专业"
-        description="院系下的专业与培养方向。"
         items={state.schoolMajors}
         columns={[
           { key: "code", label: "编码" },
@@ -316,7 +302,6 @@ export function OrganizationPanel() {
       <CatalogPanel<ClassGroup>
         entity="classGroups"
         title="班级"
-        description="专业下的教学班级与班主任。"
         items={state.classGroups}
         columns={[
           { key: "code", label: "编码" },
@@ -354,7 +339,6 @@ export function StudentPanel() {
     <CatalogPanel<StudentRecord>
       entity="studentRecords"
       title="学生管理"
-      description="学生信息、班级与专业归属。"
       items={state.studentRecords}
       columns={[
         { key: "studentNo", label: "学号" },
@@ -393,7 +377,6 @@ export function TeacherPanel() {
     <CatalogPanel<TeacherRecord>
       entity="teacherRecords"
       title="教职工管理"
-      description="教师、审核人与教务人员。"
       items={state.teacherRecords}
       columns={[
         { key: "teacherNo", label: "工号" },
@@ -432,7 +415,7 @@ export function AuditLogPanel() {
   return (
     <section className="ep-catalog-panel">
       <div className="ep-catalog-head">
-        <PanelTitle title="操作日志" description="资源、审批、证书与教学操作记录。" />
+        <PanelTitle title="操作日志" />
         <div className="ep-catalog-head-actions"><span>{events.length} 条</span></div>
       </div>
       <div className="ep-tablewrap ep-academy-table">

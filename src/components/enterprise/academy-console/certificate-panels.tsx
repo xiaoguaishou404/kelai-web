@@ -50,7 +50,7 @@ export function CertificateLibraryPanel({ notify }: { notify: (message: string) 
   return (
     <>
       <div className="ep-catalog-head">
-        <PanelTitle title="证书库" description="平台、行业、企业与职业技能证书定义。" />
+        <PanelTitle title="证书库" />
         <div className="ep-catalog-head-actions">
           <span>{certificates.length} 条</span>
           {!readOnly && <button className="ep-button" onClick={() => setDraft(blankCertificate())}><Plus size={15} />新建证书</button>}
@@ -161,7 +161,7 @@ export function EnrollmentReviewPanel({ notify }: { notify: (message: string) =>
   return (
     <>
       <div className="ep-catalog-head">
-        <PanelTitle title="证书报名审核" description="审核本校学生报名，平台方负责发证。" />
+        <PanelTitle title="证书报名审核" />
         <div className="ep-catalog-head-actions"><span>{enrollments.length} 条</span></div>
       </div>
       <div className="ep-tablewrap ep-academy-table">

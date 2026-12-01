@@ -27,7 +27,7 @@ export function SceneScenariosPanel({ notify }: { notify: (message: string) => v
   return (
     <>
       <div className="ep-catalog-head">
-        <PanelTitle title="场景管理" description="场景版本、任务链、证据、量规与关联资源。" />
+        <PanelTitle title="场景管理" />
         <div className="ep-catalog-head-actions">
           <span>{scenes.length} 条</span>
           {!readOnly && (

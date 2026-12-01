@@ -34,7 +34,7 @@ export function AssessmentCatalogPanel({ kind, notify }: { kind: AssessmentKind;
   return (
     <>
       <div className="ep-catalog-head">
-        <PanelTitle title={`${kind}管理`} description={kind === "题库" ? "多题型题目与能力点。" : "组卷、分值与合格线。"} />
+        <PanelTitle title={`${kind}管理`} />
         <div className="ep-catalog-head-actions">
           <span>{items.length} 条</span>
           {!readOnly && <button className="ep-button" onClick={() => setCreating(true)}><Plus size={15} />新建{kind}</button>}
@@ -107,7 +107,7 @@ export function AssessmentStandardsPanel({ notify }: { notify: (message: string)
   return (
     <>
       <div className="ep-catalog-head">
-        <PanelTitle title="认定规则" description="复用能力评价标准，配置等级、权重与认定条件。" />
+        <PanelTitle title="认定规则" />
         <div className="ep-catalog-head-actions">
           <span>{items.length} 条</span>
           {!readOnly && <button className="ep-button" onClick={() => setCreating(true)}><Plus size={15} />新建标准</button>}
@@ -195,7 +195,7 @@ export function ExamSchedulesPanel({ notify }: { notify: (message: string) => vo
   return (
     <>
       <div className="ep-catalog-head">
-        <PanelTitle title="考试管理" description="选择试卷、考试班级与时间。" />
+        <PanelTitle title="考试管理" />
         <div className="ep-catalog-head-actions"><span>{state.platformAdmin.examSchedules.length} 场</span></div>
       </div>
       {!readOnly && <div className="ep-catalog-form">
@@ -305,7 +305,7 @@ export function LessonResultsPanel() {
   return (
     <section className="ep-catalog-panel">
       <div className="ep-catalog-head">
-        <PanelTitle title="课程节点评价" description="按学生查看课程章节完成情况并评价。" />
+        <PanelTitle title="课程节点评价" />
         <div className="ep-catalog-head-actions">
           <select value={studentFilter} onChange={(event) => setStudentFilter(event.target.value)}>
             <option value="全部">全部学生</option>
@@ -365,7 +365,7 @@ export function ExamResultsPanel() {
   const attempts = [...state.examAttempts].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
   return (
     <section className="ep-catalog-panel">
-      <div className="ep-catalog-head"><PanelTitle title="日常考试评价" description="学生考试成绩与通过状态。" /><div className="ep-catalog-head-actions"><span>{attempts.length} 条</span></div></div>
+      <div className="ep-catalog-head"><PanelTitle title="日常考试评价" /><div className="ep-catalog-head-actions"><span>{attempts.length} 条</span></div></div>
       <div className="ep-tablewrap ep-academy-table">
         <table>
           <thead><tr><th>学生</th><th>测评</th><th>成绩</th><th>结果</th><th>提交时间</th></tr></thead>
@@ -406,7 +406,7 @@ export function AbilityResultsPanel() {
 
   return (
     <section className="ep-catalog-panel">
-      <div className="ep-catalog-head"><PanelTitle title="认定结果" description="考试成绩、场景完成与结业凭证。" /><div className="ep-catalog-head-actions"><span>{rows.length} 人</span></div></div>
+      <div className="ep-catalog-head"><PanelTitle title="认定结果" /><div className="ep-catalog-head-actions"><span>{rows.length} 人</span></div></div>
       <div className="ep-tablewrap ep-academy-table">
         <table>
           <thead><tr><th>学生</th><th>班级</th><th>最近成绩</th><th>完成场景</th><th>凭证</th></tr></thead>

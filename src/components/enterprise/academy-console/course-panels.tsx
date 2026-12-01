@@ -31,7 +31,6 @@ export function CourseCatalogPanel({ courseType, notify }: { courseType: CourseT
       <div className="ep-catalog-head">
         <PanelTitle
           title={courseType === "混合课" ? "混合课模板" : courseType === "文化思政课" ? "文化思政课" : `${courseType}管理`}
-          description="课程信息、章节结构、配套素材与审核状态。"
         />
         <div className="ep-catalog-head-actions">
           <span>{items.length} 条</span>
@@ -125,7 +124,7 @@ export function TextbookPanel({ notify }: { notify: (message: string) => void })
   return (
     <>
       <div className="ep-catalog-head">
-        <PanelTitle title="数字教材" description="教材目录、章节正文、配套素材与审核状态。" />
+        <PanelTitle title="数字教材" />
         <div className="ep-catalog-head-actions">
           <span>{items.length} 条</span>
           {!readOnly && (

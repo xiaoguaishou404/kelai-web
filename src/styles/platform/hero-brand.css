@@ -1,0 +1,114 @@
+/* =========================================================
+   品牌 Banner：统一的深色工程场景
+   背景负责气势，右侧舞台负责叙事，左侧只保留标题、说明、
+   主次操作与关键数据。
+   ========================================================= */
+
+/* ---------- 统一背景：深钢蓝 + 暖冷双光 + 细网格 ---------- */
+
+.ep .ep-resource-hero,
+.ep .ep-channel-hero,
+.ep .ep-policy-hero,
+.ep .ep-industry-hero {
+  background:
+    radial-gradient(circle at 74% 4%, rgb(194 96 31 / 16%), transparent 30%),
+    radial-gradient(circle at 94% 88%, rgb(46 105 145 / 28%), transparent 46%),
+    linear-gradient(108deg, #071b2b 0%, #0b2338 36%, #10334e 70%, #1a4763 100%);
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+  box-shadow: none;
+}
+
+
+/* ---------- 场景网格与光晕统一 ---------- */
+
+.ep .ep-channel-hero-grid,
+.ep .ep-policy-hero-grid {
+  background-image:
+    linear-gradient(rgb(188 219 236 / 7%) calc(var(--scale-base) * 1), transparent calc(var(--scale-base) * 1)),
+    linear-gradient(90deg, rgb(188 219 236 / 7%) calc(var(--scale-base) * 1), transparent calc(var(--scale-base) * 1));
+}
+
+.ep .ep-resource-hero:before {
+  background-image:
+    linear-gradient(rgb(188 219 236 / 7%) calc(var(--scale-base) * 1), transparent calc(var(--scale-base) * 1)),
+    linear-gradient(90deg, rgb(188 219 236 / 7%) calc(var(--scale-base) * 1), transparent calc(var(--scale-base) * 1));
+}
+
+/* ---------- 政策页：入口卡片进入同一空间 ---------- */
+
+.ep .ep-policy-pathways {
+  perspective: calc(var(--scale-base) * 1400);
+  transform-style: preserve-3d;
+}
+
+.ep .ep-policy-pathways a {
+  transform: rotateY(calc(var(--scale-base) * -3.2deg));
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1), border-color .2s ease, background-color .2s ease;
+}
+
+.ep .ep-policy-pathways a:nth-child(2) {
+  transform: rotateY(calc(var(--scale-base) * -3.2deg)) translateZ(calc(var(--scale-base) * 16));
+}
+
+.ep .ep-policy-pathways a:nth-child(3) {
+  transform: rotateY(calc(var(--scale-base) * -3.2deg)) translateZ(calc(var(--scale-base) * 32));
+}
+
+.ep .ep-policy-pathways a:hover,
+.ep .ep-policy-pathways a:focus-visible {
+  transform: rotateY(0deg) translateZ(calc(var(--scale-base) * 44));
+}
+
+/* ---------- 关键数据：工程标注节奏 ---------- */
+
+.ep .ep-channel-hero-metrics li,
+.ep .ep-resource-hero-metrics > div {
+  border-color: rgb(255 255 255 / 14%);
+}
+
+.ep .ep-channel-metric-copy strong,
+.ep .ep-resource-metric-copy strong {
+  font-family: var(--font-numeric);
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+
+/* ---------- 标题：更紧的字距与更稳的字重 ---------- */
+
+.ep .ep-channel-hero-copy h1,
+.ep .ep-resource-hero-copy h2,
+.ep .ep-policy-hero-copy h1,
+.ep .ep-industry-hero h1 {
+  letter-spacing: -.03em;
+  font-weight: 600;
+}
+
+.ep .ep-channel-hero-copy > p,
+.ep .ep-resource-hero-copy > p,
+.ep .ep-policy-hero-copy > p {
+  letter-spacing: .01em;
+}
+
+/* ---------- 窄屏：右侧舞台让位给文字 ---------- */
+
+@media (max-width: 1120px) {
+  .ep .ep-policy-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ep .ep-policy-pathways {
+    perspective: none;
+  }
+
+  .ep .ep-policy-pathways a,
+  .ep .ep-policy-pathways a:nth-child(2),
+  .ep .ep-policy-pathways a:nth-child(3) {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ep .ep-policy-pathways a {
+    transition: none;
+  }
+}

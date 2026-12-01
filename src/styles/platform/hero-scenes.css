@@ -1,0 +1,545 @@
+/* =========================================================
+   Banner 场景：建筑与工地实景
+   统一的等距投影、材质与动效，六个页面各一个场景。
+   ========================================================= */
+
+.ep .ep-hero-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --scene-line: rgb(228 246 255 / 22%);
+  --scene-grid: rgb(160 200 225 / 12%);
+  --scene-route: rgb(231 248 255 / 52%);
+  --scene-route-ghost: rgb(231 248 255 / 14%);
+  --scene-accent: #d9772e;
+  --scene-accent-soft: rgb(217 119 46 / 32%);
+  --scene-ink: #eaf4fa;
+}
+
+.ep .ep-hero-scene-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ---------- 背景网格与光晕 ---------- */
+
+.ep .ep-hero-scene-grid {
+  position: absolute;
+  right: -12%;
+  bottom: -14%;
+  left: 6%;
+  height: 66%;
+  background-image:
+    linear-gradient(var(--scene-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--scene-grid) 1px, transparent 1px);
+  background-size: calc(var(--scale-base) * 44) calc(var(--scale-base) * 44);
+  transform: perspective(calc(var(--scale-base) * 760)) rotateX(62deg) rotateZ(45deg);
+  transform-origin: 50% 100%;
+  mask-image: radial-gradient(ellipse at 50% 42%, #000 26%, transparent 74%);
+  opacity: .55;
+}
+
+.ep .ep-hero-scene-glow {
+  position: absolute;
+  right: 4%;
+  top: 2%;
+  width: 74%;
+  height: 78%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 52% 42%, rgb(194 96 31 / 16%), transparent 62%);
+  filter: blur(calc(var(--scale-base) * 6));
+}
+
+.ep .ep-hero-scene-orbit {
+  position: absolute;
+  right: 2%;
+  top: 6%;
+  width: calc(var(--scale-base) * 168);
+  height: calc(var(--scale-base) * 168);
+  border: calc(var(--scale-base) * 1) solid rgb(228 246 255 / 14%);
+  border-radius: 50%;
+  animation: ep-scene-orbit 34s linear infinite;
+}
+
+.ep .ep-hero-scene-orbit::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--scale-base) * 26);
+  border: calc(var(--scale-base) * 1) dashed rgb(228 246 255 / 12%);
+  border-radius: inherit;
+}
+
+.ep .ep-hero-scene-orbit span {
+  position: absolute;
+  width: calc(var(--scale-base) * 5);
+  height: calc(var(--scale-base) * 5);
+  border-radius: 50%;
+  background: rgb(234 244 250 / 80%);
+  box-shadow: 0 0 calc(var(--scale-base) * 12) var(--scene-accent-soft);
+}
+
+.ep .ep-hero-scene-orbit span:nth-child(1) { left: 32%; top: -2px; }
+.ep .ep-hero-scene-orbit span:nth-child(2) { right: 4%; top: 46%; background: var(--scene-accent); }
+.ep .ep-hero-scene-orbit span:nth-child(3) { left: 14%; bottom: 8%; }
+
+.ep .ep-hero-scene-sweep {
+  position: absolute;
+  inset: -18% -10%;
+  background: linear-gradient(102deg, transparent 42%, rgb(200 228 244 / 7%) 50%, transparent 58%);
+  background-size: 240% 100%;
+  animation: ep-scene-sweep 18s ease-in-out infinite;
+}
+
+/* ---------- 等距体块 ---------- */
+
+.ep .ep-hero-scene .iso-box polygon,
+.ep .ep-hero-scene .iso-plate polygon {
+  stroke: var(--scene-line);
+  stroke-width: .8;
+  stroke-linejoin: round;
+}
+
+.ep .ep-hero-scene .iso-box.is-dashed polygon {
+  stroke-dasharray: 3 3;
+}
+
+.ep .ep-hero-scene .iso-box .iso-top,
+.ep .ep-hero-scene .iso-plate .iso-top { fill: #d9e8f1; }
+
+.ep .ep-hero-scene .iso-box .iso-left,
+.ep .ep-hero-scene .iso-plate .iso-left { fill: #93aebe; }
+
+.ep .ep-hero-scene .iso-box .iso-right,
+.ep .ep-hero-scene .iso-plate .iso-right { fill: #5d7d91; }
+
+.ep .ep-hero-scene .tone-steel .iso-top { fill: #d9e8f1; }
+.ep .ep-hero-scene .tone-steel .iso-left { fill: #93aebe; }
+.ep .ep-hero-scene .tone-steel .iso-right { fill: #5d7d91; }
+
+.ep .ep-hero-scene .tone-glass .iso-top { fill: #bfe5df; }
+.ep .ep-hero-scene .tone-glass .iso-left { fill: #6fb3a8; }
+.ep .ep-hero-scene .tone-glass .iso-right { fill: #3f7f77; }
+
+.ep .ep-hero-scene .tone-concrete .iso-top { fill: #b9c6cc; }
+.ep .ep-hero-scene .tone-concrete .iso-left { fill: #8a99a2; }
+.ep .ep-hero-scene .tone-concrete .iso-right { fill: #5f6f78; }
+
+.ep .ep-hero-scene .tone-dark .iso-top { fill: #1c3f57; }
+.ep .ep-hero-scene .tone-dark .iso-left { fill: #122c3f; }
+.ep .ep-hero-scene .tone-dark .iso-right { fill: #0b2030; }
+
+.ep .ep-hero-scene .tone-accent .iso-top { fill: #d98a4c; }
+.ep .ep-hero-scene .tone-accent .iso-left { fill: #b35618; }
+.ep .ep-hero-scene .tone-accent .iso-right { fill: #7f3a0f; }
+
+.ep .ep-hero-scene .iso-grid-line {
+  fill: none;
+  stroke: rgb(160 200 225 / 16%);
+  stroke-width: .8;
+}
+
+/* ---------- 路径与令牌 ---------- */
+
+.ep .ep-hero-scene .route-line {
+  fill: none;
+  stroke: var(--scene-route);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-dasharray: 6 9;
+  animation: ep-scene-flow 13s linear infinite;
+}
+
+.ep .ep-hero-scene .scene-route.is-ghost .route-line {
+  stroke: var(--scene-route-ghost);
+  stroke-width: .9;
+  animation-duration: 22s;
+}
+
+.ep .ep-hero-scene .route-token {
+  fill: var(--scene-accent);
+  filter: drop-shadow(0 0 6px rgb(217 119 46 / 55%));
+  animation-name: ep-scene-travel;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* ---------- 标注 ---------- */
+
+.ep .ep-hero-scene .scene-label rect {
+  fill: rgb(6 22 35 / 82%);
+  stroke: rgb(160 200 225 / 26%);
+  stroke-width: .8;
+}
+
+.ep .ep-hero-scene .scene-label.tone-accent rect {
+  fill: rgb(194 96 31 / 88%);
+  stroke: rgb(255 200 150 / 34%);
+}
+
+.ep .ep-hero-scene .scene-label text {
+  fill: var(--scene-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .3px;
+}
+
+.ep .ep-hero-scene .label-leader {
+  fill: none;
+  stroke: rgb(160 200 225 / 38%);
+  stroke-width: .9;
+  stroke-dasharray: 3 3;
+}
+
+/* ---------- 节点与点缀 ---------- */
+
+.ep .ep-hero-scene .scene-ring {
+  fill: none;
+  stroke: rgb(228 246 255 / 20%);
+  stroke-width: 1;
+}
+
+.ep .ep-hero-scene .scene-ring.is-dashed {
+  stroke-dasharray: 4 5;
+}
+
+.ep .ep-hero-scene .shard {
+  fill: rgb(200 228 244 / 55%);
+}
+
+.ep .ep-hero-scene .safe-cone {
+  fill: var(--scene-accent);
+  opacity: .85;
+}
+
+.ep .ep-hero-scene .hook-line {
+  stroke: rgb(220 238 248 / 45%);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.ep .ep-hero-scene .capsule-arm {
+  stroke: var(--scene-accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.ep .ep-hero-scene .weld-spark {
+  fill: var(--scene-accent-soft);
+  animation: ep-scene-spark .65s steps(2) infinite;
+}
+
+.ep .ep-hero-scene .weld-core {
+  fill: #ffd9b0;
+}
+
+.ep .ep-hero-scene .beacon {
+  fill: #e08a4a;
+  animation: ep-scene-breathe 2.8s ease-in-out infinite;
+}
+
+.ep .ep-hero-scene .scene-anim {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ---------- 动效 ---------- */
+
+@keyframes ep-scene-flow {
+  to { stroke-dashoffset: -150; }
+}
+
+@keyframes ep-scene-travel {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+@keyframes ep-scene-breathe {
+  0%, 100% { opacity: .45; }
+  50% { opacity: 1; }
+}
+
+@keyframes ep-scene-spark {
+  0%, 100% { opacity: .25; }
+  50% { opacity: .95; }
+}
+
+@keyframes ep-scene-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ep-scene-sweep {
+  0% { background-position: 130% 0; }
+  60%, 100% { background-position: -30% 0; }
+}
+
+@keyframes ep-scene-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* 首页：塔吊 */
+
+.ep .ep-scene-steel .crane-trolley {
+  animation: ep-scene-trolley 14s ease-in-out infinite alternate;
+}
+
+.ep .ep-scene-steel .crane-hook {
+  animation: ep-scene-hook 11s ease-in-out infinite;
+}
+
+.ep .ep-scene-steel .capsule-factory {
+  animation: ep-scene-float 9s ease-in-out infinite;
+}
+
+@keyframes ep-scene-trolley {
+  from { transform: translateX(0); }
+  to { transform: translateX(-34px); }
+}
+
+@keyframes ep-scene-hook {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-26px); }
+}
+
+/* 课程页：工厂产线 */
+
+.ep .ep-scene-factory .hall-roof {
+  opacity: .3;
+}
+
+.ep .ep-scene-factory .skylight {
+  animation: ep-scene-breathe 6s ease-in-out infinite;
+}
+
+.ep .ep-scene-factory .skylight-b {
+  animation-delay: -3s;
+}
+
+.ep .ep-scene-factory .robot-slide {
+  animation: ep-scene-robot 12s ease-in-out infinite alternate;
+}
+
+.ep .ep-scene-factory .conveyor-beam {
+  animation: ep-scene-conveyor 8.4s linear infinite;
+}
+
+.ep .ep-scene-factory .conveyor-1 { animation-delay: .6s; }
+.ep .ep-scene-factory .conveyor-2 { animation-delay: 1.2s; }
+.ep .ep-scene-factory .conveyor-3 { animation-delay: 1.8s; }
+.ep .ep-scene-factory .conveyor-4 { animation-delay: 2.4s; }
+
+.ep .ep-scene-factory .robot-torch {
+  stroke: var(--scene-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ep .ep-scene-factory .screen-band {
+  stroke: #9fe0d6;
+  stroke-width: 3;
+  opacity: .7;
+}
+
+@keyframes ep-scene-robot {
+  from { transform: translateX(-46px); }
+  to { transform: translateX(46px); }
+}
+
+@keyframes ep-scene-conveyor {
+  0% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 1; }
+  84% { opacity: 1; }
+  100% { transform: translate(112px, 56px); opacity: 0; }
+}
+
+/* 资源页：工地 */
+
+.ep .ep-scene-site .shed-roof {
+  opacity: .42;
+}
+
+.ep .ep-scene-site .site-crane-arm {
+  animation: ep-scene-arm 16s ease-in-out infinite alternate;
+}
+
+.ep .ep-scene-site .digger-arm {
+  fill: none;
+  stroke: var(--scene-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes ep-scene-arm {
+  from { transform: translateX(0); }
+  to { transform: translateX(-12px); }
+}
+
+/* 测评页：检测 */
+
+.ep .ep-scene-inspection .roof-slab {
+  opacity: .58;
+}
+
+.ep .ep-scene-inspection .probe-slide {
+  animation: ep-scene-probe 8s ease-in-out infinite alternate;
+}
+
+.ep .ep-scene-inspection .probe-wave {
+  fill: none;
+  stroke: #9fe0d6;
+  stroke-width: 1.6;
+  stroke-dasharray: 4 4;
+  animation: ep-scene-flow 3s linear infinite;
+}
+
+.ep .ep-scene-inspection .screen-line {
+  stroke: #a8ded3;
+  stroke-width: 2;
+  stroke-linecap: round;
+  animation: ep-scene-breathe 1.7s ease-in-out infinite;
+}
+
+.ep .ep-scene-inspection .screen-b {
+  animation-delay: -.55s;
+}
+
+.ep .ep-scene-inspection .seal-ring {
+  fill: none;
+  stroke: rgb(217 119 46 / 55%);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+
+.ep .ep-scene-inspection .seal-check {
+  fill: none;
+  stroke: var(--scene-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 40;
+  animation: ep-scene-check 5s ease-out infinite;
+}
+
+.ep .ep-scene-inspection .reinforce-line {
+  stroke: var(--scene-accent-soft);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+@keyframes ep-scene-probe {
+  from { transform: translateX(-56px); }
+  to { transform: translateX(56px); }
+}
+
+@keyframes ep-scene-check {
+  0% { stroke-dashoffset: 40; opacity: 0; }
+  18%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+/* 项目页：模块吊装 */
+
+.ep .ep-scene-modular .module-hoist {
+  animation: ep-scene-lift 7s ease-in-out infinite;
+}
+
+.ep .ep-scene-modular .alignment-guides {
+  animation: ep-scene-breathe 5s ease-in-out infinite;
+}
+
+.ep .ep-scene-modular .align-line {
+  fill: none;
+  stroke: rgb(231 248 255 / 34%);
+  stroke-width: .9;
+  stroke-dasharray: 3 4;
+}
+
+.ep .ep-scene-modular .align-node {
+  fill: var(--scene-accent);
+  animation: ep-scene-breathe 2.6s ease-in-out infinite;
+}
+
+.ep .ep-scene-modular .align-node.node-1 { animation-delay: -.65s; }
+.ep .ep-scene-modular .align-node.node-2 { animation-delay: -1.3s; }
+.ep .ep-scene-modular .align-node.node-3 { animation-delay: -1.95s; }
+
+@keyframes ep-scene-lift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+/* 就业页：城市更新 */
+
+.ep .ep-scene-urban .street-road {
+  opacity: .6;
+}
+
+.ep .ep-scene-urban .window-band {
+  animation: ep-scene-window 3.6s ease-in-out infinite;
+}
+
+.ep .ep-scene-urban .window-1 { animation-delay: -.5s; }
+.ep .ep-scene-urban .window-2 { animation-delay: -1s; }
+.ep .ep-scene-urban .window-3 { animation-delay: -1.5s; }
+
+.ep .ep-scene-urban .scaffold-net {
+  fill: none;
+  stroke: rgb(160 200 225 / 28%);
+  stroke-width: 1;
+  stroke-dasharray: 7 5;
+  animation: ep-scene-flow 22s linear infinite;
+}
+
+.ep .ep-scene-urban .street-tree {
+  animation: ep-scene-sway 8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.ep .ep-scene-urban .tree-1 { animation-delay: -2.6s; }
+.ep .ep-scene-urban .tree-2 { animation-delay: -5.1s; }
+
+.ep .ep-scene-urban .tree-trunk {
+  stroke: rgb(160 190 205 / 70%);
+  stroke-width: 2;
+}
+
+.ep .ep-scene-urban .tree-crown {
+  fill: rgb(96 150 140 / 55%);
+}
+
+.ep .ep-scene-urban .lamp-pole {
+  stroke: rgb(180 205 220 / 55%);
+  stroke-width: 1.4;
+}
+
+.ep .ep-scene-urban .lamp-head {
+  fill: #e0b070;
+}
+
+@keyframes ep-scene-window {
+  0%, 100% { opacity: .42; }
+  50% { opacity: 1; }
+}
+
+@keyframes ep-scene-sway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.2deg); }
+}
+
+/* ---------- 窄屏与动效偏好 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ep .ep-hero-scene *,
+  .ep .ep-hero-scene *::before,
+  .ep .ep-hero-scene *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ep .ep-hero-scene .route-token {
+    offset-distance: 55%;
+  }
+}

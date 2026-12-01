@@ -77,7 +77,7 @@ export function StudentPortrait({ admin = false }: { admin?: boolean }) {
       const { toBlob } = await import("html-to-image");
       await document.fonts.ready;
       const node = exportReport.current;
-      const blob = node && await toBlob(node, { pixelRatio: 2, backgroundColor: "#f3f6fc", skipFonts: true });
+      const blob = node && await toBlob(node, { pixelRatio: 2, backgroundColor: "#f2f3f0", skipFonts: true });
       if (!blob) throw new Error("PNG encoding failed");
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -152,28 +152,28 @@ export function StudentPortrait({ admin = false }: { admin?: boolean }) {
 
 const BACKDROP_ICONS = [
   { id: "pbd-target", x: 620, y: 80, scale: 7.2, weight: 4.6, flip: false, color: "#e08a3c", opacity: .7 },
-  { id: "pbd-book", x: 1340, y: 340, scale: 6, weight: 4.5, flip: true, color: "#2f6fd0", opacity: .7 },
-  { id: "pbd-cloud", x: 90, y: 1080, scale: 6.4, weight: 4.4, flip: false, color: "#0f9db5", opacity: .6 },
-  { id: "pbd-chart", x: 1180, y: 1000, scale: 3.4, weight: 4.4, flip: true, color: "#0f9db5", opacity: .85 },
-  { id: "pbd-server", x: 1050, y: 180, scale: 3.2, weight: 4.4, flip: false, color: "#7a5cf0", opacity: .75 },
+  { id: "pbd-book", x: 1340, y: 340, scale: 6, weight: 4.5, flip: true, color: "#2c5f89", opacity: .7 },
+  { id: "pbd-cloud", x: 90, y: 1080, scale: 6.4, weight: 4.4, flip: false, color: "#3a6f95", opacity: .6 },
+  { id: "pbd-chart", x: 1180, y: 1000, scale: 3.4, weight: 4.4, flip: true, color: "#3a6f95", opacity: .85 },
+  { id: "pbd-server", x: 1050, y: 180, scale: 3.2, weight: 4.4, flip: false, color: "#4a5a66", opacity: .75 },
   { id: "pbd-radar", x: 950, y: 720, scale: 3, weight: 4.2, flip: false, color: "#2e9a76", opacity: .8 },
   { id: "pbd-trophy", x: 180, y: 760, scale: 3.2, weight: 4.2, flip: false, color: "#d9a21b", opacity: .75 },
   { id: "pbd-shield", x: 150, y: 560, scale: 1.9, weight: 4.2, flip: false, color: "#2e9a76", opacity: .95 },
-  { id: "pbd-pulse", x: 400, y: 1120, scale: 1.8, weight: 4.2, flip: false, color: "#7a5cf0", opacity: .9 },
+  { id: "pbd-pulse", x: 400, y: 1120, scale: 1.8, weight: 4.2, flip: false, color: "#4a5a66", opacity: .9 },
   { id: "pbd-badge", x: 430, y: 1280, scale: 2, weight: 4, flip: true, color: "#d95c8a", opacity: .8 },
-  { id: "pbd-route", x: 760, y: 420, scale: 1.7, weight: 4, flip: false, color: "#2f6fd0", opacity: .7 },
-  { id: "pbd-link", x: 1200, y: 1220, scale: 1.9, weight: 4, flip: false, color: "#0f9db5", opacity: .75 },
-  { id: "pbd-radar", x: 180, y: 1240, scale: 1.6, weight: 4, flip: true, color: "#7a5cf0", opacity: .65 },
+  { id: "pbd-route", x: 760, y: 420, scale: 1.7, weight: 4, flip: false, color: "#2c5f89", opacity: .7 },
+  { id: "pbd-link", x: 1200, y: 1220, scale: 1.9, weight: 4, flip: false, color: "#3a6f95", opacity: .75 },
+  { id: "pbd-radar", x: 180, y: 1240, scale: 1.6, weight: 4, flip: true, color: "#4a5a66", opacity: .65 },
   { id: "pbd-chart", x: 60, y: 300, scale: 1.8, weight: 4.2, flip: false, color: "#2e9a76", opacity: .7 },
-  { id: "pbd-cloud", x: 820, y: 1260, scale: 2.2, weight: 4.2, flip: true, color: "#2f6fd0", opacity: .7 },
+  { id: "pbd-cloud", x: 820, y: 1260, scale: 2.2, weight: 4.2, flip: true, color: "#2c5f89", opacity: .7 },
   { id: "pbd-target", x: 1290, y: 780, scale: 1.7, weight: 4, flip: false, color: "#e08a3c", opacity: .6 },
 ];
 
 const BACKDROP_DOTS = [
   { x: 340, y: 380, r: 2.8, color: "#e08a3c", opacity: .75 },
-  { x: 820, y: 520, r: 2.2, color: "#7a5cf0", opacity: .7 },
-  { x: 1100, y: 880, r: 2.4, color: "#0f9db5", opacity: .75 },
-  { x: 200, y: 880, r: 2, color: "#2f6fd0", opacity: .65 },
+  { x: 820, y: 520, r: 2.2, color: "#4a5a66", opacity: .7 },
+  { x: 1100, y: 880, r: 2.4, color: "#3a6f95", opacity: .75 },
+  { x: 200, y: 880, r: 2, color: "#2c5f89", opacity: .65 },
   { x: 560, y: 660, r: 2.2, color: "#d95c8a", opacity: .6 },
   { x: 960, y: 60, r: 1.8, color: "#2e9a76", opacity: .6 },
 ];
@@ -290,9 +290,9 @@ function PortraitReport({ report, reportRef }: { report: StudentPortraitData; re
         </div>
         <div className="ep-student-report-score">
           <svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">
-            <circle cx="52" cy="52" r="47" fill="none" stroke="#b7cff1" strokeWidth="4.5" />
+            <circle cx="52" cy="52" r="47" fill="none" stroke="#dcded8" strokeWidth="4.5" />
             {report.overall !== null && (
-              <circle cx="52" cy="52" r="47" fill="none" stroke="#1f6ae0" strokeWidth="4.5" strokeLinecap="round" pathLength="100" strokeDasharray={`${report.overall} 100`} transform="rotate(-90 52 52)" />
+              <circle cx="52" cy="52" r="47" fill="none" stroke="#12496f" strokeWidth="4.5" strokeLinecap="round" pathLength="100" strokeDasharray={`${report.overall} 100`} transform="rotate(-90 52 52)" />
             )}
           </svg>
           <strong>{report.overall ?? "—"}</strong>
@@ -456,10 +456,10 @@ function PortraitRadar({ values, benchmark }: { values: number[]; benchmark?: nu
       {benchmark && <polygon points={polygon(benchmark)} fill="none" stroke="#6d86b0" strokeWidth="1.8" strokeDasharray="5 5" />}
       {values.some((value) => value > 0) && (
         <>
-          <polygon points={polygon(values)} fill={`url(#${gradient})`} stroke="#2e67e4" strokeWidth="2" />
+          <polygon points={polygon(values)} fill={`url(#${gradient})`} stroke="#12496f" strokeWidth="2" />
           {values.map((value, index) => {
             const { x, y } = point(index, value);
-            return value > 0 && <circle key={dimensions[index]} cx={x} cy={y} r="3.8" fill="#fff" stroke="#2e67e4" strokeWidth="2" />;
+            return value > 0 && <circle key={dimensions[index]} cx={x} cy={y} r="3.8" fill="#fff" stroke="#12496f" strokeWidth="2" />;
           })}
         </>
       )}

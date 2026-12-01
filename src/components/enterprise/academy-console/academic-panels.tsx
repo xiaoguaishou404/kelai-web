@@ -13,7 +13,6 @@ export function ProgramPanel() {
     <CatalogPanel<TrainingProgram>
       entity="trainingPrograms"
       title="人才培养方案"
-      description="组织专业下的岗位、课程与培养要求。"
       items={state.trainingPrograms}
       columns={[
         { key: "code", label: "编码" },
@@ -52,7 +51,6 @@ export function TeachingPlanPanel() {
     <CatalogPanel<TeachingPlan>
       entity="teachingPlans"
       title="教学计划"
-      description="规划学期内的培养方案、班级与课程安排。"
       items={state.teachingPlans}
       columns={[
         { key: "name", label: "名称" },
@@ -96,7 +94,6 @@ export function SchedulePanel() {
     <CatalogPanel<ScheduleEntry>
       entity="scheduleEntries"
       title="排课管理"
-      description="安排班级、教师、课程或场景与上课时间。"
       items={state.scheduleEntries}
       columns={[
         { key: "weekday", label: "星期", render: (item) => `${item.weekday} ${item.startTime}-${item.endTime}` },

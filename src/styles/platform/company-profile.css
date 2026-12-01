@@ -1,5 +1,5 @@
 .ep.ep-company-shell {
-  background: #f5f7fb;
+  background: #f2f3f0;
 
   @media (600px < width < 1440px) {
     --scale-base: clamp(.84px, calc(100vw / 1440), 1px);
@@ -12,7 +12,7 @@
   .ep-brand-product small { display: none; }
 
   .ep-brand-product b {
-    color: #42546c;
+    color: #46535e;
     font-size: max(.875rem, calc(var(--scale-base) * 15));
     letter-spacing: .04em;
   }
@@ -20,7 +20,7 @@
   .ep-main {
     --company-content: calc(var(--scale-base) * 1328);
     --company-gutter: calc(var(--scale-base) * 40);
-    --company-rule: #dce5f1;
+    --company-rule: #dee1dc;
     padding-top: 0;
   }
 
@@ -61,7 +61,7 @@
 .ep .ep-company-metrics {
   margin-block: 0;
   background: #fff;
-  border-bottom: 1px solid #e4eaf3;
+  border-bottom: 1px solid #e5e6e1;
 
   .ep-company-metrics-inner {
     display: grid;
@@ -86,7 +86,7 @@
 
   dd {
     margin: 0;
-    color: #132747;
+    color: #17232e;
     font-size: max(1.875rem, calc(var(--scale-base) * 46));
     font-weight: 650;
     letter-spacing: -.06em;
@@ -95,7 +95,7 @@
 
   dt {
     margin-top: calc(var(--scale-base) * 7);
-    color: #536581;
+    color: #4f5c68;
     font-size: max(.8125rem, calc(var(--scale-base) * 13));
     font-weight: 500;
   }
@@ -121,7 +121,7 @@
 
   h3 {
     margin: 0;
-    color: #1c304c;
+    color: #17232e;
     font-size: max(.9375rem, calc(var(--scale-base) * 16));
     font-weight: 650;
     line-height: 1.45;
@@ -130,7 +130,7 @@
   article p,
   li p {
     margin: calc(var(--scale-base) * 6) 0 0;
-    color: #52657e;
+    color: #4f5c68;
     font-size: max(.875rem, calc(var(--scale-base) * 14));
     line-height: 1.65;
   }
@@ -145,7 +145,7 @@
 
   h2 {
     margin: 0;
-    color: #132747;
+    color: #17232e;
     font-size: max(1.5rem, calc(var(--scale-base) * 36));
     font-weight: 660;
     letter-spacing: -.045em;
@@ -155,7 +155,7 @@
   p {
     max-width: calc(var(--scale-base) * 560);
     margin: calc(var(--scale-base) * 12) 0 0;
-    color: #52657e;
+    color: #4f5c68;
     font-size: max(.9375rem, calc(var(--scale-base) * 16));
     line-height: 1.75;
   }
@@ -167,9 +167,9 @@
   height: calc(var(--scale-base) * 44);
   flex: 0 0 auto;
   place-items: center;
-  border-radius: calc(var(--scale-base) * 11);
-  background: #eaf1ff;
-  color: #0b4f8f;
+  border-radius: calc(var(--scale-base) * 8);
+  background: #eef1f0;
+  color: #0a3352;
 }
 
 .ep .ep-company-entry-grid {
@@ -182,22 +182,22 @@
     align-content: start;
     gap: calc(var(--scale-base) * 6);
     padding: calc(var(--scale-base) * 23) calc(var(--scale-base) * 20);
-    border: 1px solid #e0e7f1;
-    border-radius: calc(var(--scale-base) * 14);
+    border: 1px solid #dcded8;
+    border-radius: calc(var(--scale-base) * 8);
     background: #fff;
     transition: border-color .2s, background-color .2s;
 
     &:hover {
-      border-color: #a3bbf0;
-      background: #f8fbff;
+      border-color: #9db2c4;
+      background: #f7f8f5;
     }
   }
 
   .ep-company-feature-icon { margin-bottom: calc(var(--scale-base) * 8); }
 
-  strong { color: #192d4a; font-size: max(.9375rem, calc(var(--scale-base) * 17)); }
+  strong { color: #12496f; font-size: max(.9375rem, calc(var(--scale-base) * 17)); }
 
-  a > span:last-child { color: #52657e; font-size: max(.8125rem, calc(var(--scale-base) * 13)); }
+  a > span:last-child { color: #4f5c68; font-size: max(.8125rem, calc(var(--scale-base) * 13)); }
 
   @media (max-width: 900px) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -223,8 +223,8 @@
     align-self: stretch;
     min-height: calc(var(--scale-base) * 340);
     overflow: hidden;
-    border-radius: calc(var(--scale-base) * 18);
-    background: #0d2244;
+    border-radius: calc(var(--scale-base) * 8);
+    background: #0b2338;
 
     img { object-fit: cover; }
   }
@@ -243,7 +243,7 @@
       border-top: 1px solid var(--company-rule);
     }
 
-    svg { color: #0b4f8f; }
+    svg { color: #0a3352; }
 
     p { grid-column: 1 / -1; margin-top: 0; }
   }
@@ -275,7 +275,7 @@
   gap: 1px;
   overflow: hidden;
   border: 1px solid var(--company-rule);
-  border-radius: calc(var(--scale-base) * 15);
+  border-radius: calc(var(--scale-base) * 8);
   background: var(--company-rule);
 
   article {
@@ -294,14 +294,14 @@
   article {
     padding: calc(var(--scale-base) * 28);
     border: 1px solid var(--company-rule);
-    border-radius: calc(var(--scale-base) * 15);
+    border-radius: calc(var(--scale-base) * 8);
     background: #fff;
 
-    > svg { vertical-align: middle; color: #0b4f8f; }
+    > svg { vertical-align: middle; color: #0a3352; }
 
     > strong {
       margin-left: calc(var(--scale-base) * 8);
-      color: #0b4f8f;
+      color: #0a3352;
       font-size: max(.875rem, calc(var(--scale-base) * 15));
       letter-spacing: .035em;
       vertical-align: middle;
@@ -355,7 +355,7 @@
     gap: 0 calc(var(--scale-base) * 15);
     margin-left: calc(var(--scale-base) * 6);
     padding: 0 0 calc(var(--scale-base) * 23) calc(var(--scale-base) * 19);
-    border-left: 1px solid #cdd9ed;
+    border-left: 1px solid #d5d8d3;
   }
 
   li:last-child { padding-bottom: 0; }
@@ -366,9 +366,9 @@
     left: calc(var(--scale-base) * -5);
     width: calc(var(--scale-base) * 9);
     height: calc(var(--scale-base) * 9);
-    border: 2px solid #f5f7fb;
+    border: 2px solid #f2f3f0;
     border-radius: 50%;
-    background: #0f5fa8;
+    background: #12496f;
     content: "";
   }
 
@@ -378,7 +378,7 @@
 
   time {
     grid-row: span 2;
-    color: #0b4f8f;
+    color: #0a3352;
     font-size: max(.8125rem, calc(var(--scale-base) * 13));
     font-weight: 650;
     font-variant-numeric: tabular-nums;
@@ -420,15 +420,15 @@
   display: inline-block;
   width: fit-content;
   margin-top: calc(var(--scale-base) * 12);
-  color: #2553ab;
+  color: #1d557f;
   font-size: max(.875rem, calc(var(--scale-base) * 14));
   font-weight: 650;
   line-height: 1.55;
   text-decoration: underline;
-  text-decoration-color: #b3c7e9;
+  text-decoration-color: #b9c4cc;
   text-underline-offset: .23em;
 
-  &:hover { color: #173b85; text-decoration-color: currentColor; }
+  &:hover { color: #0a3352; text-decoration-color: currentColor; }
 }
 
 .ep .ep-company-section-lead-actions {
@@ -457,9 +457,9 @@
   li {
     padding: calc(var(--scale-base) * 24);
     border: 1px solid var(--company-rule);
-    border-top: 2px solid #9cb8ea;
-    border-radius: calc(var(--scale-base) * 12);
-    background: linear-gradient(160deg, #fff 40%, #f0f5fe);
+    border-top: 2px solid #a6b7c4;
+    border-radius: calc(var(--scale-base) * 8);
+    background: linear-gradient(160deg, #fff 40%, #f5f6f3);
   }
 
   h3 { margin-top: calc(var(--scale-base) * 14); }
@@ -475,7 +475,7 @@
 
 .ep .ep-company-products-grid .ep-company-product-category {
   margin: 0 0 calc(var(--scale-base) * 3);
-  color: #426699;
+  color: #12496f;
   font-size: max(.75rem, calc(var(--scale-base) * 12));
   font-weight: 600;
 }
@@ -491,14 +491,14 @@
     flex-direction: column;
     overflow: hidden;
     border: 1px solid var(--company-rule);
-    border-radius: calc(var(--scale-base) * 14);
+    border-radius: calc(var(--scale-base) * 8);
     background: #fff;
   }
 
   .ep-company-practice-image {
     position: relative;
     aspect-ratio: 1.9;
-    background: #e3eeff;
+    background: #eef1f0;
 
     img { object-fit: cover; }
 
@@ -508,8 +508,8 @@
       padding: calc(var(--scale-base) * 4) calc(var(--scale-base) * 10);
       border: 1px solid rgb(255 255 255 / 80%);
       border-radius: calc(var(--scale-base) * 6);
-      background: #edf4ff;
-      color: #203d70;
+      background: #eef1ef;
+      color: #12496f;
       font-size: max(.75rem, calc(var(--scale-base) * 12));
       font-weight: 650;
     }
@@ -544,7 +544,7 @@
   p {
     flex: 1 1 min(100%, calc(var(--scale-base) * 620));
     margin: 0;
-    color: #52657e;
+    color: #4f5c68;
     font-size: max(.875rem, calc(var(--scale-base) * 14));
   }
 
@@ -553,12 +553,12 @@
 
 .ep .ep-company-detail-hero {
   background:
-    linear-gradient(rgb(15 95 168 / 5%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(15 95 168 / 5%) 1px, transparent 1px),
-    radial-gradient(ellipse at 94% 12%, #dce9ff 0, transparent 64%),
-    #edf4ff;
+    linear-gradient(rgb(18 73 111 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(18 73 111 / 5%) 1px, transparent 1px),
+    radial-gradient(ellipse at 94% 12%, #e6ebee 0, transparent 64%),
+    #eef1ef;
   background-size: calc(var(--scale-base) * 52) calc(var(--scale-base) * 52), calc(var(--scale-base) * 52) calc(var(--scale-base) * 52), auto, auto;
-  border-bottom: 1px solid #dfe8f5;
+  border-bottom: 1px solid #e4e5e0;
 
   > div {
     max-width: var(--company-content);
@@ -567,7 +567,7 @@
   }
 
   a {
-    color: #2957a1;
+    color: #1d557f;
     font-size: max(.875rem, calc(var(--scale-base) * 14));
     font-weight: 600;
 
@@ -576,7 +576,7 @@
 
   h1 {
     margin: calc(var(--scale-base) * 14) 0 calc(var(--scale-base) * 12);
-    color: #162d57;
+    color: #17232e;
     font-size: max(2rem, calc(var(--scale-base) * 54));
     font-weight: 690;
     letter-spacing: -.04em;
@@ -586,7 +586,7 @@
   p {
     max-width: calc(var(--scale-base) * 630);
     margin: 0;
-    color: #405a7c;
+    color: #4b5864;
     font-size: max(.9375rem, calc(var(--scale-base) * 17));
   }
 }
@@ -594,7 +594,7 @@
 .ep .ep-company-detail-nav {
   overflow-x: auto;
   background: #fff;
-  border-bottom: 1px solid #e4eaf3;
+  border-bottom: 1px solid #e5e6e1;
 
   > div {
     display: flex;
@@ -609,12 +609,12 @@
     display: inline-flex;
     min-height: max(2.75rem, calc(var(--scale-base) * 52));
     align-items: center;
-    color: #3c557a;
+    color: #46535e;
     font-size: max(.875rem, calc(var(--scale-base) * 14));
     font-weight: 600;
     white-space: nowrap;
 
-    &:hover { color: #204da9; text-decoration: underline; }
+    &:hover { color: #12496f; text-decoration: underline; }
   }
 }
 
@@ -624,7 +624,7 @@
   gap: calc(var(--scale-base) * 26);
   padding: calc(var(--scale-base) * 32);
   border: 1px solid var(--company-rule);
-  border-radius: calc(var(--scale-base) * 16);
+  border-radius: calc(var(--scale-base) * 8);
   background: #fff;
 
   .ep-company-section-lead { margin: 0; }
@@ -643,10 +643,10 @@
 
   dd {
     margin: calc(var(--scale-base) * 3) 0 0;
-    color: #213a60;
+    color: #3a5c78;
     overflow-wrap: anywhere;
 
-    a { color: #2553ab; }
+    a { color: #1d557f; }
     a:hover { text-decoration: underline; }
   }
 
