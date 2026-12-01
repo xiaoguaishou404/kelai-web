@@ -31,12 +31,12 @@
 
 /* ---------- 各页实景母题 ---------- */
 
-.ep .ep-industry-hero { --hero-art: url("/hero/home.jpg"); }
-.ep .ep-resource-hero { --hero-art: url("/hero/resources.jpg"); }
-.ep .ep-channel-hero.is-courses { --hero-art: url("/hero/courses.jpg"); }
-.ep .ep-channel-hero.is-assessment { --hero-art: url("/hero/assessment.jpg"); }
-.ep .ep-channel-hero.is-projects { --hero-art: url("/hero/projects.jpg"); }
-.ep .ep-channel-hero.is-employment { --hero-art: url("/hero/employment.jpg"); }
+.ep .ep-industry-hero { --hero-art: url("../../assets/hero/home.jpg"); }
+.ep .ep-resource-hero { --hero-art: url("../../assets/hero/resources.jpg"); }
+.ep .ep-channel-hero.is-courses { --hero-art: url("../../assets/hero/courses.jpg"); }
+.ep .ep-channel-hero.is-assessment { --hero-art: url("../../assets/hero/assessment.jpg"); }
+.ep .ep-channel-hero.is-projects { --hero-art: url("../../assets/hero/projects.jpg"); }
+.ep .ep-channel-hero.is-employment { --hero-art: url("../../assets/hero/employment.jpg"); }
 
 @media (max-width: 1120px) {
   .ep .ep-resource-hero,

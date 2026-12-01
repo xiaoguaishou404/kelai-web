@@ -52,7 +52,13 @@ Node 版本要求 `>= 20.19`。
 
 页面内锚点写成完整路径形式（`#/platform/industry/company#company-products`），由 `ScrollManager` 解析第二段 `#` 并滚动。不要用裸的 `href="#id"`，那会覆盖掉 hash 路由本身。
 
-如果部署到子路径（例如 `/zjkg/`），只需要调整 Vite `base` 和 public 资源地址；`basename` 在 hash 模式下不生效。
+## 静态资源与部署路径
+
+构建使用相对 base（`base: "./"`），同一份 `dist` 可整体拷贝到根目录或任意子路径（如 `/abc/`），无需改代码或重新构建。
+
+- JS/TS 里拼接的资源地址统一用 `asset()`（`src/lib/asset.ts`），不要手写 `/` 开头的路径。
+- CSS 引用的图片放在 `src/assets/`，用相对 `url()`，构建工具会算出正确地址。
+- `index.html` 里的资源用相对 `./` 写法，构建时会按 base 重写。
 
 ## 目录
 

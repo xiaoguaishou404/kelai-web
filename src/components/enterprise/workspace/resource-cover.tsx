@@ -1,4 +1,5 @@
 import { Image } from "@/components/router/image";
+import { asset } from "@/lib/asset";
 
 const coverByCategory = new Map([
   ["数字设计", "highrise"],
@@ -80,7 +81,7 @@ export function ResourceCover({ id, kind, category = "", industry = "" }: {
   return (
     <div className="ep-resource-cover">
       <Image
-        src={`/resources/covers/zjkg/${coverId}.svg`}
+        src={asset(`resources/covers/zjkg/${coverId}.svg`)}
         alt=""
         fill
         sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 33vw"

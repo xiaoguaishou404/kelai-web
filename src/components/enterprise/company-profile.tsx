@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Image } from "@/components/router/image";
 import { Link } from "@/components/router/link";
+import { asset } from "@/lib/asset";
 import { BadgeCheck, BookOpen, BriefcaseBusiness, DraftingCompass, GraduationCap, UsersRound } from "lucide-react";
 import { IndustryHero } from "@/components/enterprise/industry-hero";
 import {
@@ -68,7 +69,7 @@ function CompanyOverview({ detailed = false }: { detailed?: boolean }) {
     <section className="ep-company-section ep-company-strengths" id="company-strengths" aria-labelledby="company-strengths-title">
       <div className="ep-company-strength-visual">
         <Image
-          src="/brand/zjkg-company.svg"
+          src={asset("brand/zjkg-company.svg")}
           alt="钢结构节点与模块化建筑"
           fill
           sizes="(max-width: 800px) 100vw, 42vw"
