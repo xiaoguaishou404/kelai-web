@@ -165,7 +165,7 @@ function WorkspaceShell({ path }: { path: string[] }) {
   );
 
   return (
-    <div className={`ep${companyPage ? " ep-company-shell ep-compact-shell" : ""}`}>
+    <div className={`ep${companyPage ? " ep-company-shell" : ""}`}>
       <header className="ep-header">
         <Link className="ep-brand" href="/platform/industry">
           <span className="ep-brand-lockup">
