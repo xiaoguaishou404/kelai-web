@@ -46,17 +46,13 @@ Node 版本要求 `>= 20.19`。
 
 ## 路由
 
-使用 BrowserRouter，路径统一挂载在 `/platform/*` 下。当前按域名根目录部署；部署到静态服务器时，需要把未知路径回落到 `index.html`。
+使用 `HashRouter`，业务路径统一挂载在 `#/platform/*` 下，例如 `https://example.com/#/platform/industry`。
 
-Nginx 示例：
+路由全部落在 `#` 之后，服务器只需要正常响应 `index.html`，**不需要配置 rewrite 回落**，静态托管或直接打开构建产物都能运行。
 
-```nginx
-location / {
-  try_files $uri $uri/ /index.html;
-}
-```
+页面内锚点写成完整路径形式（`#/platform/industry/company#company-products`），由 `ScrollManager` 解析第二段 `#` 并滚动。不要用裸的 `href="#id"`，那会覆盖掉 hash 路由本身。
 
-如果部署到子路径（例如 `/zjkg/`），需要同时调整 Vite `base`、Router `basename` 以及 public 资源地址，不能只改 Nginx。
+如果部署到子路径（例如 `/zjkg/`），只需要调整 Vite `base` 和 public 资源地址；`basename` 在 hash 模式下不生效。
 
 ## 目录
 

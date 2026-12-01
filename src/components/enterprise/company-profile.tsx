@@ -301,7 +301,7 @@ export function CompanyDetail() {
       </section>
       <nav className="ep-company-detail-nav ep-full-bleed" aria-label="企业详情导航">
         <div>
-          {detailSections.map(({ id, label }) => <a href={`#${id}`} key={id}>{label}</a>)}
+          {detailSections.map(({ id, label }) => <Link href={`/platform/industry/company#${id}`} key={id}>{label}</Link>)}
         </div>
       </nav>
       <CompanyMetrics />
