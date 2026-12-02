@@ -41,17 +41,18 @@ Node 版本要求 `>= 20.19`。
 
 ## 路由
 
-使用 BrowserRouter，路径统一挂载在 `/platform/*` 下。当前按域名根目录部署；部署到静态服务器时，需要把未知路径回落到 `index.html`。
+使用 `HashRouter`，业务路径统一挂载在 `#/platform/*` 下，例如 `https://example.com/#/platform/industry`。
 
-Nginx 示例：
+路由全部落在 `#` 之后，服务器只需要正常响应 `index.html`，**不需要配置 rewrite 回落**，静态托管或直接打开构建产物都能运行。
 
-```nginx
-location / {
-  try_files $uri $uri/ /index.html;
-}
-```
+页面内锚点写成完整路径形式（`#/platform/industry/company#company-products`），由 `ScrollManager` 解析第二段 `#` 并滚动。不要用裸的 `href="#id"`，那会覆盖掉 hash 路由本身。
 
-如果部署到子路径（例如 `/kelai/`），需要同时调整 Vite `base`、Router `basename` 以及 public 资源地址，不能只改 Nginx。
+## 静态资源与部署路径
+
+构建使用相对 base（`base: "./"`），同一份 `dist` 可整体拷贝到根目录或任意子路径（如 `/kelai/`），无需改代码或重新构建。
+
+- JS/TS 里拼接的资源地址统一用 `asset()`（`src/lib/asset.ts`），不要手写 `/` 开头的路径。
+- `index.html` 里的资源用相对 `./` 写法，构建时会按 base 重写。
 
 ## 目录
 

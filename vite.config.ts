@@ -3,6 +3,8 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  // 相对 base：同一份 dist 可放到根目录或任意子目录，不绑定具体部署路径。
+  base: "./",
   plugins: [react()],
   resolve: {
     alias: {

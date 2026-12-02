@@ -1,5 +1,6 @@
 import { Link } from "@/components/router/link";
 import { Image } from "@/components/router/image";
+import { asset } from "@/lib/asset";
 import { useNavigate } from "react-router-dom";
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { BriefcaseBusiness, ChevronDown, LogOut } from "lucide-react";
@@ -144,7 +145,7 @@ function WorkspaceShell({ path }: { path: string[] }) {
       <header className="ep-header">
         <Link className="ep-brand" href="/platform/industry">
           <span className="ep-brand-lockup">
-            <Image src="/brand/colasoft-logo.png" alt="科来" width={34} height={32} priority />
+            <Image src={asset("brand/colasoft-logo.png")} alt="科来" width={34} height={32} priority />
             <strong>科来网络</strong>
           </span>
           <span className="ep-brand-product">
@@ -245,7 +246,7 @@ function WorkspaceShell({ path }: { path: string[] }) {
         <div className="ep-footer-main">
           <div className="ep-footer-brand">
             <Link href="/platform/industry">
-              <Image src="/brand/colasoft-logo.png" alt="" width={34} height={32} />
+              <Image src={asset("brand/colasoft-logo.png")} alt="" width={34} height={32} />
               <strong>科来-知与</strong>
             </Link>
             <p>场景化产教融合平台，连接产业岗位、院校教学与人才评价。</p>
@@ -268,7 +269,7 @@ function WorkspaceShell({ path }: { path: string[] }) {
             <Link href="/platform/policy">国家政策</Link>
           </nav>
           <div className="ep-footer-qr">
-            <Image src="/brand/zhiyu-wechat-qr.png" alt="知与公众号二维码" width={92} height={92} />
+            <Image src={asset("brand/zhiyu-wechat-qr.png")} alt="知与公众号二维码" width={92} height={92} />
             <div>
               <strong>关注知与</strong>
               <span>扫码了解产业人才培养实践</span>

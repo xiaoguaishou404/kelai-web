@@ -661,7 +661,7 @@ export function JobView({ id }: { id?: string }) {
                 <h2>{item}</h2>
                 <p>{index === 0 ? "岗位能力达标后可关联认定" : "行业或企业认证参考"}</p>
               </div>
-              <Link className="ep-link ep-certificate-reference-link" href="/platform/assessment#certificate-resources">查看证书资源 <ArrowUpRight size={15} /></Link>
+              <Link className="ep-link ep-certificate-reference-link" href="/platform/assessment?tab=certificate">查看证书资源 <ArrowUpRight size={15} /></Link>
             </Card>
           )) : <Card className="ep-certificate-reference-empty"><Empty>当前岗位未配置关联证书。</Empty></Card>}
         </div>

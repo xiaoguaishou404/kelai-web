@@ -1,5 +1,6 @@
 import { Link } from "@/components/router/link";
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { ArrowUpRight, ChevronRight, Download, Search } from "lucide-react";
 import {
   abilityScores,
@@ -58,7 +59,7 @@ export function AssessmentDetail({ id }: { id: string }) {
           {job && <Link className="ep-row" href={`/platform/job/${job.id}`}><span className="ep-grow">{job.name}<small>{job.skills.join(" · ")}</small></span><ChevronRight size={15} /></Link>}
           {standard && <Link className="ep-row" href={`/platform/standard/${standard.id}`}><span className="ep-grow">{standard.name}<small>{standard.recognitionRule}</small></span><ChevronRight size={15} /></Link>}
           <h2>关联证书</h2>
-          <Link className="ep-link" href="/platform/assessment#certificate-resources">查看可关联证书资源 <ArrowUpRight size={15} /></Link>
+          <Link className="ep-link" href="/platform/assessment?tab=certificate">查看可关联证书资源 <ArrowUpRight size={15} /></Link>
         </Card>
       </div>
     </>
@@ -103,7 +104,8 @@ export function AssessmentView() {
   state,
   } = useWorkspacePage();
   const evaluationMethods = state.evaluationMethodCatalog;
-  const [topTab, setTopTab] = useState<"assessment" | "certificate">("assessment");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const topTab = searchParams.get("tab") === "certificate" ? "certificate" : "assessment";
   const [assessmentTab, setAssessmentTab] = useState("题库");
   const [assessmentJob, setAssessmentJob] = useState("全部岗位");
   const [assessmentType, setAssessmentType] = useState("全部类型");
@@ -113,15 +115,8 @@ export function AssessmentView() {
   const [certificateLevel, setCertificateLevel] = useState("全部等级");
   const [certificateIssuer, setCertificateIssuer] = useState("全部机构");
   const openTopTab = (tab: "assessment" | "certificate") => {
-    setTopTab(tab);
-    window.history.replaceState(null, "", tab === "certificate" ? "#certificate-resources" : window.location.pathname);
+    setSearchParams(tab === "certificate" ? { tab: "certificate" } : {}, { replace: true });
   };
-  useEffect(() => {
-    const sync = () => setTopTab(window.location.hash === "#certificate-resources" ? "certificate" : "assessment");
-    sync();
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
-  }, []);
   const eligibility = certificateEligibility(state);
   const questionBanks = publishedAssessmentList.filter((item) => item.kind === "题库");
   const assessmentPapers = publishedAssessmentList.filter((item) => item.kind === "试卷");

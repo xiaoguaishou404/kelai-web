@@ -12,8 +12,6 @@ export function ScrollManager() {
       return;
     }
 
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
-
     let attempts = 0;
     let frame = 0;
     let timer = 0;

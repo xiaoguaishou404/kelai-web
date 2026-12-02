@@ -1,12 +1,13 @@
 import { Image } from "@/components/router/image";
 import { Link } from "@/components/router/link";
+import { asset } from "@/lib/asset";
 
 export function IndustryHero() {
   return (
     <section className="ep-industry-hero ep-full-bleed" aria-labelledby="industry-hero-title">
       <Image
         className="ep-industry-hero-visual"
-        src="/brand/colasoft-fiber-hero-ice-blue.webp"
+        src={asset("brand/colasoft-fiber-hero-ice-blue.webp")}
         alt=""
         fill
         sizes="100vw"

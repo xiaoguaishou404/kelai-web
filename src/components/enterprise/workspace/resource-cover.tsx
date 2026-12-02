@@ -1,4 +1,5 @@
 import { Image } from "@/components/router/image";
+import { asset } from "@/lib/asset";
 
 const illustratedResourceIds = new Set([
   "service", "security", "presales", "observability", "deployment", "operations",
@@ -44,7 +45,7 @@ export function ResourceCover({ id, kind, category = "", industry = "" }: {
   return (
     <div className="ep-resource-cover">
       <Image
-        src={`/resources/covers/${coverId}.webp?v=2`}
+        src={asset(`resources/covers/${coverId}.webp?v=2`)}
         alt=""
         fill
         sizes="(max-width: 760px) 100vw, (max-width: 1024px) 50vw, 33vw"

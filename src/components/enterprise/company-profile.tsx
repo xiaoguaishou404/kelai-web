@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Image } from "@/components/router/image";
 import { Link } from "@/components/router/link";
+import { asset } from "@/lib/asset";
 import { BadgeCheck, BookOpen, BriefcaseBusiness, GraduationCap, Network, UsersRound } from "lucide-react";
 import { IndustryHero } from "@/components/enterprise/industry-hero";
 import {
@@ -68,7 +69,7 @@ function CompanyOverview({ detailed = false }: { detailed?: boolean }) {
     <section className="ep-company-section ep-company-strengths" id="company-strengths" aria-labelledby="company-strengths-title">
       <div className="ep-company-strength-visual">
         <Image
-          src="/brand/colasoft-company-strength.webp"
+          src={asset("brand/colasoft-company-strength.webp")}
           alt="蓝色网络数据流与可观测基础设施"
           fill
           sizes="(max-width: 800px) 100vw, 42vw"
@@ -301,7 +302,7 @@ export function CompanyDetail() {
       </section>
       <nav className="ep-company-detail-nav ep-full-bleed" aria-label="企业详情导航">
         <div>
-          {detailSections.map(({ id, label }) => <a href={`#${id}`} key={id}>{label}</a>)}
+          {detailSections.map(({ id, label }) => <Link href={`/platform/industry/company#${id}`} key={id}>{label}</Link>)}
         </div>
       </nav>
       <CompanyMetrics />

@@ -2,6 +2,7 @@ import {
   Activity, Award, BadgeCheck, Boxes, Building2, ChartNoAxesCombined, Cloud, Cpu,
   Fingerprint, Globe2, Layers3, Network, ScanLine, ShieldCheck, Sparkles,
 } from "lucide-react";
+import { asset } from "@/lib/asset";
 
 const official = "https://ai.colasoft.com.cn";
 
@@ -91,32 +92,32 @@ export const products = [
 
 export const industryPractices = [
   {
-    industry: "金融", title: "追踪核心交易链路", image: "/resources/covers/bank.webp", alt: "金融服务场景",
+    industry: "金融", title: "追踪核心交易链路", image: asset("resources/covers/bank.webp"), alt: "金融服务场景",
     detail: "金融交易跨越渠道、网关、应用和数据库。科来的公开案例将交易成功率、响应时间与单笔交易追踪关联，再用 RAS 查阅故障时间窗的报文，支持确认影响范围、明确责任边界及保障后的复盘。",
     url: `${official}/customers/financial-core-transaction`,
   },
   {
-    industry: "能源", title: "保障调度与生产连续性", image: "/resources/covers/energy.webp", alt: "能源设施场景",
+    industry: "能源", title: "保障调度与生产连续性", image: asset("resources/covers/energy.webp"), alt: "能源设施场景",
     detail: "在电网、油气和管网等场景，调度、监控与生产系统往往横跨多个数据中心和管理域。科来将关键链路状态、业务指标和告警事件放在同一时间线上，协助团队还原异常经过并形成运行风险报告。",
     url: `${official}/solutions/industries/energy-business-continuity`,
   },
   {
-    industry: "运营商", title: "观测云资源池与服务体验", image: "/resources/covers/cloud-migration.webp", alt: "云资源池场景",
+    industry: "运营商", title: "观测云资源池与服务体验", image: asset("resources/covers/cloud-migration.webp"), alt: "云资源池场景",
     detail: "当资源池中的业务访问变慢，问题可能来自虚拟网络、应用依赖或底层采集盲区。统一查看路径、业务体验和相关告警，可帮助运营团队明确问题所在的域，并用同一组指标评估服务质量。",
     url: companySources.cases,
   },
   {
-    industry: "先进制造", title: "梳理产线系统依赖", image: "/resources/covers/factory.webp", alt: "工业制造场景",
+    industry: "先进制造", title: "梳理产线系统依赖", image: asset("resources/covers/factory.webp"), alt: "工业制造场景",
     detail: "生产设备、测试系统、制造执行系统与数据平台互相依赖。科来公开资料覆盖 IT 与 OT 联合观测，重点关注链路波动是否影响产线、测试或数据采集，并为计划外停机复盘保留线索。",
     url: companySources.cases,
   },
   {
-    industry: "公共服务", title: "还原服务接口与用户影响", image: "/resources/covers/hospital.webp", alt: "公共服务设施场景",
+    industry: "公共服务", title: "还原服务接口与用户影响", image: asset("resources/covers/hospital.webp"), alt: "公共服务设施场景",
     detail: "公开案例围绕服务事项和接口链路建立体验视图，将接口响应与高保真回溯数据关联。多个系统承建方可以据此确认用户影响、协商责任边界，并跟踪服务改进情况。",
     url: `${official}/customers/public-service-experience`,
   },
   {
-    industry: "智算中心", title: "分析训练作业的长尾", image: "/resources/covers/dc-change.webp", alt: "数据中心设施场景",
+    industry: "智算中心", title: "分析训练作业的长尾", image: asset("resources/covers/dc-change.webp"), alt: "数据中心设施场景",
     detail: "在大模型训练集群中，个别节点掉队会拖慢整体作业。通过主机与网络遥测对照 GPU 利用率、网卡状态和训练阶段，可以为定位通信拥塞及集群性能问题提供线索。",
     url: `${official}/products/ai-computing-observability`,
   },
