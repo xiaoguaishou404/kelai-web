@@ -146,7 +146,7 @@ export const industryPractices = [
   {
     industry: "超高层",
     title: "深圳湾超级总部基地 C 塔",
-    image: asset("resources/covers/zjkg/highrise.svg"),
+    image: asset("resources/covers/zjkg/scene-bank.jpg"),
     alt: "超高层钢结构与智慧建造",
     detail: "400 米级双子塔项目启用钢结构智慧建造中心，以可移动“智慧胶囊工厂”集成柔性焊接机器人，探索高空钢结构的工厂化建造方式。",
     url: companySources.cTower,
@@ -154,7 +154,7 @@ export const industryPractices = [
   {
     industry: "大跨度场馆",
     title: "深圳体育中心改造",
-    image: asset("resources/covers/zjkg/venue.svg"),
+    image: asset("resources/covers/zjkg/scene-payment-peak.jpg"),
     alt: "大跨度场馆屋盖",
     detail: "作为第十五届全运会重要场馆，改造在保留城市记忆的同时提升结构安全、赛事功能与公共开放体验。",
     url: companySources.cityRenewal,
@@ -162,7 +162,7 @@ export const industryPractices = [
   {
     industry: "城市更新",
     title: "百姓书房与宝安 1990",
-    image: asset("resources/covers/zjkg/renewal.svg"),
+    image: asset("resources/covers/zjkg/scene-cloud-migration.jpg"),
     alt: "历史街区与公共文化空间更新",
     detail: "把 1990 年代老建筑转化为 24 小时公共阅读空间和文化场馆，以钢结构加建、BIM 与模块化建造缩短工期并保留城市记忆。",
     url: companySources.cityRenewal,
@@ -170,7 +170,7 @@ export const industryPractices = [
   {
     industry: "模块化建筑",
     title: "湾区会展国际酒店与模块化学校",
-    image: asset("resources/covers/zjkg/modular.svg"),
+    image: asset("resources/covers/zjkg/scene-factory.jpg"),
     alt: "模块化箱体建筑",
     detail: "以 ME-House 体系完成永久性模块化酒店、学校和公寓，工厂集成结构、机电与内装，现场以吊装和接口连接快速交付。",
     url: companySources.gsBuilding,
@@ -178,7 +178,7 @@ export const industryPractices = [
   {
     industry: "智能工厂",
     title: "惠州模块化制造基地",
-    image: asset("resources/covers/zjkg/factory.svg"),
+    image: asset("resources/covers/zjkg/scene-energy.jpg"),
     alt: "智能工厂与焊接产线",
     detail: "以智能生产线和“灵犀魔方”产线智能体组织构件生产，通过节拍管理、机器人协同和质量追溯稳定工厂交付。",
     url: companySources.smartConstruction,
@@ -186,7 +186,7 @@ export const industryPractices = [
   {
     industry: "既有建筑",
     title: "上海康健路原拆原建",
-    image: asset("resources/covers/zjkg/retrofit.svg"),
+    image: asset("resources/covers/zjkg/scene-ranch-encryption.jpg"),
     alt: "既有住宅检测与改造",
     detail: "上海首个原拆原建钢结构住宅样板工程，以钢结构装配式体系在有限场地内完成拆除重建，探索老旧住宅更新的技术与管理路径。",
     url: companySources.kangjianRoad,

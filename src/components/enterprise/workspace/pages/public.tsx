@@ -257,7 +257,7 @@ export function ResourcesView() {
         <div className="ep-grid">
           {listedJobs.map((item) => (
             <Link className="ep-card ep-resource-card-link" href={`/platform/job/${item.id}`} aria-label={`查看岗位 ${item.name}`} key={item.id}>
-              <ResourceCover id={item.id} kind="job" category={item.category} industry={item.industry} />
+              <ResourceCover id={item.id} kind="job" />
               <div className="ep-cardbody">
                 <div className="ep-chips">
                   <Tag>{item.stage}</Tag>
@@ -277,7 +277,7 @@ export function ResourcesView() {
         <div className="ep-grid">
           {scenes.filter((item) => resourceVisible(state, item.id) && (filter === "全部" || item.industry === filter) && matching(item.name)).map((item) => (
             <Link className="ep-card ep-resource-card-link" href={`/platform/scene/${item.id}`} aria-label={`查看场景 ${item.name}`} key={item.id}>
-              <ResourceCover id={item.id} kind="scene" industry={item.industry} />
+              <ResourceCover id={item.id} kind="scene" />
               <div className="ep-cardbody">
                 <div className="ep-chips">
                   <Tag>{item.difficulty}</Tag>
