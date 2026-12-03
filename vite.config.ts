@@ -10,6 +10,8 @@ export default defineConfig({
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
+    // three 必须保持单实例，多副本会导致 3d-force-graph 的 Sprite 标签与射线拾取失效
+    dedupe: ["three"],
   },
   build: {
     target: "es2022",

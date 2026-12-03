@@ -1,7 +1,7 @@
 import { Link } from "@/components/router/link";
 import { Image } from "@/components/router/image";
 import { asset } from "@/lib/asset";
-import { useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import {
   Activity,
   ArrowUpRight,
@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   ChevronRight,
   GraduationCap,
+  Network,
   Search,
 } from "lucide-react";
 import {
@@ -32,6 +33,15 @@ import { ResourceBuilder, ResourcePreview } from "@/components/enterprise/resour
 import { useWorkspacePage } from "@/components/enterprise/workspace/page-runtime";
 import { ResourceCover } from "@/components/enterprise/workspace/resource-cover";
 import { Btn, Card, Empty, History, Metric, RadarView, Tag } from "@/components/enterprise/workspace/ui";
+import { KnowledgeGraph3D } from "@/components/knowledge-graph";
+import {
+  buildJobKnowledgeGraph,
+  buildResourceKnowledgeGraph,
+  jobKnowledgeTypes,
+  resourceHref,
+  RESOURCE_NODE_TYPES,
+} from "@/components/knowledge-graph/data";
+import type { KgGraphNode } from "@/components/knowledge-graph/types";
 
 export function IndustryView() {
   const { jobs, notify, scenes, state, updateMajorGroup } = useWorkspacePage();
@@ -236,6 +246,9 @@ export function ResourcesView() {
               <button type="button" className={tab === "场景" ? "is-active" : ""} onClick={() => browseResources("场景")}>
                 <Activity size={16} />实践场景
               </button>
+              <button type="button" className={tab === "资源图谱" ? "is-active" : ""} onClick={() => browseResources("资源图谱")}>
+                <Network size={16} />资源图谱
+              </button>
             </div>
             <div className="ep-resource-hero-metrics" aria-label="资源概览">
               {resourceOverview.map((item, index) => (
@@ -261,7 +274,9 @@ export function ResourcesView() {
           <Tag>{tab === "场景" ? "实践场景" : tab === "资源图谱" ? "资源图谱" : "产业岗位"}</Tag>
           <span>{tab === "场景" ? "按行业、岗位和任务筛选真实实践场景" : tab === "资源图谱" ? "查看岗位、场景、课程和评价关系" : "按产业链阶段、行业与能力方向浏览岗位"}</span>
         </div>
-        <label className="ep-search"><Search size={16} /><input aria-label="搜索资源" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜索岗位、场景或技能" /></label>
+        {tab !== "资源图谱" && (
+          <label className="ep-search"><Search size={16} /><input aria-label="搜索资源" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="搜索岗位、场景或技能" /></label>
+        )}
       </div>
       {tab === "岗位" && (
         <div className="ep-grid">
@@ -336,50 +351,64 @@ export function ResourceCard({ resource, showCover = false, href }: { resource: 
 }
 
 function ResourceGraph() {
-  const { state } = useWorkspacePage();
-  const visibleResources = state.resources.filter((item) => resourceVisible(state, item.id));
-  const jobResources = visibleResources.filter((item) => item.type === "岗位");
-  const sceneResources = visibleResources.filter((item) => item.type === "场景");
-  const courseResources = visibleResources.filter((item) => item.type === "课程");
-  const assessmentResources = visibleResources.filter((item) => item.type === "测评" || item.type === "评价标准");
+  const { go, state } = useWorkspacePage();
+  const graphResources = useMemo(
+    () =>
+      state.resources
+        .filter((item) => resourceVisible(state, item.id))
+        .map((item) => ({ ...item, name: resourceName(state, item.id, item.name) })),
+    [state],
+  );
+  const graph = useMemo(() => buildResourceKnowledgeGraph(graphResources), [graphResources]);
   return (
     <Card>
-      <div className="ep-section-title"><div><h2>岗位 · 场景 · 课程 · 评价</h2><p>资源之间通过能力点和真实任务形成培养关系。</p></div><Tag>{visibleResources.length} 项资源</Tag></div>
-      <div className="ep-resource-relation-map">
-        <section>
-          <small>岗位标准</small>
-          {jobResources.map((resource) => <Link href={`/platform/resource/${resource.id}`} key={resource.id}>{resourceName(state, resource.id, resource.name)}</Link>)}
-        </section>
-        <i />
-        <section>
-          <small>实践场景</small>
-          {sceneResources.map((resource) => <Link href={`/platform/resource/${resource.id}`} key={resource.id}>{resourceName(state, resource.id, resource.name)}</Link>)}
-        </section>
-        <i />
-        <section>
-          <small>课程内容</small>
-          {courseResources.map((resource) => <Link href={`/platform/resource/${resource.id}`} key={resource.id}>{resourceName(state, resource.id, resource.name)}</Link>)}
-        </section>
-        <i />
-        <section>
-          <small>评价与认定</small>
-          {assessmentResources.map((resource) => <Link href={`/platform/resource/${resource.id}`} key={resource.id}>{resourceName(state, resource.id, resource.name)}</Link>)}
-        </section>
+      <div className="ep-section-title">
+        <div><h2>资源关系</h2></div>
+        <Tag>{graph.nodes.length} 项资源</Tag>
       </div>
-      <div className="ep-resource-relation-links">
-        {jobResources.map((resource) => {
-          const related = resource.relatedIds.map((id) => resourceById(state, id)).filter((item): item is Resource => Boolean(item));
-          return <div key={resource.id}><b>{resource.name}</b><span>{related.map((item) => item.name).join(" · ") || "待关联"}</span></div>;
-        })}
-      </div>
+      <Suspense fallback={<div className="kg-graph kg-graph-loading" aria-hidden="true" />}>
+        <KnowledgeGraph3D
+          data={graph}
+          nodeTypes={RESOURCE_NODE_TYPES}
+          nodeTooltip={resourceNodeTooltip}
+          onNodeDoubleClick={(node) => {
+            const resourceId = node.payload?.resourceId;
+            const resourceType = node.payload?.resourceType;
+            if (typeof resourceId === "string" && typeof resourceType === "string") {
+              go(resourceHref(resourceType as Resource["type"], resourceId).replace(/^\/platform\//, ""));
+            }
+          }}
+          empty="暂无可展示的资源关系"
+        />
+      </Suspense>
     </Card>
   );
+}
+
+function resourceNodeTooltip(node: KgGraphNode) {
+  const type = typeof node.payload?.resourceType === "string" ? node.payload.resourceType : "";
+  const status = typeof node.payload?.status === "string" ? node.payload.status : "";
+  return `${node.name}${type ? `<br/>${type}${status ? ` · ${status}` : ""}` : ""}`;
+}
+
+function jobNodeTooltip(node: KgGraphNode) {
+  if (node.nodeType === "JOB_ABILITY") {
+    const level = typeof node.payload?.level === "string" ? node.payload.level : "";
+    const weight = typeof node.payload?.weight === "number" ? node.payload.weight : undefined;
+    return `岗位能力：${node.name}${level ? `<br/>等级：${level}` : ""}${weight ? `<br/>权重：${weight}%` : ""}`;
+  }
+  if (node.nodeType === "JOB_TASK") {
+    const sceneName = typeof node.payload?.sceneName === "string" ? node.payload.sceneName : "";
+    return `工作任务：${node.name}${sceneName ? `<br/>所属场景：${sceneName}` : ""}`;
+  }
+  return undefined;
 }
 
 export function JobView({ id }: { id?: string }) {
   const {
   courses,
   evaluationStandard,
+  go,
   jobs,
   publishedAssessmentList,
   publishedStandardList,
@@ -389,6 +418,11 @@ export function JobView({ id }: { id?: string }) {
   } = useWorkspacePage();
   const [detailTab, setDetailTab] = useState("overview");
   const job = jobs.find((item) => item.id === id);
+  const jobKnowledgeGraph = useMemo(
+    () => (job ? buildJobKnowledgeGraph(job, scenes.filter((item) => item.jobId === job.id)) : { nodes: [], links: [] }),
+    [job, scenes],
+  );
+  const jobGraphNodeTypes = useMemo(() => (job ? jobKnowledgeTypes(job) : []), [job]);
   const path = job ? learningPathProgress(state, job.id) : undefined;
   const pathNodes = path?.nodes ?? [];
   if (!job) return <Empty>岗位不存在。</Empty>;
@@ -405,7 +439,6 @@ export function JobView({ id }: { id?: string }) {
   const relatedCourses = courses.filter((item) => (job.courseIds ?? []).includes(item.id) && (state.role === "manage" || resourceVisible(state, item.id)));
   const jobRights = resourceById(state, job.id)?.rights;
   const strategy = relatedStandards[0] ?? (job.id === "service" ? evaluationStandard : undefined);
-  const knowledgeNodes = [...(job.skills ?? []), ...(job.abilityPoints ?? []).map((item) => item.name)].slice(0, 14);
   const jobTabs = [
     ["overview", "岗位概况"],
     ["duties", "岗位职责"],
@@ -544,13 +577,19 @@ export function JobView({ id }: { id?: string }) {
       )}
       {detailTab === "knowledge" && (
         <Card>
-          <h2>岗位知识图谱</h2>
-          <div className="ep-knowledge-map">
-            <div className="ep-knowledge-core"><BriefcaseBusiness size={24} /><b>{job.name}</b></div>
-            <div className="ep-knowledge-nodes">
-              {knowledgeNodes.map((node, index) => <span className={`node-${index % 3}`} key={node}>{node}</span>)}
-            </div>
-          </div>
+          <Suspense fallback={<div className="kg-graph kg-graph-loading" aria-hidden="true" />}>
+            <KnowledgeGraph3D
+              data={jobKnowledgeGraph}
+              nodeTypes={jobGraphNodeTypes}
+              updateTime={resourceById(state, job.id)?.updatedAt?.slice(0, 10)}
+              nodeTooltip={jobNodeTooltip}
+              onNodeDoubleClick={(node) => {
+                const sceneId = node.payload?.sceneId;
+                if (node.nodeType === "JOB_TASK" && typeof sceneId === "string") go(`scene/${sceneId}`);
+              }}
+              empty="当前岗位暂无可展示的知识关系"
+            />
+          </Suspense>
         </Card>
       )}
       {detailTab === "certificate" && (

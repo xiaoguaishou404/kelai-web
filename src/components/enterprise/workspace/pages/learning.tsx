@@ -1,7 +1,6 @@
 import { Link } from "@/components/router/link";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import {
-  Activity,
   ArrowUpRight,
   BookOpen,
   BriefcaseBusiness,
@@ -23,6 +22,7 @@ import {
   resourceName,
   resourceRightsBlockedReason,
   resourceVisible,
+  resourceById,
   resumeComplete,
   sceneProgressFor,
   taskDetailById,
@@ -48,6 +48,9 @@ import {
   Tag,
   applicationTone,
 } from "@/components/enterprise/workspace/ui";
+import { KnowledgeGraph3D } from "@/components/knowledge-graph";
+import { buildSceneKnowledgeGraph, SCENE_NODE_TYPES } from "@/components/knowledge-graph/data";
+import type { KgGraphNode } from "@/components/knowledge-graph/types";
 
 export function StudentHome() {
   const { checkInSession, jobById, notify, sceneById, state, taskStatusTone } = useWorkspacePage();
@@ -276,7 +279,7 @@ function ScenePanel({
   activeTaskIndex: number;
   setActiveTaskIndex: (value: number) => void;
 }) {
-  const { state, taskStatus, taskStatusTone } = useWorkspacePage();
+  const { jobById, state, taskStatus, taskStatusTone } = useWorkspacePage();
   const [resourcePreview, setResourcePreview] = useState<string | null>(null);
   const progress = sceneProgressFor(state, scene.id);
   const taskDetails = scene.taskDetails ?? [];
@@ -285,6 +288,11 @@ function ScenePanel({
     ? taskSubmissionFor(state, scene.id, activeTask.id)
     : undefined;
   const legacyReview = workReview(work);
+  const sceneJob = jobById(scene.jobId);
+  const sceneKnowledgeGraph = useMemo(
+    () => buildSceneKnowledgeGraph(scene, sceneJob),
+    [scene, sceneJob],
+  );
   const tabs = [
     ["overview", `任务概览 ${progress.completedCount}/${progress.taskCount}`],
     ["resources", `资源中心 ${scene.resourceItems?.length ?? 0}`],
@@ -395,13 +403,21 @@ function ScenePanel({
       )}
       {activeTab === "knowledge" && (
         <Card>
-          <h2>场景知识图谱</h2>
-          <div className="ep-knowledge-map">
-            <div className="ep-knowledge-core"><Activity size={24} /><b>{scene.name}</b></div>
-            <div className="ep-knowledge-nodes">
-              {[...taskDetails.map((item) => item.title), ...dimensions.filter((_, index) => scene.abilityWeights[index] > 0)].map((item, index) => <span className={`node-${index % 3}`} key={`${item}-${index}`}>{item}</span>)}
-            </div>
-          </div>
+          <Suspense fallback={<div className="kg-graph kg-graph-loading" aria-hidden="true" />}>
+            <KnowledgeGraph3D
+              data={sceneKnowledgeGraph}
+              nodeTypes={SCENE_NODE_TYPES}
+              updateTime={resourceById(state, scene.id)?.updatedAt?.slice(0, 10)}
+              nodeTooltip={sceneNodeTooltip}
+              onNodeDoubleClick={(node) => {
+                const index = node.payload?.index;
+                if (node.nodeType === "SCENE_TASK" && typeof index === "number" && index >= 0 && index < taskDetails.length) {
+                  openTask(index);
+                }
+              }}
+              empty="当前场景暂无可展示的知识关系"
+            />
+          </Suspense>
         </Card>
       )}
       {activeTab === "task" && activeTask && (
@@ -658,4 +674,23 @@ function TaskWorkspace({
       </Card>
     </div>
   );
+}
+
+function sceneNodeTooltip(node: KgGraphNode) {
+  if (node.nodeType === "SCENE_TASK") {
+    const type = typeof node.payload?.type === "string" ? node.payload.type : "";
+    const minutes = typeof node.payload?.minutes === "number" ? node.payload.minutes : undefined;
+    const weight = typeof node.payload?.weight === "number" ? node.payload.weight : undefined;
+    const meta = [type, minutes ? `${minutes} 分钟` : "", weight !== undefined ? `权重 ${weight}%` : ""]
+      .filter(Boolean)
+      .join(" · ");
+    return `任务：${node.name}${meta ? `<br/>${meta}` : ""}`;
+  }
+  if (node.nodeType === "SCENE_ABILITY") {
+    const level = typeof node.payload?.level === "string" ? node.payload.level : "";
+    const weight = typeof node.payload?.weight === "number" ? Math.round(node.payload.weight * 100) : undefined;
+    const meta = [level, weight !== undefined ? `场景权重 ${weight}%` : ""].filter(Boolean).join(" · ");
+    return `能力点：${node.name}${meta ? `<br/>${meta}` : ""}`;
+  }
+  return undefined;
 }
