@@ -7,7 +7,7 @@ export function IndustryHero() {
     <section className="ep-industry-hero ep-full-bleed" aria-labelledby="industry-hero-title">
       <Image
         className="ep-industry-hero-visual"
-        src={asset("brand/colasoft-fiber-hero-ice-blue.webp")}
+        src={asset("hero/industry-hero.jpg")}
         alt=""
         fill
         sizes="100vw"

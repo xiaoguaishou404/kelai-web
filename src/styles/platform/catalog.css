@@ -1984,9 +1984,9 @@
   gap: calc(var(--scale-base) * 5);
   margin-top: calc(var(--scale-base) * 28);
   padding: calc(var(--scale-base) * 4);
-  border: calc(var(--scale-base) * 1) solid rgb(255 255 255 / 24%);
+  border: calc(var(--scale-base) * 1) solid rgb(30 66 133 / 16%);
   border-radius: calc(var(--scale-base) * 12);
-  background: rgb(255 255 255 / 10%);
+  background: rgb(255 255 255 / 52%);
 }
 .ep .ep-resource-mode-switch button {
   display: inline-flex;
@@ -1997,7 +1997,7 @@
   padding: 0 calc(var(--scale-base) * 16);
   border: 0;
   border-radius: calc(var(--scale-base) * 8);
-  color: rgb(255 255 255 / 78%);
+  color: #3a5680;
   background: transparent;
 }
 .ep .ep-resource-mode-switch button.is-active {

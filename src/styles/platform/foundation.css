@@ -149,8 +149,7 @@
     color: #8b99ab;
     transition: transform .2s ease;
   }
-  .ep-account:hover .ep-user-chevron,
-  .ep-account:focus-within .ep-user-chevron {
+  .ep-account.is-open .ep-user-chevron {
     transform: rotate(180deg);
   }
   .ep-user-menu {
@@ -182,8 +181,7 @@
     background: #fff;
     transform: translateY(calc(var(--scale-base) * 5)) rotate(45deg);
   }
-  .ep-account:hover .ep-user-menu,
-  .ep-account:focus-within .ep-user-menu {
+  .ep-account.is-open .ep-user-menu {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
@@ -1901,55 +1899,6 @@
     }
     .ep-capacity-row {
       grid-template-columns: 1fr;
-    }
-  }
-}
-
-@media screen and (max-width: 760px) {
-  .ep.ep-compact-shell {
-    .ep-header,
-    .ep-nav,
-    .ep-sidebar:not(.ep-console-sidebar-aside) {
-      --scale-base: 1px;
-      font-size: calc(var(--scale-base) * 13);
-    }
-
-    .ep-header {
-      min-height: calc(var(--scale-base) * 58);
-      gap: calc(var(--scale-base) * 8);
-      flex-wrap: nowrap;
-      padding: calc(var(--scale-base) * 6) calc(var(--scale-base) * 17);
-    }
-
-    .ep-header-right { width: auto; }
-
-    .ep-brand-lockup { gap: calc(var(--scale-base) * 7); }
-
-    .ep-brand-product b { font-size: calc(var(--scale-base) * 13); }
-
-    .ep-brand-product small,
-    .ep-user-copy { display: none; }
-
-    .ep-user {
-      min-height: calc(var(--scale-base) * 44);
-      gap: calc(var(--scale-base) * 3);
-    }
-
-    .ep-nav {
-      gap: calc(var(--scale-base) * 21);
-      padding-inline: calc(var(--scale-base) * 17);
-
-      a {
-        flex-shrink: 0;
-        padding-block: calc(var(--scale-base) * 11) calc(var(--scale-base) * 9);
-      }
-    }
-
-    .ep-sidebar:not(.ep-console-sidebar-aside) {
-      gap: calc(var(--scale-base) * 3);
-      padding: calc(var(--scale-base) * 5) calc(var(--scale-base) * 8);
-
-      a { padding: calc(var(--scale-base) * 9) calc(var(--scale-base) * 11); }
     }
   }
 }

@@ -2,7 +2,7 @@ import { Link } from "@/components/router/link";
 import { Image } from "@/components/router/image";
 import { asset } from "@/lib/asset";
 import { useNavigate } from "react-router-dom";
-import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { BriefcaseBusiness, ChevronDown, LogOut } from "lucide-react";
 import type { Role } from "@/lib/enterprise-workspace";
 import { useWorkspace, WorkspaceProvider } from "@/components/enterprise/workspace-store";
@@ -70,6 +70,8 @@ function WorkspaceShell({ path }: { path: string[] }) {
   const navigate = useNavigate();
   const { state, hydrated, setRole, markGuideSeen } = useWorkspace();
   const [notice, setNotice] = useState("");
+  const [accountOpen, setAccountOpen] = useState(false);
+  const accountRef = useRef<HTMLDivElement>(null);
   const page = path.join("/") || "industry";
   const title = pageTitle(page);
   const companyPage = page === "industry" || page === "industry/company";
@@ -129,6 +131,22 @@ function WorkspaceShell({ path }: { path: string[] }) {
     return () => window.clearTimeout(timer);
   }, [notice]);
 
+  useEffect(() => {
+    if (!accountOpen) return;
+    const closeOnOutside = (event: PointerEvent) => {
+      if (!accountRef.current?.contains(event.target as Node)) setAccountOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setAccountOpen(false);
+    };
+    window.addEventListener("pointerdown", closeOnOutside);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      window.removeEventListener("pointerdown", closeOnOutside);
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [accountOpen]);
+
   if (!hydrated) {
     return <div className="ep-loading">正在载入演示数据…</div>;
   }
@@ -142,7 +160,7 @@ function WorkspaceShell({ path }: { path: string[] }) {
   );
 
   return (
-    <div className={`ep${companyPage ? " ep-company-shell ep-compact-shell" : ""}`}>
+    <div className={`ep${companyPage ? " ep-company-shell" : ""}`}>
       <header className="ep-header">
         <Link className="ep-brand" href="/platform/industry">
           <span className="ep-brand-lockup">
@@ -155,30 +173,40 @@ function WorkspaceShell({ path }: { path: string[] }) {
           </span>
         </Link>
         <div className="ep-header-right">
-          <div className="ep-account">
-            <button className="ep-user" type="button" aria-haspopup="menu" aria-label={`${accountName} · ${workspaceLabel}`}>
-              <span className="ep-user-avatar" aria-hidden="true">{accountName.slice(0, 1)}</span>
-              <span className="ep-user-copy">
-                <b>{accountName}</b>
-                <small>{workspaceLabel}</small>
-              </span>
-              <ChevronDown className="ep-user-chevron" size={14} />
-            </button>
-            <div className="ep-user-menu" role="menu">
-              <Link href={`/platform/${workspaceHome}`} role="menuitem">
-                <span className="ep-user-menu-icon"><BriefcaseBusiness size={16} /></span>
-                <span>
-                  <b>我的工作</b>
+          {page !== "login" && (
+            <div className={`ep-account${accountOpen ? " is-open" : ""}`} ref={accountRef}>
+              <button
+                className="ep-user"
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded={accountOpen}
+                aria-controls="ep-account-menu"
+                aria-label={`${accountName} · ${workspaceLabel}`}
+                onClick={() => setAccountOpen((open) => !open)}
+              >
+                <span className="ep-user-avatar" aria-hidden="true">{accountName.slice(0, 1)}</span>
+                <span className="ep-user-copy">
+                  <b>{accountName}</b>
                   <small>{workspaceLabel}</small>
                 </span>
-              </Link>
-              <span className="ep-user-menu-divider" />
-              <Link href="/platform/login" role="menuitem">
-                <span className="ep-user-menu-icon"><LogOut size={16} /></span>
-                <span><b>切换身份</b></span>
-              </Link>
+                <ChevronDown className="ep-user-chevron" size={14} />
+              </button>
+              <div className="ep-user-menu" id="ep-account-menu" role="menu">
+                <Link href={`/platform/${workspaceHome}`} role="menuitem" onClick={() => setAccountOpen(false)}>
+                  <span className="ep-user-menu-icon"><BriefcaseBusiness size={16} /></span>
+                  <span>
+                    <b>我的工作</b>
+                    <small>{workspaceLabel}</small>
+                  </span>
+                </Link>
+                <span className="ep-user-menu-divider" />
+                <Link href="/platform/login" role="menuitem" onClick={() => setAccountOpen(false)}>
+                  <span className="ep-user-menu-icon"><LogOut size={16} /></span>
+                  <span><b>切换身份</b></span>
+                </Link>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </header>
       {page !== "login" && (

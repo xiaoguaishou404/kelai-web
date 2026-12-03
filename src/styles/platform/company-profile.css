@@ -1,22 +1,7 @@
 .ep.ep-company-shell {
   background: #f5f7fb;
 
-  @media (600px < width < 1440px) {
-    --scale-base: clamp(.84px, calc(100vw / 1440), 1px);
-  }
-
-  @media (min-width: 761px) {
-    .ep-header { height: calc(var(--scale-base) * 68); }
-  }
-
-  .ep-brand-product small { display: none; }
-
-  .ep-brand-product b {
-    color: #42546c;
-    font-size: max(.875rem, calc(var(--scale-base) * 15));
-    letter-spacing: .04em;
-  }
-
+  /* 顶栏、导航、页脚与正文统一使用全局缩放基准 */
   .ep-main {
     --company-content: calc(var(--scale-base) * 1328);
     --company-gutter: calc(var(--scale-base) * 40);
@@ -25,26 +10,6 @@
   }
 
   @media (max-width: 760px) {
-    .ep-header, .ep-nav {
-      --scale-base: inherit;
-      font-size: max(.8125rem, calc(var(--scale-base) * 14));
-    }
-
-    .ep-header {
-      min-height: max(3.25rem, calc(var(--scale-base) * 58));
-      padding-inline: max(1rem, calc(var(--scale-base) * 17));
-    }
-
-    .ep-brand-lockup strong, .ep-brand-product b {
-      font-size: max(.8125rem, calc(var(--scale-base) * 14));
-    }
-
-    .ep-user { min-height: max(2.75rem, calc(var(--scale-base) * 44)); }
-    .ep-user-avatar {
-      width: max(1.75rem, calc(var(--scale-base) * 32));
-      height: max(1.75rem, calc(var(--scale-base) * 32));
-    }
-
     .ep-main {
       --company-gutter: max(1rem, calc(var(--scale-base) * 28));
       --ep-main-gutter-x: var(--company-gutter);
