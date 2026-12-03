@@ -23,6 +23,7 @@ import {
 import { WorkspaceRuntimeProvider } from "@/components/enterprise/workspace/runtime";
 import { Card } from "@/components/enterprise/workspace/ui";
 import { StudentPortrait } from "@/components/enterprise/workspace/student-portrait";
+import { MyScheduleView } from "@/components/enterprise/workspace/my-schedule";
 import { LoginView, TeacherGuide } from "@/components/enterprise/workspace/pages/entry";
 import { IndustryView, JobView, ResourcesView, ResourceView } from "@/components/enterprise/workspace/pages/public";
 import {
@@ -341,11 +342,13 @@ function renderPage(path: string[], page: string, notify: (message: string) => v
   if (path[0] === "course") return <CourseView id={path[1]} />;
   if (path[0] === "resource") return <ResourceView id={path[1]} />;
   if (page === "learning") return <StudentHome />;
+  if (page === "learning/schedule") return <MyScheduleView viewer="student" />;
   if (page === "learning/portrait") return <StudentPortrait />;
   if (page === "learning/projects") return <StudentApplications kind="project" />;
   if (page === "learning/applications") return <StudentApplications kind="job" />;
   if (page === "learning/resume") return <ResumeView />;
   if (page === "teacher") return <TeacherHome />;
+  if (page === "teacher/schedule") return <MyScheduleView viewer="teacher" />;
   if (page === "teacher/classes") return <ClassesView />;
   if (page === "teacher/classroom") return <ClassroomView />;
   if (page === "teacher/reviews") return <ReviewsView />;

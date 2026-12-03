@@ -114,6 +114,7 @@ export function createPlatformAdminSeed(): PlatformAdminState {
     ai: "AIS",
   };
   platformDefinitions.forEach((definition, platformIndex) => {
+    if (definition.id === "affairs") return;
     definition.groups.forEach((group, groupIndex) => {
       group.pages.slice(0, 2).forEach((pageDefinition, pageIndex) => {
         const index = platformIndex * 10 + groupIndex * 2 + pageIndex + 1;
@@ -138,6 +139,7 @@ export function createPlatformAdminSeed(): PlatformAdminState {
   });
 
   platformDefinitions.forEach((definition, platformIndex) => {
+    if (definition.id === "affairs") return;
     definition.groups.forEach((group, groupIndex) => {
       group.pages.forEach((pageDefinition, pageIndex) => {
         const existing = records.filter(
@@ -169,7 +171,7 @@ export function createPlatformAdminSeed(): PlatformAdminState {
   });
 
   const workflows: ApprovalWorkflow[] = platformDefinitions
-    .filter((definition) => ["career", "scene", "course", "ability", "affairs"].includes(definition.id))
+    .filter((definition) => ["career", "scene", "course", "ability"].includes(definition.id))
     .map((definition) => ({
       id: `flow-${definition.id}`,
       platformId: definition.id,

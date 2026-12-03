@@ -195,11 +195,15 @@ export const platformDefinitions: PlatformDefinition[] = [
       {
         id: "organization",
         label: "教务管理",
-        description: "组织、师生与教学归属",
+        description: "组织、专业、师生与教务基础数据",
         pages: [
-          page("org", "组织架构", "维护院系、专业和班级", "组织"),
-          page("students", "学生管理", "维护在籍学生与班级归属", "学生"),
-          page("teachers", "教职工管理", "维护授课教师与教务人员", "教职工"),
+          page("org", "组织架构", "维护院系、专业与班级树", "组织"),
+          page("majors", "专业管理", "维护专业代码、别名与启用状态", "专业"),
+          page("students", "学生管理", "维护学籍、班级归属与在读状态", "学生"),
+          page("teachers", "教职工管理", "维护教师档案、职称与授课归属", "教职工"),
+          page("relations", "人员关系", "维护上下级、指导与协同关系", "关系"),
+          page("positions", "职位管理", "维护教职工职位与关联人数", "职位"),
+          page("config", "教务配置", "维护学期、场地与排课节次", "配置"),
         ],
       },
       {
@@ -207,10 +211,20 @@ export const platformDefinitions: PlatformDefinition[] = [
         label: "教学管理",
         description: "方案、计划、课表与画像",
         pages: [
-          page("programs", "人才培养方案", "组织课程、场景和能力培养要求", "培养方案"),
-          page("teaching-plans", "教学计划", "规划学期教学内容与进度", "教学计划"),
-          page("scheduling", "排课管理", "安排教师、班级、场景和场地", "排课"),
+          page("programs", "人才培养方案", "组织课程、场景、实践模块与培养目标", "培养方案"),
+          page("teaching-plans", "教学计划", "按学期从已发布方案生成教学计划", "教学计划"),
+          page("scheduling", "排课管理", "安排班级、教师、场地并发布课表", "排课"),
           page("portraits", "学生画像", "查看班级与学生能力达成", "画像", ["export"]),
+        ],
+      },
+      {
+        id: "approval",
+        label: "审批管理",
+        description: "批次、工作流与教务审批",
+        pages: [
+          page("batches", "批次管理", "组织教务建设批次并关联审批流程", "批次"),
+          page("workflows", "工作流管理", "配置院系、专业与教务审批节点", "工作流", ["create", "edit"]),
+          page("approvals", "审批中心", "审核人才培养方案与教学计划", "审批", ["approve", "export"]),
         ],
       },
       {

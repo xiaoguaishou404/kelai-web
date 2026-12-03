@@ -1,4 +1,5 @@
 import { createPlatformAdminSeed } from "@/lib/platform-admin";
+import { createAffairsSeed } from "@/lib/affairs";
 import { enrichScene, evaluationMethods, textbooks } from "@/lib/resource-content";
 import {
   assessments,
@@ -27,13 +28,10 @@ import {
   ResourceRights,
   SampleLearner,
   SchoolMajor,
-  ScheduleEntry,
   StudentRecord,
   TaskSubmission,
   TeacherRecord,
   TeachingMaterial,
-  TeachingPlan,
-  TrainingProgram,
 } from "./types";
 import { dimensions } from "./types";
 
@@ -407,7 +405,7 @@ function buildSchoolMajors(): SchoolMajor[] {
 
 function buildTeacherRecords(): TeacherRecord[] {
   return [
-    { id: "teacher-zhou", teacherNo: "T2024001", name: "周启明", departmentId: "dept-cybersecurity", schoolId: "school-1", title: "副教授", phone: "138-0000-1001", email: "zhou@example.edu", status: "在职" },
+    { id: "teacher-zhou", teacherNo: "T2024001", name: "周启明", departmentId: "dept-cybersecurity", schoolId: "school-1", title: "副教授", titleIds: ["title-associate", "title-enterprise"], phone: "138-0000-1001", email: "zhou@example.edu", status: "在职" },
     { id: "teacher-wang", teacherNo: "T2024002", name: "王明", departmentId: "dept-cybersecurity", schoolId: "school-1", title: "讲师", phone: "138-0000-1002", email: "wang@example.edu", status: "在职" },
     { id: "teacher-li", teacherNo: "T2024003", name: "李静", departmentId: "dept-computer", schoolId: "school-1", title: "讲师", phone: "138-0000-1003", email: "li@example.edu", status: "在职" },
     { id: "teacher-chen", teacherNo: "T2024004", name: "陈晨", departmentId: "dept-media", schoolId: "school-1", title: "副教授", phone: "138-0000-1004", email: "chen@example.edu", status: "在职" },
@@ -426,6 +424,7 @@ function buildStudentRecords(): StudentRecord[] {
       phone: "138-0000-2027",
       email: "lin@example.edu",
       status: "在读",
+      accountStatus: "启用",
     },
     ...classmates.map((learner, index) => ({
       id: learner.id,
@@ -437,6 +436,7 @@ function buildStudentRecords(): StudentRecord[] {
       phone: `138-0000-3${String(index + 1).padStart(3, "0")}`,
       email: `student${index + 1}@example.edu`,
       status: "在读" as const,
+      accountStatus: "启用" as const,
     })),
   ];
 }
@@ -463,40 +463,41 @@ function buildClassGroups(): ClassGroup[] {
       schoolId: "school-1",
       teacherId: "teacher-zhou",
       studentIds: ["student-lin", ...classmates.map((item) => item.id)],
+      entryYear: 2024,
       status: "在读",
     },
-  ];
-}
-
-function buildTrainingPrograms(): TrainingProgram[] {
-  return [
     {
-      id: "program-network",
-      code: "PGM-2026-01",
-      name: "智能建造技术人才培养方案",
+      id: "class-2",
+      code: "CLS-2402",
+      name: "智能建造 2402",
       majorId: "major-network-engineering",
-      jobIds: ["service", "security", "observability"],
-      courseIds: courses.slice(0, 4).map((course) => course.id),
-      description: "以智能建造与城市更新岗位能力为主线，组织课程、场景与实训任务。",
-      status: "启用",
-      updatedAt: createdAt,
+      schoolId: "school-1",
+      teacherId: "teacher-wang",
+      studentIds: [],
+      entryYear: 2024,
+      status: "在读",
     },
-  ];
-}
-
-function buildTeachingPlans(): TeachingPlan[] {
-  return [
     {
-      id: "plan-2026-fall",
-      code: "PLAN-2026-01",
-      name: "2026 秋季教学计划",
-      term: "2026 秋季",
-      programId: "program-network",
-      classId: "class-1",
-      courseIds: courses.slice(0, 3).map((course) => course.id),
-      startDate: "2026-09-01",
-      endDate: "2027-01-15",
-      status: "执行中",
+      id: "class-3",
+      code: "CLS-CIVIL-2401",
+      name: "土木工程 2401",
+      majorId: "major-cyber-security",
+      schoolId: "school-1",
+      teacherId: "teacher-wang",
+      studentIds: [],
+      entryYear: 2024,
+      status: "在读",
+    },
+    {
+      id: "class-4",
+      code: "CLS-MOD-2401",
+      name: "装配式建筑 2401",
+      majorId: "major-computer",
+      schoolId: "school-1",
+      teacherId: "teacher-li",
+      studentIds: [],
+      entryYear: 2024,
+      status: "在读",
     },
   ];
 }
@@ -512,50 +513,6 @@ function buildLessonResults(): LessonResult[] {
       comment: "能够说明钢结构识图与深化设计的基本路径，章节练习完成。",
       reviewer: "周启明",
       reviewedAt: createdAt,
-    },
-  ];
-}
-
-function buildScheduleEntries(): ScheduleEntry[] {
-  return [
-    {
-      id: "schedule-1",
-      term: "2026 秋季",
-      classId: "class-1",
-      teacherId: "teacher-zhou",
-      courseId: "",
-      sceneId: scenes[0]?.id ?? "",
-      location: "智能建造实训中心",
-      weekday: "周一",
-      startTime: "09:00",
-      endTime: "10:40",
-      status: "待上课",
-    },
-    {
-      id: "schedule-2",
-      term: "2026 秋季",
-      classId: "class-1",
-      teacherId: "teacher-zhou",
-      courseId: courses[0]?.id ?? "",
-      sceneId: "",
-      location: "智能建造 2401 教室",
-      weekday: "周三",
-      startTime: "14:00",
-      endTime: "15:40",
-      status: "待上课",
-    },
-    {
-      id: "schedule-3",
-      term: "2026 秋季",
-      classId: "class-1",
-      teacherId: "teacher-wang",
-      courseId: "",
-      sceneId: scenes[1]?.id ?? "",
-      location: "建筑工业化实训车间",
-      weekday: "周五",
-      startTime: "10:00",
-      endTime: "11:40",
-      status: "待上课",
     },
   ];
 }
@@ -666,7 +623,7 @@ function seedTaskSubmissions(): TaskSubmission[] {
 export function seedWorkspace(): EnterpriseWorkspaceState {
   const resources = initialResources();
   return {
-    schemaVersion: 16,
+    schemaVersion: 17,
     role: null,
     activeSchoolId: "school-1",
     activeStudentId: "student-lin",
@@ -1106,10 +1063,8 @@ export function seedWorkspace(): EnterpriseWorkspaceState {
     classGroups: buildClassGroups(),
     studentRecords: buildStudentRecords(),
     teacherRecords: buildTeacherRecords(),
-    trainingPrograms: buildTrainingPrograms(),
-    teachingPlans: buildTeachingPlans(),
-    scheduleEntries: buildScheduleEntries(),
     lessonResults: buildLessonResults(),
+    affairs: createAffairsSeed(),
     resume: {
       name: "林知远",
       phone: "138-0000-2027",

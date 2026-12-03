@@ -1,4 +1,5 @@
 import { PlatformAdminState } from "@/lib/platform-admin/types";
+import type { AffairsState } from "@/lib/affairs/types";
 
 export const WORKSPACE_STORAGE_KEY = "zjkg-enterprise-v2";
 export const LEGACY_WORKSPACE_STORAGE_KEY = "zjkg-enterprise-legacy";
@@ -620,6 +621,7 @@ export interface SchoolMajor {
   id: string;
   code: string;
   name: string;
+  alias?: string;
   departmentId: string;
   schoolId: string;
   description: string;
@@ -634,6 +636,7 @@ export interface ClassGroup {
   schoolId: string;
   teacherId: string;
   studentIds: string[];
+  entryYear?: number;
   status: "在读" | "已毕业";
 }
 
@@ -646,7 +649,8 @@ export interface StudentRecord {
   majorId: string;
   phone: string;
   email: string;
-  status: "在读" | "休学" | "已毕业";
+  status: "在读" | "休学" | "退学" | "已毕业";
+  accountStatus?: "启用" | "禁用";
 }
 
 export interface TeacherRecord {
@@ -656,34 +660,10 @@ export interface TeacherRecord {
   departmentId: string;
   schoolId: string;
   title: string;
+  titleIds?: string[];
   phone: string;
   email: string;
   status: "在职" | "离职";
-}
-
-export interface TrainingProgram {
-  id: string;
-  code: string;
-  name: string;
-  majorId: string;
-  jobIds: string[];
-  courseIds: string[];
-  description: string;
-  status: "启用" | "停用";
-  updatedAt: string;
-}
-
-export interface TeachingPlan {
-  id: string;
-  code: string;
-  name: string;
-  term: string;
-  programId: string;
-  classId: string;
-  courseIds: string[];
-  startDate: string;
-  endDate: string;
-  status: "草稿" | "执行中" | "已结束";
 }
 
 export interface LessonResult {
@@ -695,20 +675,6 @@ export interface LessonResult {
   comment: string;
   reviewer: string;
   reviewedAt: string;
-}
-
-export interface ScheduleEntry {
-  id: string;
-  term: string;
-  classId: string;
-  teacherId: string;
-  courseId: string;
-  sceneId: string;
-  location: string;
-  weekday: string;
-  startTime: string;
-  endTime: string;
-  status: "待上课" | "已结束";
 }
 
 export type CatalogEntityMap = {
@@ -724,14 +690,11 @@ export type CatalogEntityMap = {
   teacherRecords: TeacherRecord;
   schools: School;
   majorGroups: MajorGroup;
-  trainingPrograms: TrainingProgram;
-  teachingPlans: TeachingPlan;
-  scheduleEntries: ScheduleEntry;
   lessonResults: LessonResult;
 };
 
 export interface EnterpriseWorkspaceState {
-  schemaVersion: 16;
+  schemaVersion: 17;
   role: Role | null;
   activeSchoolId: string;
   activeStudentId: string;
@@ -763,10 +726,8 @@ export interface EnterpriseWorkspaceState {
   classGroups: ClassGroup[];
   studentRecords: StudentRecord[];
   teacherRecords: TeacherRecord[];
-  trainingPrograms: TrainingProgram[];
-  teachingPlans: TeachingPlan[];
-  scheduleEntries: ScheduleEntry[];
   lessonResults: LessonResult[];
+  affairs: AffairsState;
   resume: Resume;
   favorites: string[];
   standardWeights: number[];

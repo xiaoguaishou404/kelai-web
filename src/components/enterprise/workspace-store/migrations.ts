@@ -35,7 +35,7 @@ export function migrateV3(
   return {
     ...seed,
     ...legacy,
-    schemaVersion: 16,
+    schemaVersion: 17,
     resources,
     majorGroups: seed.majorGroups,
   } as EnterpriseWorkspaceState;
