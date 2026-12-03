@@ -1,7 +1,6 @@
 import { enrichJob, enrichScene } from "@/lib/resource-content";
 import { courses, jobs, scenes } from "./catalog";
 import {
-  Application,
   AssessmentProfile,
   CourseProfile,
   EnterpriseWorkspaceState,
@@ -568,17 +567,6 @@ export function workReview(work?: Work) {
   return work?.reviews[work.reviews.length - 1];
 }
 
-export function workBlockedReason(state: EnterpriseWorkspaceState, sceneId: string) {
-  if (state.role !== "student") return "切换到学生学习身份后可提交成果";
-  const scene = publishedSceneById(state, sceneId);
-  if (!scene) return "场景不存在";
-  if (!resourceVisible(state, scene.id)) return "该场景当前不可用于教学";
-  const work = latestWork(state, sceneId);
-  if (work?.status === "待评价") return "本项成果正在等待教师评价";
-  if (work?.status === "已通过") return "本项成果已通过";
-  return "";
-}
-
 export function abilityScores(state: EnterpriseWorkspaceState, studentId = state.activeStudentId) {
   const sums = dimensions.map(() => 0);
   const weights = dimensions.map(() => 0);
@@ -715,12 +703,6 @@ export function classMetrics(state: EnterpriseWorkspaceState) {
     average: Math.round(abilities.reduce((sum, item) => sum + item, 0) / abilities.length),
     weak: dimensions.map((name, index) => ({ name, score: abilities[index] })).sort((a, b) => a.score - b.score)[0],
   };
-}
-
-export function applicationTarget(state: EnterpriseWorkspaceState, application: Application) {
-  return application.kind === "project"
-    ? state.projects.find((item) => item.id === application.targetId)
-    : state.jobPostings.find((item) => item.id === application.targetId);
 }
 
 export function projectEligibility(state: EnterpriseWorkspaceState, project: ProjectPosting) {

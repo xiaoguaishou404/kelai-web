@@ -1,24 +1,14 @@
 import type { ReactNode } from "react";
 import { useWorkspace } from "@/components/enterprise/workspace-store";
-import { StudentPortrait } from "@/components/enterprise/workspace/student-portrait";
 import type {
   AbilityPointRecord,
-  ClassGroup,
   CodeRule,
-  Department,
   EvaluationMethodRecord,
   KnowledgePoint,
   School,
-  SchoolMajor,
-  StudentRecord,
-  TeacherRecord,
   TeachingMaterial,
 } from "@/lib/enterprise-workspace/types";
 import { CatalogPanel, PanelTitle } from "./catalog-panel";
-
-function nameOf(list: { id: string; name: string }[], id: string) {
-  return list.find((item) => item.id === id)?.name ?? id;
-}
 
 export function AbilityCatalogPanel() {
   const { state } = useWorkspace();
@@ -257,175 +247,6 @@ export function TenantPanel({
   );
 }
 
-export function OrganizationPanel() {
-  const { state } = useWorkspace();
-  return (
-    <>
-      <CatalogPanel<Department>
-        entity="departments"
-        title="院系"
-        description="校内教学组织。"
-        items={state.departments}
-        columns={[
-          { key: "code", label: "编码" },
-          { key: "name", label: "名称" },
-          { key: "schoolId", label: "院校", render: (item) => nameOf(state.schools, item.schoolId) },
-          { key: "status", label: "状态" },
-        ]}
-        fields={[
-          { key: "code", label: "编码" },
-          { key: "name", label: "名称" },
-          { key: "status", label: "状态", type: "select", options: ["启用", "停用"] },
-        ]}
-        blank={() => ({
-          id: crypto.randomUUID(),
-          code: `DEPT-${String(state.departments.length + 1).padStart(2, "0")}`,
-          name: "",
-          schoolId: state.activeSchoolId,
-          status: "启用",
-        })}
-      />
-      <CatalogPanel<SchoolMajor>
-        entity="schoolMajors"
-        title="专业"
-        description="院系下的专业与培养方向。"
-        items={state.schoolMajors}
-        columns={[
-          { key: "code", label: "编码" },
-          { key: "name", label: "名称" },
-          { key: "departmentId", label: "院系", render: (item) => nameOf(state.departments, item.departmentId) },
-          { key: "status", label: "状态" },
-        ]}
-        fields={[
-          { key: "code", label: "编码" },
-          { key: "name", label: "名称" },
-          { key: "departmentId", label: "所属院系", type: "select", options: state.departments.map((item) => ({ value: item.id, label: item.name })) },
-          { key: "description", label: "说明", type: "textarea", wide: true },
-          { key: "status", label: "状态", type: "select", options: ["启用", "停用"] },
-        ]}
-        blank={() => ({
-          id: crypto.randomUUID(),
-          code: `MAJ-${String(state.schoolMajors.length + 1).padStart(2, "0")}`,
-          name: "",
-          departmentId: state.departments[0]?.id ?? "",
-          schoolId: state.activeSchoolId,
-          description: "",
-          status: "启用",
-        })}
-      />
-      <CatalogPanel<ClassGroup>
-        entity="classGroups"
-        title="班级"
-        description="专业下的教学班级与班主任。"
-        items={state.classGroups}
-        columns={[
-          { key: "code", label: "编码" },
-          { key: "name", label: "名称" },
-          { key: "majorId", label: "专业", render: (item) => nameOf(state.schoolMajors, item.majorId) },
-          { key: "teacherId", label: "班主任", render: (item) => nameOf(state.teacherRecords, item.teacherId) },
-          { key: "studentIds", label: "学生数", render: (item) => `${item.studentIds.length} 人` },
-          { key: "status", label: "状态" },
-        ]}
-        fields={[
-          { key: "code", label: "编码" },
-          { key: "name", label: "名称" },
-          { key: "majorId", label: "所属专业", type: "select", options: state.schoolMajors.map((item) => ({ value: item.id, label: item.name })) },
-          { key: "teacherId", label: "班主任", type: "select", options: state.teacherRecords.map((item) => ({ value: item.id, label: item.name })) },
-          { key: "status", label: "状态", type: "select", options: ["在读", "已毕业"] },
-        ]}
-        blank={() => ({
-          id: crypto.randomUUID(),
-          code: `CLS-${String(state.classGroups.length + 1).padStart(4, "0")}`,
-          name: "",
-          majorId: state.schoolMajors[0]?.id ?? "",
-          schoolId: state.activeSchoolId,
-          teacherId: state.teacherRecords[0]?.id ?? "",
-          studentIds: [],
-          status: "在读",
-        })}
-      />
-    </>
-  );
-}
-
-export function StudentPanel() {
-  const { state } = useWorkspace();
-  return (
-    <CatalogPanel<StudentRecord>
-      entity="studentRecords"
-      title="学生管理"
-      description="学生信息、班级与专业归属。"
-      items={state.studentRecords}
-      columns={[
-        { key: "studentNo", label: "学号" },
-        { key: "name", label: "姓名" },
-        { key: "classId", label: "班级", render: (item) => nameOf(state.classGroups, item.classId) },
-        { key: "majorId", label: "专业", render: (item) => nameOf(state.schoolMajors, item.majorId) },
-        { key: "status", label: "状态" },
-      ]}
-      fields={[
-        { key: "studentNo", label: "学号" },
-        { key: "name", label: "姓名" },
-        { key: "classId", label: "班级", type: "select", options: state.classGroups.map((item) => ({ value: item.id, label: item.name })) },
-        { key: "majorId", label: "专业", type: "select", options: state.schoolMajors.map((item) => ({ value: item.id, label: item.name })) },
-        { key: "phone", label: "联系电话" },
-        { key: "email", label: "邮箱" },
-        { key: "status", label: "状态", type: "select", options: ["在读", "休学", "已毕业"] },
-      ]}
-      blank={() => ({
-        id: crypto.randomUUID(),
-        studentNo: "",
-        name: "",
-        classId: state.classGroups[0]?.id ?? "",
-        schoolId: state.activeSchoolId,
-        majorId: state.schoolMajors[0]?.id ?? "",
-        phone: "",
-        email: "",
-        status: "在读",
-      })}
-    />
-  );
-}
-
-export function TeacherPanel() {
-  const { state } = useWorkspace();
-  return (
-    <CatalogPanel<TeacherRecord>
-      entity="teacherRecords"
-      title="教职工管理"
-      description="教师、审核人与教务人员。"
-      items={state.teacherRecords}
-      columns={[
-        { key: "teacherNo", label: "工号" },
-        { key: "name", label: "姓名" },
-        { key: "departmentId", label: "院系", render: (item) => nameOf(state.departments, item.departmentId) },
-        { key: "title", label: "职称" },
-        { key: "status", label: "状态" },
-      ]}
-      fields={[
-        { key: "teacherNo", label: "工号" },
-        { key: "name", label: "姓名" },
-        { key: "departmentId", label: "院系", type: "select", options: state.departments.map((item) => ({ value: item.id, label: item.name })) },
-        { key: "title", label: "职称" },
-        { key: "phone", label: "联系电话" },
-        { key: "email", label: "邮箱" },
-        { key: "status", label: "状态", type: "select", options: ["在职", "离职"] },
-      ]}
-      blank={() => ({
-        id: crypto.randomUUID(),
-        teacherNo: "",
-        name: "",
-        departmentId: state.departments[0]?.id ?? "",
-        schoolId: state.activeSchoolId,
-        title: "",
-        phone: "",
-        email: "",
-        status: "在职",
-      })}
-    />
-  );
-}
-
 export function AuditLogPanel() {
   const { state } = useWorkspace();
   const events = state.auditEvents;
@@ -466,9 +287,5 @@ export function renderCatalogPage(platformId: string, pageId: string): ReactNode
   if (platformId === "system" && pageId === "codes") return <CodeRulePanel />;
   if (platformId === "system" && pageId === "tenant") return <TenantPanel />;
   if (platformId === "system" && pageId === "logoperation") return <AuditLogPanel />;
-  if (platformId === "affairs" && pageId === "org") return <OrganizationPanel />;
-  if (platformId === "affairs" && pageId === "students") return <StudentPanel />;
-  if (platformId === "affairs" && pageId === "teachers") return <TeacherPanel />;
-  if (platformId === "affairs" && pageId === "portraits") return <StudentPortrait admin />;
   return null;
 }

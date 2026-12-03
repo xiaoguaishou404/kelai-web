@@ -33,6 +33,7 @@ import {
   type PlatformAdminState,
   type PlatformRecord,
 } from "@/lib/platform-admin";
+import type { AffairsState } from "@/lib/affairs/types";
 
 export type Action =
   | { type: "hydrate"; state: EnterpriseWorkspaceState }
@@ -78,10 +79,12 @@ export type Action =
   | { type: "course-progress"; courseId: string; chapterIndex: number }
   | { type: "save-learning-path"; path: JobLearningPath }
   | { type: "platform-admin"; state: PlatformAdminState }
+  | { type: "affairs"; state: AffairsState }
   | { type: "approval-identity"; identity: ApprovalIdentity }
   | { type: "platform-record"; record: PlatformRecord }
   | { type: "certificate-enroll"; enrollment: CertificateEnrollment }
-  | { type: "catalog-item"; entity: keyof CatalogEntityMap; item: CatalogEntityMap[keyof CatalogEntityMap] };
+  | { type: "catalog-item"; entity: keyof CatalogEntityMap; item: CatalogEntityMap[keyof CatalogEntityMap] }
+  | { type: "remove-catalog-item"; entity: keyof CatalogEntityMap; id: string };
 
 function audit(state: EnterpriseWorkspaceState, event: ReturnType<typeof createAudit>) {
   return { ...state, auditEvents: [event, ...state.auditEvents].slice(0, 120) };
@@ -110,9 +113,6 @@ const catalogEntityLabels: Record<string, string> = {
   teacherRecords: "教职工",
   schools: "院校",
   majorGroups: "专业群",
-  trainingPrograms: "培养方案",
-  teachingPlans: "教学计划",
-  scheduleEntries: "排课",
   lessonResults: "课程节点评价",
 };
 
@@ -910,6 +910,8 @@ export function reducer(state: EnterpriseWorkspaceState, action: Action): Enterp
     }
     case "platform-admin":
       return { ...state, platformAdmin: action.state };
+    case "affairs":
+      return { ...state, affairs: action.state };
     case "approval-identity":
       return {
         ...state,
@@ -945,6 +947,21 @@ export function reducer(state: EnterpriseWorkspaceState, action: Action): Enterp
           state.role === "schoolAdmin" ? "院校管理员" : "科来运营",
           exists ? `更新${entityLabel}` : `新建${entityLabel}`,
           itemLabel,
+          action.entity,
+        ),
+      );
+    }
+    case "remove-catalog-item": {
+      const list = state[action.entity] as { id: string }[];
+      if (!Array.isArray(list)) return state;
+      const removed = list.find((item) => item.id === action.id) as { name?: string; title?: string } | undefined;
+      const entityLabel = catalogEntityLabels[action.entity] ?? action.entity;
+      return audit(
+        { ...state, [action.entity]: list.filter((item) => item.id !== action.id) } as EnterpriseWorkspaceState,
+        createAudit(
+          state.role === "schoolAdmin" ? "院校管理员" : "科来运营",
+          `删除${entityLabel}`,
+          removed?.name || removed?.title || action.id,
           action.entity,
         ),
       );

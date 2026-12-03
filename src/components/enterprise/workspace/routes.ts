@@ -12,6 +12,7 @@ export const channels = [
 
 export const studentNav = [
   ["learning", "我的学习"],
+  ["learning/schedule", "我的课表"],
   ["learning/portrait", "能力画像"],
   ["learning/projects", "我的项目"],
   ["learning/applications", "投递记录"],
@@ -20,6 +21,7 @@ export const studentNav = [
 
 export const teacherNav = [
   ["teacher", "教学总览"],
+  ["teacher/schedule", "我的课表"],
   ["teacher/classes", "班级与学生"],
   ["teacher/classroom", "课堂教学"],
   ["teacher/reviews", "成果评价"],

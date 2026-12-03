@@ -3,6 +3,7 @@ import {
   WORKSPACE_STORAGE_KEY,
   LEGACY_WORKSPACE_STORAGE_KEY,
   seedWorkspace,
+  WORKSPACE_SCHEMA_VERSION,
   type Application,
   type ApplicationStatus,
   type CatalogEntityMap,
@@ -27,6 +28,8 @@ import {
   type PlatformAdminState,
   type PlatformRecord,
 } from "@/lib/platform-admin";
+import type { AffairsState } from "@/lib/affairs/types";
+import { normalizeAffairs } from "@/lib/affairs";
 import { reducer } from "./reducer";
 import { migrateV2, migrateV3 } from "./migrations";
 import { stripTrainingData, type LegacyWorkspaceData } from "./legacy-state";
@@ -81,10 +84,12 @@ interface StoreValue {
   completeChapter: (courseId: string, chapterIndex: number) => void;
   saveLearningPath: (path: JobLearningPath) => void;
   replacePlatformAdmin: (state: PlatformAdminState) => void;
+  replaceAffairs: (state: AffairsState) => void;
   setApprovalIdentity: (identity: ApprovalIdentity) => void;
   savePlatformRecord: (record: PlatformRecord) => void;
   enrollCertificate: (enrollment: CertificateEnrollment) => void;
   saveCatalogItem: <K extends keyof CatalogEntityMap>(entity: K, item: CatalogEntityMap[K]) => void;
+  removeCatalogItem: <K extends keyof CatalogEntityMap>(entity: K, id: string) => void;
 }
 
 const StoreContext = createContext<StoreValue | null>(null);
@@ -99,10 +104,11 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       if (saved) {
         const parsed = stripTrainingData(JSON.parse(saved) as LegacyWorkspaceData);
         const savedVersion = Number((parsed as { schemaVersion?: number }).schemaVersion);
-        if (savedVersion >= 5 && savedVersion <= 15) {
+        if (savedVersion >= 5 && savedVersion <= WORKSPACE_SCHEMA_VERSION) {
           const base = seedWorkspace();
           const mergingExpandedCatalog = savedVersion < 9;
           const mergingSeedResources = savedVersion < 14;
+          const mergingAffairsClasses = savedVersion < WORKSPACE_SCHEMA_VERSION;
           const savedResourceIds = new Set((parsed.resources ?? []).map((item) => item.id));
           const savedPostingIds = new Set((parsed.jobPostings ?? []).map((item) => item.id));
           const savedProjectIds = new Set((parsed.projects ?? []).map((item) => item.id));
@@ -115,7 +121,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
             state: {
               ...base,
               ...parsed,
-              schemaVersion: 15,
+              schemaVersion: WORKSPACE_SCHEMA_VERSION,
               resources: mergingExpandedCatalog || mergingSeedResources
                 ? [
                     ...base.resources.filter((item) => !savedResourceIds.has(item.id)),
@@ -179,6 +185,23 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
                 : parsed.schools ?? base.schools,
               offlineSessions: parsed.offlineSessions ?? base.offlineSessions,
               attendanceRecords: parsed.attendanceRecords ?? [],
+              studentRecords: (parsed.studentRecords ?? base.studentRecords).map((item) => ({
+                ...item,
+                accountStatus: item.accountStatus ?? "启用",
+              })),
+              classGroups: (() => {
+                const savedGroups = parsed.classGroups ?? base.classGroups;
+                if (!mergingAffairsClasses) return savedGroups;
+                const savedIds = new Set(savedGroups.map((item) => item.id));
+                return [
+                  ...base.classGroups.filter((item) => !savedIds.has(item.id)),
+                  ...savedGroups,
+                ];
+              })(),
+              affairs: normalizeAffairs(
+                base.affairs,
+                (parsed as { affairs?: Partial<AffairsState> }).affairs,
+              ),
               platformAdmin: parsed.platformAdmin
                 ? {
                     ...base.platformAdmin,
@@ -269,10 +292,12 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     completeChapter: (courseId, chapterIndex) => dispatch({ type: "course-progress", courseId, chapterIndex }),
     saveLearningPath: (path) => dispatch({ type: "save-learning-path", path }),
     replacePlatformAdmin: (platformAdmin) => dispatch({ type: "platform-admin", state: platformAdmin }),
+    replaceAffairs: (affairs) => dispatch({ type: "affairs", state: affairs }),
     setApprovalIdentity: (identity) => dispatch({ type: "approval-identity", identity }),
     savePlatformRecord: (record) => dispatch({ type: "platform-record", record }),
     enrollCertificate: (enrollment) => dispatch({ type: "certificate-enroll", enrollment }),
     saveCatalogItem: (entity, item) => dispatch({ type: "catalog-item", entity, item }),
+    removeCatalogItem: (entity, id) => dispatch({ type: "remove-catalog-item", entity, id }),
   };
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

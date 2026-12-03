@@ -28,6 +28,10 @@ function stripRemovedCommerceData<T extends object>(legacy: T): T {
   const cleaned = { ...legacy } as Record<string, unknown>;
   delete cleaned.orders;
   delete cleaned.authorizations;
+  // 旧教务实体已由 affairs 状态替代，避免旧存档持续携带大数组。
+  delete cleaned.trainingPrograms;
+  delete cleaned.teachingPlans;
+  delete cleaned.scheduleEntries;
   if (Array.isArray(cleaned.resources)) {
     cleaned.resources = cleaned.resources.map((item) => {
       if (!item || typeof item !== "object") return item;

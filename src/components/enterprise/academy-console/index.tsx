@@ -38,7 +38,7 @@ import { renderCoursePage } from "./course-panels";
 import { renderAssessmentPage } from "./assessment-panels";
 import { renderServicePage } from "./service-panels";
 import { renderCertificatePage } from "./certificate-panels";
-import { renderAcademicPage } from "./academic-panels";
+import { renderAffairsPage } from "./affairs";
 
 function toneFor(status: string) {
   if (["已发布", "已通过", "已报名", "已归档"].includes(status)) return "success";
@@ -100,7 +100,7 @@ export function AcademyConsole({
   const assessmentPanel = renderAssessmentPage(platform.id, pageId, notify);
   const servicePanel = renderServicePage(platform.id, pageId);
   const certificatePanel = renderCertificatePage(platform.id, pageId, notify);
-  const academicPanel = renderAcademicPage(platform.id, pageId);
+  const affairsPanel = renderAffairsPage(platform.id, pageId, notify, readOnly);
   const linkedTypes =
     platform.id === "career" ? ["岗位"] :
       platform.id === "scene" ? ["场景"] :
@@ -324,12 +324,12 @@ export function AcademyConsole({
               </select>
             </label>
           )}
-          {currentPage.capabilities.includes("export") && (
+          {platform.id !== "affairs" && currentPage.capabilities.includes("export") && (
             <button className="ep-button secondary" onClick={() => downloadCsv(currentPage.label, records)}>
               <Download size={15} />{pageId === "portraits" ? "导出 CSV" : "导出"}
             </button>
           )}
-          {!readOnly && !academicPanel && !certificatePanel && !servicePanel && !assessmentPanel && !coursePanel && !scenePanel && !careerPanel && !catalogPanel && currentPage.capabilities.includes("create") && pageId !== "learn-roads" && (
+          {!readOnly && !affairsPanel && !certificatePanel && !servicePanel && !assessmentPanel && !coursePanel && !scenePanel && !careerPanel && !catalogPanel && currentPage.capabilities.includes("create") && pageId !== "learn-roads" && (
             <button className="ep-button" onClick={createConfiguredItem}>
               <Plus size={15} />新建{currentPage.entity}
             </button>
@@ -343,7 +343,7 @@ export function AcademyConsole({
 
       <div className="ep-academy-main">
 
-          {academicPanel ? academicPanel : certificatePanel ? certificatePanel : servicePanel ? servicePanel : assessmentPanel ? assessmentPanel : coursePanel ? coursePanel : scenePanel ? scenePanel : careerPanel ? careerPanel : catalogPanel ? catalogPanel : pageId === "learn-roads" ? (
+          {affairsPanel ? affairsPanel : certificatePanel ? certificatePanel : servicePanel ? servicePanel : assessmentPanel ? assessmentPanel : coursePanel ? coursePanel : scenePanel ? scenePanel : careerPanel ? careerPanel : catalogPanel ? catalogPanel : pageId === "learn-roads" ? (
             <section className="ep-path-editor">
               <div className="ep-path-editor-head">
                 <label className="ep-form">
@@ -519,7 +519,7 @@ export function AcademyConsole({
               {schedules.map((schedule) => (
                 <article key={schedule.id}>
                   <header><div><h3>{schedule.name}</h3><p>{schedule.openAt} 至 {schedule.closeAt} · {schedule.durationMinutes} 分钟</p></div><span className={`ep-tag is-${schedule.status === "进行中" ? "success" : schedule.status === "待开始" ? "warning" : "muted"}`}>{schedule.status}</span></header>
-                  <footer><span>考试对象：网络工程 2401</span><button className="ep-button secondary" onClick={() => {
+                  <footer><span>考试对象：网络工程 2601</span><button className="ep-button secondary" onClick={() => {
                     updateAdmin({ examSchedules: state.platformAdmin.examSchedules.map((item) => item.id === schedule.id ? { ...item, status: item.status === "进行中" ? "已结束" : "进行中" } : item) });
                     notify(schedule.status === "进行中" ? "考试已结束" : "考试已开启");
                   }}>{schedule.status === "进行中" ? "结束考试" : "开启考试"}</button></footer>

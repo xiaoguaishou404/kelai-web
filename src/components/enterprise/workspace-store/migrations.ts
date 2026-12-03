@@ -2,6 +2,7 @@ import {
   createResourceRights,
   nowLabel,
   seedWorkspace,
+  WORKSPACE_SCHEMA_VERSION,
   type EnterpriseWorkspaceState,
   type Resource,
 } from "@/lib/enterprise-workspace";
@@ -35,7 +36,7 @@ export function migrateV3(
   return {
     ...seed,
     ...legacy,
-    schemaVersion: 15,
+    schemaVersion: WORKSPACE_SCHEMA_VERSION,
     resources,
     majorGroups: seed.majorGroups,
   } as EnterpriseWorkspaceState;

@@ -19,16 +19,11 @@ const demoRecordNames: Record<string, string> = {
   package: "岗位培养专业版",
   codes: "资源编码规范",
   industries: "网络与信息服务",
-  majors: "网络工程",
   backgrounds: "产业链分析首页",
   mallpush: "年度场景更新包",
-  org: "网络空间安全学院",
-  students: "林知远",
-  teachers: "周启明",
   accounts: "院校管理员账号",
   roles: "资源建设专家",
   positions: "专业负责人",
-  relations: "网络工程 2401 班主任",
   loglogin: "教师端登录记录",
   logoperation: "资源审核操作记录",
   positionsCareer: "技术服务工程师",
@@ -63,10 +58,6 @@ const demoRecordNames: Record<string, string> = {
   questions: "如何确认不可见边界",
   mine: "我的网络分析案例",
   tags: "重点资源",
-  programs: "网络工程人才培养方案",
-  "teaching-plans": "2026 秋季教学计划",
-  scheduling: "网络工程 2401 排课",
-  portraits: "网络工程 2401 能力画像",
   school: "江城理工学院",
   enterprises: "科来网络",
   projects: "银行网点交易异常复盘",
@@ -109,11 +100,11 @@ export function createPlatformAdminSeed(): PlatformAdminState {
     course: "CRS",
     ability: "ASM",
     resource: "RES",
-    affairs: "ACA",
     alliance: "ALN",
     ai: "AIS",
   };
   platformDefinitions.forEach((definition, platformIndex) => {
+    if (definition.id === "affairs") return;
     definition.groups.forEach((group, groupIndex) => {
       group.pages.slice(0, 2).forEach((pageDefinition, pageIndex) => {
         const index = platformIndex * 10 + groupIndex * 2 + pageIndex + 1;
@@ -138,6 +129,7 @@ export function createPlatformAdminSeed(): PlatformAdminState {
   });
 
   platformDefinitions.forEach((definition, platformIndex) => {
+    if (definition.id === "affairs") return;
     definition.groups.forEach((group, groupIndex) => {
       group.pages.forEach((pageDefinition, pageIndex) => {
         const existing = records.filter(
@@ -169,7 +161,7 @@ export function createPlatformAdminSeed(): PlatformAdminState {
   });
 
   const workflows: ApprovalWorkflow[] = platformDefinitions
-    .filter((definition) => ["career", "scene", "course", "ability", "affairs"].includes(definition.id))
+    .filter((definition) => ["career", "scene", "course", "ability"].includes(definition.id))
     .map((definition) => ({
       id: `flow-${definition.id}`,
       platformId: definition.id,
