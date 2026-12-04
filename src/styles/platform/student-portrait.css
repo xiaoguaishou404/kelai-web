@@ -92,6 +92,30 @@
 
   .ep-student-portrait-title { gap: calc(var(--scale-base) * 12); }
 
+  .ep-student-portrait-views {
+    display: inline-flex;
+    gap: calc(var(--scale-base) * 3);
+    padding: calc(var(--scale-base) * 3);
+    background: #eef3fc;
+    border-radius: calc(var(--scale-base) * 9);
+  }
+
+  .ep-student-portrait-views button {
+    min-height: calc(var(--scale-base) * 34);
+    padding: 0 calc(var(--scale-base) * 12);
+    border: 0;
+    background: transparent;
+    color: #5f7188;
+    font-size: calc(var(--scale-base) * 13);
+    font-weight: 500;
+  }
+
+  .ep-student-portrait-views button.is-active {
+    background: #fff;
+    color: #244dba;
+    box-shadow: 0 calc(var(--scale-base) * 2) calc(var(--scale-base) * 8) rgb(23 53 107 / 8%);
+  }
+
   button,
   select {
     min-height: calc(var(--scale-base) * 42);

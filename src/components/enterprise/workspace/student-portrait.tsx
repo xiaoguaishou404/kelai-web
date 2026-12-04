@@ -8,6 +8,7 @@ import {
 import { useWorkspace } from "@/components/enterprise/workspace-store";
 import { dimensions } from "@/lib/enterprise-workspace";
 import { buildStudentPortrait, type StudentPortraitData } from "./student-portrait-data";
+import { StudentCompetencyGraph } from "./student-competency-graph";
 
 type Presentation = "fullscreen" | "dialog" | null;
 
@@ -15,6 +16,7 @@ export function StudentPortrait({ admin = false }: { admin?: boolean }) {
   const { state } = useWorkspace();
   const [selectedId, setSelectedId] = useState("");
   const [presentation, setPresentation] = useState<Presentation>(null);
+  const [viewTab, setViewTab] = useState<"report" | "graph">("report");
   const [exporting, setExporting] = useState(false);
   const [message, setMessage] = useState("");
   const reportView = useRef<HTMLDivElement>(null);
@@ -98,6 +100,10 @@ export function StudentPortrait({ admin = false }: { admin?: boolean }) {
     <div className="ep-student-portrait-toolbar">
       <div className="ep-student-portrait-title">
         <h1>学生能力画像</h1>
+        <div className="ep-student-portrait-views">
+          <button type="button" className={viewTab === "report" ? "is-active" : ""} onClick={() => setViewTab("report")}>画像报告</button>
+          <button type="button" className={viewTab === "graph" ? "is-active" : ""} onClick={() => setViewTab("graph")}>能力图谱</button>
+        </div>
         {admin && students.length > 0 && (
           <select aria-label="选择学生" value={studentId} onChange={(event) => setSelectedId(event.target.value)}>
             {students.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.studentNo}</option>)}
@@ -126,7 +132,7 @@ export function StudentPortrait({ admin = false }: { admin?: boolean }) {
         <PortraitBackdrop />
         <div className="ep-student-portrait-layout">
           {toolbar()}
-          <PortraitReport report={report} />
+          {viewTab === "report" ? <PortraitReport report={report} /> : <StudentCompetencyGraph />}
         </div>
       </div>
       <dialog className="ep-student-portrait-dialog" ref={dialog} aria-label="学生能力画像全屏展示" onClose={() => {
@@ -136,7 +142,7 @@ export function StudentPortrait({ admin = false }: { admin?: boolean }) {
         {presentation === "dialog" && (
           <div className="ep-student-portrait-layout">
             {toolbar(true)}
-            <PortraitReport report={report} />
+            {viewTab === "report" ? <PortraitReport report={report} /> : <StudentCompetencyGraph />}
           </div>
         )}
       </dialog>

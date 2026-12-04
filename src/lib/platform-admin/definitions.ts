@@ -139,6 +139,15 @@ export const platformDefinitions: PlatformDefinition[] = [
     description: "题库、试卷、考试、评价和岗位能力认定",
     groups: [
       {
+        id: "graph",
+        label: "图谱与模型",
+        description: "岗位能力、课程结构与评价证据的贯通",
+        pages: [
+          page("competency-graph", "能力图谱", "查看岗位能力结构与达成分析", "能力图谱", []),
+          page("competency-builder", "图谱建设", "从岗位与场景任务导入并维护能力图谱", "能力图谱", []),
+        ],
+      },
+      {
         id: "assessment",
         label: "测评资源",
         description: "题库、试卷和考试安排",
