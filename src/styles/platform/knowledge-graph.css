@@ -54,7 +54,7 @@
   position: absolute;
   top: calc(var(--scale-base) * 14);
   left: calc(var(--scale-base) * 14);
-  z-index: 3;
+  z-index: 4;
   display: flex;
   align-items: center;
   gap: calc(var(--scale-base) * 4);
@@ -92,13 +92,25 @@
   }
 
   input {
+    flex: 1;
     width: calc(var(--scale-base) * 128);
-    padding: 0;
+    min-width: 0;
+    height: 100%;
+    padding: 0 !important;
     color: #243247;
     font-size: calc(var(--scale-base) * 12);
-    background: transparent;
-    border: 0;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0;
     outline: 0;
+    box-shadow: none;
+
+    &:focus,
+    &:focus-visible {
+      border: 0 !important;
+      outline: 0 !important;
+      box-shadow: none !important;
+    }
 
     &::placeholder {
       color: #93a1b5;

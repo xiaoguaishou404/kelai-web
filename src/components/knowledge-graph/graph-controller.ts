@@ -59,6 +59,8 @@ interface GraphCallbacks {
   onNodeClick?: (node: KgGraphNode) => void;
   onNodeDoubleClick?: (node: KgGraphNode) => void;
   nodeTooltip?: (node: KgGraphNode) => string | undefined;
+  /** 自动环绕状态变化时同步给 React 覆盖层 */
+  onAutoOrbitChange?: (enabled: boolean) => void;
 }
 
 interface AdjacencyEntry {
@@ -173,6 +175,8 @@ export class KnowledgeGraphController {
     this.applyLinkStyles();
     this.applyInteractionHandlers();
     this.setupCamera();
+    // 初始化前若已开启自动环绕，实例就绪后立即恢复
+    if (this.autoOrbitEnabled) this.startOrbitAnimation();
     return true;
   }
 
@@ -657,6 +661,7 @@ export class KnowledgeGraphController {
       if (!node) return;
       if (this.clickTimer !== null && this.pendingNodeId === node.id) {
         this.clearClickTimer();
+        this.setAutoOrbitEnabled(false);
         this.callbacks.onNodeDoubleClick?.(node);
         return;
       }
@@ -804,6 +809,7 @@ export class KnowledgeGraphController {
     } else {
       this.stopOrbitAnimation();
     }
+    this.callbacks.onAutoOrbitChange?.(enabled);
   }
 
   private handleInteractionStart = () => {

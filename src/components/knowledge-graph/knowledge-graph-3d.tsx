@@ -155,6 +155,7 @@ export function KnowledgeGraph3D({
       nodeTooltip: (node) => tooltipRef.current?.(node),
       onNodeClick: (node) => clickRef.current?.(node),
       onNodeDoubleClick: (node) => doubleClickRef.current?.(node),
+      onAutoOrbitChange: (enabled) => setAutoOrbit(enabled),
     });
     controller.setVisibility((node) => visibleRef.current.has(node.nodeType));
     controllerRef.current = controller;
