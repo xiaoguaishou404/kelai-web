@@ -1,0 +1,636 @@
+{
+  "title": "平台做四件事、不做四件事；AI 做检索、填表、草稿",
+  "type": "content",
+  "layout": "two_column_comparison",
+  "background": "#FFFFFF",
+  "elements": [
+    {
+      "type": "text",
+      "x": 64,
+      "y": 46,
+      "w": 520,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "06 / 进入日常教学",
+              "sizePt": 11,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 72,
+      "w": 1152,
+      "h": 54,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 100,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "平台做四件事、不做四件事；AI 做检索、填表、草稿",
+              "sizePt": 25,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 138,
+      "w": 1100,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "边界写清楚，学校才敢把平台放进日常教学。",
+              "sizePt": 13.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 64,
+      "y": 170,
+      "w": 552,
+      "h": 190,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 188,
+      "w": 504,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "平台做",
+              "sizePt": 15,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 222,
+      "w": 504,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "· 建标准：岗位拆成能力点",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 252,
+      "w": 504,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "· 建资源：场景任务、案例、教材",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 282,
+      "w": 504,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "· 跑流程：方案→计划→排课",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 312,
+      "w": 504,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "· 存证据：任务、评审、考试、报名",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 664,
+      "y": 170,
+      "w": 552,
+      "h": 190,
+      "fill": "#123E73"
+    },
+    {
+      "type": "text",
+      "x": 688,
+      "y": 188,
+      "w": 504,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "平台不做",
+              "sizePt": 15,
+              "bold": true,
+              "color": "#FFFFFF",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 688,
+      "y": 222,
+      "w": 504,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "· 不替代学校制度与学历学位审定",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#D6E6F7",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 688,
+      "y": 252,
+      "w": 504,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "· 不替代教师课堂判断",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#D6E6F7",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 688,
+      "y": 282,
+      "w": 504,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "· 不承诺就业",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#D6E6F7",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 688,
+      "y": 312,
+      "w": 504,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "· 不修改院校制度",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#D6E6F7",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 64,
+      "y": 380,
+      "w": 552,
+      "h": 190,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 398,
+      "w": 504,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "AI 能做",
+              "sizePt": 15,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 432,
+      "w": 504,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "· 权限内找资源、查记录、定位审批",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 462,
+      "w": 504,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "· 按字段预填表单，不自动提交",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 492,
+      "w": 504,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "· 生成大纲、场景描述、报告初稿",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 522,
+      "w": 504,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "· 汇总学习与评价数据",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 664,
+      "y": 380,
+      "w": 552,
+      "h": 190,
+      "fill": "#123E73"
+    },
+    {
+      "type": "text",
+      "x": 688,
+      "y": 398,
+      "w": 504,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "AI 不能做",
+              "sizePt": 15,
+              "bold": true,
+              "color": "#FFFFFF",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 688,
+      "y": 432,
+      "w": 504,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "· 不替教师评价作品",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#D6E6F7",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 688,
+      "y": 462,
+      "w": 504,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "· 不自动提交审批",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#D6E6F7",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 688,
+      "y": 492,
+      "w": 504,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "· 不操作发证、发布、删除、改权限",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#D6E6F7",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 688,
+      "y": 522,
+      "w": 504,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "· 不越过权限读取数据",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#D6E6F7",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 610,
+      "w": 1152,
+      "h": 56,
+      "fill": "#E8F0FA"
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 625,
+      "w": 1100,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "平台出具学习记录与结业凭证，不发文凭；AI 只降低操作成本，不改变责任主体。",
+              "sizePt": 13.5,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 1080,
+      "y": 684,
+      "w": 136,
+      "h": 16,
+      "paragraphs": [
+        {
+          "align": "right",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "16 / 27",
+              "sizePt": 9,
+              "bold": false,
+              "color": "#8A94A6",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "url": "/Users/sls/Desktop/kelai-web/public/brand/colasoft-logo.png",
+      "x": 1178,
+      "y": 42,
+      "w": 38,
+      "h": 38
+    }
+  ]
+}

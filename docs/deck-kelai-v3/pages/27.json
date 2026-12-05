@@ -1,0 +1,681 @@
+{
+  "title": "附录 A6：十个高频问题",
+  "type": "content",
+  "layout": "two_column_comparison",
+  "background": "#FFFFFF",
+  "elements": [
+    {
+      "type": "text",
+      "x": 64,
+      "y": 46,
+      "w": 520,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "附录 A6",
+              "sizePt": 11,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 72,
+      "w": 1152,
+      "h": 54,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 100,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "十个高频问题",
+              "sizePt": 26,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 138,
+      "w": 1100,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "回答教师工时、费用、数据、对接、案例等现场追问。",
+              "sizePt": 13.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 64,
+      "y": 170,
+      "w": 552,
+      "h": 70,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 82,
+      "y": 180,
+      "w": 516,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "Q1 首轮共建工时怎么算？",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 82,
+      "y": 202,
+      "w": 516,
+      "h": 32,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 135,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "按任务计，诊断阶段用课表测算。",
+              "sizePt": 8.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 64,
+      "y": 252,
+      "w": 552,
+      "h": 70,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 82,
+      "y": 262,
+      "w": 516,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "Q2 费用怎么报？",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 82,
+      "y": 284,
+      "w": 516,
+      "h": 32,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 135,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "按诊断、共建、运行、认证分段；先签 90 天试点。",
+              "sizePt": 8.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 64,
+      "y": 334,
+      "w": 552,
+      "h": 70,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 82,
+      "y": 344,
+      "w": 516,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "Q3 数据归谁？",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 82,
+      "y": 366,
+      "w": 516,
+      "h": 32,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 135,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "学生任务证据和评价记录归学校，可导出。",
+              "sizePt": 8.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 64,
+      "y": 416,
+      "w": 552,
+      "h": 70,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 82,
+      "y": 426,
+      "w": 516,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "Q4 合作结束怎么办？",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 82,
+      "y": 448,
+      "w": 516,
+      "h": 32,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 135,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "按协议迁移数据，不扣留。",
+              "sizePt": 8.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 64,
+      "y": 498,
+      "w": 552,
+      "h": 70,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 82,
+      "y": 508,
+      "w": 516,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "Q5 能对接现有教务吗？",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 82,
+      "y": 530,
+      "w": 516,
+      "h": 32,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 135,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "以对接和导出为主；标准课表导出待开发。",
+              "sizePt": 8.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 664,
+      "y": 170,
+      "w": 552,
+      "h": 70,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 682,
+      "y": 180,
+      "w": 516,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "Q6 合规怎么保证？",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 682,
+      "y": 202,
+      "w": 516,
+      "h": 32,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 135,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "按等保要求部署，敏感字段脱敏。",
+              "sizePt": 8.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 664,
+      "y": 252,
+      "w": 552,
+      "h": 70,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 682,
+      "y": 262,
+      "w": 516,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "Q7 学分谁认定？",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 682,
+      "y": 284,
+      "w": 516,
+      "h": 32,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 135,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "学校学术委员会决定。",
+              "sizePt": 8.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 664,
+      "y": 334,
+      "w": 552,
+      "h": 70,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 682,
+      "y": 344,
+      "w": 516,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "Q8 CSNA 怎么算？",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 682,
+      "y": 366,
+      "w": 516,
+      "h": 32,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 135,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "科来厂商认证，以当期公告为准。",
+              "sizePt": 8.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 664,
+      "y": 416,
+      "w": 552,
+      "h": 70,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 682,
+      "y": 426,
+      "w": 516,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "Q9 有完整案例吗？",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 682,
+      "y": 448,
+      "w": 516,
+      "h": 32,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 135,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "没有同层次完整公开案例，建议以本校一个班作为首个案例。",
+              "sizePt": 8.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 664,
+      "y": 498,
+      "w": 552,
+      "h": 70,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 682,
+      "y": 508,
+      "w": 516,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "Q10 试点失败怎么办？",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 682,
+      "y": 530,
+      "w": 516,
+      "h": 32,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 135,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "第 8 周排不出课表或第 12 周证据回填不了，按失败处理。",
+              "sizePt": 8.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 600,
+      "w": 1080,
+      "h": 40,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "Q&A 的目标不是说服，而是把不确定的问题变成可核对的条款；不确定的数字不即兴承诺。",
+              "sizePt": 10,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 1080,
+      "y": 684,
+      "w": 136,
+      "h": 16,
+      "paragraphs": [
+        {
+          "align": "right",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "27 / 27",
+              "sizePt": 9,
+              "bold": false,
+              "color": "#8A94A6",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "url": "/Users/sls/Desktop/kelai-web/public/brand/colasoft-logo.png",
+      "x": 1178,
+      "y": 42,
+      "w": 38,
+      "h": 38
+    }
+  ]
+}

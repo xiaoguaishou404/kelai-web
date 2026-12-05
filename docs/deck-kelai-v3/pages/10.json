@@ -1,0 +1,663 @@
+{
+  "title": "模型体检：15/16 个能力点已落任务，3 处断点待修",
+  "type": "data",
+  "layout": "kpi_cards_row",
+  "background": "#FFFFFF",
+  "elements": [
+    {
+      "type": "text",
+      "x": 64,
+      "y": 46,
+      "w": 520,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "04 / 能力模型",
+              "sizePt": 11,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 72,
+      "w": 1152,
+      "h": 54,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 100,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "模型体检：15/16 个能力点已落任务，3 处断点待修",
+              "sizePt": 26,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 138,
+      "w": 1100,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "模型能体检，才说明它可运行；覆盖率和缺口要一起看。",
+              "sizePt": 13.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 64,
+      "y": 168,
+      "w": 272,
+      "h": 100,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 84,
+      "y": 182,
+      "w": 232,
+      "h": 40,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "15/16",
+              "sizePt": 28,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 84,
+      "y": 238,
+      "w": 232,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "能力点已映射场景任务",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 352,
+      "y": 168,
+      "w": 272,
+      "h": 100,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 372,
+      "y": 182,
+      "w": 232,
+      "h": 40,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "14/16",
+              "sizePt": 28,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 372,
+      "y": 238,
+      "w": 232,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "能力点已有考核方式",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 640,
+      "y": 168,
+      "w": 272,
+      "h": 100,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 660,
+      "y": 182,
+      "w": 232,
+      "h": 40,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "11/12",
+              "sizePt": 28,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 660,
+      "y": 238,
+      "w": 232,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "技能点已有考核",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 928,
+      "y": 168,
+      "w": 272,
+      "h": 100,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 948,
+      "y": 182,
+      "w": 232,
+      "h": 40,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "11/12",
+              "sizePt": 28,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 948,
+      "y": 238,
+      "w": 232,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "技能点有知识支撑",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 64,
+      "y": 296,
+      "w": 352,
+      "h": 170,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 314,
+      "w": 304,
+      "h": 18,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "断点 1",
+              "sizePt": 10,
+              "bold": true,
+              "color": "#EB6834",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 338,
+      "w": 304,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-plan 分析计划制定",
+              "sizePt": 12.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 368,
+      "w": 304,
+      "h": 54,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "已有同名技能点 sp-scope-plan，但未勾选支撑能力点，图谱缺边。",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 428,
+      "w": 304,
+      "h": 18,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "修复：补 abilityPointIds",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 448,
+      "y": 296,
+      "w": 352,
+      "h": 170,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 472,
+      "y": 314,
+      "w": 304,
+      "h": 18,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "断点 2",
+              "sizePt": 10,
+              "bold": true,
+              "color": "#EB6834",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 472,
+      "y": 338,
+      "w": 304,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "sp-report-next 下一步建议",
+              "sizePt": 12.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 472,
+      "y": 368,
+      "w": 304,
+      "h": 54,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "技能点没有考核方式，无法判断学生是否掌握。",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 472,
+      "y": 428,
+      "w": 304,
+      "h": 18,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "修复：补 assessmentMethod",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 832,
+      "y": 296,
+      "w": 352,
+      "h": 170,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 856,
+      "y": 314,
+      "w": 304,
+      "h": 18,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "断点 3",
+              "sizePt": 10,
+              "bold": true,
+              "color": "#EB6834",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 856,
+      "y": 338,
+      "w": 304,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "知识关联缺失",
+              "sizePt": 12.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 856,
+      "y": 368,
+      "w": 304,
+      "h": 54,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "同一技能点没有知识点支撑，容易变成纯操作演示。",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 856,
+      "y": 428,
+      "w": 304,
+      "h": 18,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "修复：补 knowledgeLinks",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 500,
+      "w": 1152,
+      "h": 56,
+      "fill": "#E8F0FA"
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 515,
+      "w": 1100,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "15/16 是覆盖率，不是质量指标；体检只能发现结构缺口，不能判断教师教得好不好、学生是否真正掌握。",
+              "sizePt": 13.5,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 1080,
+      "y": 684,
+      "w": 136,
+      "h": 16,
+      "paragraphs": [
+        {
+          "align": "right",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "10 / 27",
+              "sizePt": 9,
+              "bold": false,
+              "color": "#8A94A6",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "url": "/Users/sls/Desktop/kelai-web/public/brand/colasoft-logo.png",
+      "x": 1178,
+      "y": 42,
+      "w": 38,
+      "h": 38
+    }
+  ]
+}

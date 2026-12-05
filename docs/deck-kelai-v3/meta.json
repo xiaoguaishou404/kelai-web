@@ -1,0 +1,193 @@
+{
+  "1": {
+    "title": "岗位标准到教学评价：一条可运行的转化链",
+    "type": "cover",
+    "layout": "cover_full_image_overlay",
+    "brief": "封面。标题、副标题、适用对象与本次汇报的唯一问题。",
+    "image_queries": [
+      "abstract blue network globe light trails"
+    ]
+  },
+  "2": {
+    "title": "三层缺口：200 万对 2—3 万，91.3% 对 52.4%",
+    "type": "data",
+    "layout": "chart_with_insight",
+    "brief": "数量、经验、培养三层缺口与关键数字。",
+    "image_queries": []
+  },
+  "3": {
+    "title": "四个执行缺口共同指向岗位标准未转化",
+    "type": "content",
+    "layout": "three_column_cards",
+    "brief": "专业、课程、师资、评价四个执行缺口及对应机制。",
+    "image_queries": []
+  },
+  "4": {
+    "title": "银行网点交易变慢：四层证据指向应用等待",
+    "type": "content",
+    "layout": "left_text_right_image",
+    "brief": "银行案例的四层证据、结论与边界。",
+    "image_queries": []
+  },
+  "5": {
+    "title": "下一轮培养方案修订要做的三件事",
+    "type": "content",
+    "layout": "two_column_comparison",
+    "brief": "培养方案、双师经历、评价证书三件政策要求与边界。",
+    "image_queries": []
+  },
+  "6": {
+    "title": "三项可教学资产：产品、场景、认证",
+    "type": "content",
+    "layout": "three_column_cards",
+    "brief": "科来的产品、场景、认证三项资产及教学化方向。",
+    "image_queries": []
+  },
+  "7": {
+    "title": "平台当前有两套能力语言：岗位六维与教学能力模型",
+    "type": "content",
+    "layout": "two_column_comparison",
+    "brief": "岗位六维与教学能力模型的并存、用途与映射现状。",
+    "image_queries": []
+  },
+  "8": {
+    "title": "工作轴：1 个工作项目、4 个工作任务、8 个流程、12 个技能点",
+    "type": "content",
+    "layout": "timeline_horizontal",
+    "brief": "工作项目—任务—流程—技能点—知识关联的层级与银行示例。",
+    "image_queries": []
+  },
+  "9": {
+    "title": "五条链的交接物：缺一个，链条就断",
+    "type": "content",
+    "layout": "three_column_cards",
+    "brief": "标准链、课程链、教学链、评价链、服务链的输入输出与交接物。",
+    "image_queries": []
+  },
+  "10": {
+    "title": "模型体检：15/16 个能力点已落任务，3 处断点待修",
+    "type": "data",
+    "layout": "kpi_cards_row",
+    "brief": "能力模型覆盖率与三处结构断点。",
+    "image_queries": []
+  },
+  "11": {
+    "title": "银行四个场景任务：四份交付物、一套量规",
+    "type": "content",
+    "layout": "timeline_horizontal",
+    "brief": "银行四个场景任务的权重、交付物、通过条件与评分示例。",
+    "image_queries": []
+  },
+  "12": {
+    "title": "课程与教材：4 章对应 4 个任务，各自有版本",
+    "type": "content",
+    "layout": "two_column_comparison",
+    "brief": "课程四章与教材三章的结构、版本与分工。",
+    "image_queries": []
+  },
+  "13": {
+    "title": "四类证书、四个签发主体；CSNA 是科来厂商认证",
+    "type": "content",
+    "layout": "three_column_cards",
+    "brief": "四类证书的签发主体、用途与发证流程。",
+    "image_queries": []
+  },
+  "14": {
+    "title": "学生画像与能力图谱：两个页签，两套证据口径",
+    "type": "content",
+    "layout": "left_text_right_image",
+    "brief": "画像报告与能力图谱的两种视图、证据口径与示例。",
+    "image_queries": []
+  },
+  "15": {
+    "title": "教务服务平台：培养方案→审批→教学计划→排课",
+    "type": "content",
+    "layout": "timeline_horizontal",
+    "brief": "培养方案、审批、教学计划、排课的流程与示例。",
+    "image_queries": []
+  },
+  "16": {
+    "title": "平台做四件事、不做四件事；AI 做检索、填表、草稿",
+    "type": "content",
+    "layout": "two_column_comparison",
+    "brief": "平台与 AI 的能做/不能做边界。",
+    "image_queries": []
+  },
+  "17": {
+    "title": "资源发布前的五项检查：权属、编码、脱敏、版本、审批",
+    "type": "content",
+    "layout": "timeline_horizontal",
+    "brief": "资源发布五项检查与两个权属示例。",
+    "image_queries": []
+  },
+  "18": {
+    "title": "就业验证：企业看三样材料，平台不替企业录用",
+    "type": "content",
+    "layout": "three_column_cards",
+    "brief": "就业材料三件套、证据包现状与投递门禁。",
+    "image_queries": []
+  },
+  "19": {
+    "title": "90 天试点：一个班、一个岗位、一个场景、四个任务",
+    "type": "content",
+    "layout": "timeline_horizontal",
+    "brief": "90 天试点的范围、五阶段、交付物、验收标准与失败判定。",
+    "image_queries": []
+  },
+  "20": {
+    "title": "三个结论：瓶颈在转化链，资产要编码，价值在交接",
+    "type": "content",
+    "layout": "three_column_cards",
+    "brief": "三个结论及各自的下一步。",
+    "image_queries": []
+  },
+  "21": {
+    "title": "今天只定三件事：班、指标、条款负责人",
+    "type": "content",
+    "layout": "two_column_comparison",
+    "brief": "试点班、验收指标、数据与退出条款三个决策。",
+    "image_queries": []
+  },
+  "22": {
+    "title": "附录 A1：产品—行业—故障—能力矩阵",
+    "type": "data",
+    "layout": "two_by_two_grid",
+    "brief": "六款产品与行业、故障、能力方向的矩阵。",
+    "image_queries": []
+  },
+  "23": {
+    "title": "附录 A2：编码、ID 与导出",
+    "type": "content",
+    "layout": "two_column_comparison",
+    "brief": "三套 ID、资源编码表与导出能力现状。",
+    "image_queries": []
+  },
+  "24": {
+    "title": "附录 A3：八类事项的 RACI 表",
+    "type": "content",
+    "layout": "three_column_cards",
+    "brief": "八类事项在科来、院校、教师、专业负责人之间的 RACI。",
+    "image_queries": []
+  },
+  "25": {
+    "title": "附录 A4：16 个能力点的等级与权重",
+    "type": "content",
+    "layout": "two_column_comparison",
+    "brief": "四个领域、十六个能力点的等级与权重。",
+    "image_queries": []
+  },
+  "26": {
+    "title": "附录 A5：六维能力的等级口径",
+    "type": "content",
+    "layout": "three_column_cards",
+    "brief": "六维与教学能力模型的对应关系及现有等级带。",
+    "image_queries": []
+  },
+  "27": {
+    "title": "附录 A6：十个高频问题",
+    "type": "content",
+    "layout": "two_column_comparison",
+    "brief": "十个高频问题的回答口径。",
+    "image_queries": []
+  }
+}

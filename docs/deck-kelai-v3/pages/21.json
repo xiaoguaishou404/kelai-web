@@ -1,0 +1,443 @@
+{
+  "title": "今天只定三件事：班、指标、条款负责人",
+  "type": "content",
+  "layout": "two_column_comparison",
+  "background": "#FFFFFF",
+  "elements": [
+    {
+      "type": "text",
+      "x": 64,
+      "y": 46,
+      "w": 520,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "08 / 结论",
+              "sizePt": 11,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 72,
+      "w": 1152,
+      "h": 54,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 100,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "今天只定三件事：班、指标、条款负责人",
+              "sizePt": 26,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 138,
+      "w": 1100,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "不需要今天签长约；需要今天确定谁对试点、验收和数据退出负责。",
+              "sizePt": 13.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 64,
+      "y": 180,
+      "w": 352,
+      "h": 320,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 202,
+      "w": 304,
+      "h": 18,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "01",
+              "sizePt": 10.5,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 230,
+      "w": 304,
+      "h": 28,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "定班",
+              "sizePt": 18,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 278,
+      "w": 304,
+      "h": 70,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 145,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "1 个专业群、1 个班、1 个岗位、1 个场景、90 天。",
+              "sizePt": 10.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 370,
+      "w": 304,
+      "h": 54,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "开学前 2 周确认；班选错可以调整，但不要同时铺多个专业。",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 448,
+      "y": 180,
+      "w": 352,
+      "h": 320,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 472,
+      "y": 202,
+      "w": 304,
+      "h": 18,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "02",
+              "sizePt": 10.5,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 472,
+      "y": 230,
+      "w": 304,
+      "h": 28,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "定指标",
+              "sizePt": 18,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 472,
+      "y": 278,
+      "w": 304,
+      "h": 70,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 145,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "1 个班完成 4 个场景任务、证据回填能力图谱、培养方案/教学计划/课表各 1 份、三级审批跑通 1 轮。",
+              "sizePt": 10.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 472,
+      "y": 370,
+      "w": 304,
+      "h": 54,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "不把平台上线当验收；验收看交接物。",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 832,
+      "y": 180,
+      "w": 352,
+      "h": 320,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 856,
+      "y": 202,
+      "w": 304,
+      "h": 18,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "03",
+              "sizePt": 10.5,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 856,
+      "y": 230,
+      "w": 304,
+      "h": 28,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "定条款负责人",
+              "sizePt": 18,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 856,
+      "y": 278,
+      "w": 304,
+      "h": 70,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 145,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "数据权属、导出方式、退出与费用由学校指定专人。",
+              "sizePt": 10.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 856,
+      "y": 370,
+      "w": 304,
+      "h": 54,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "科来提供数据附件和合同模板；试点启动前完成签署。",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 540,
+      "w": 1152,
+      "h": 56,
+      "fill": "#E8F0FA"
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 555,
+      "w": 1100,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "今天不要求签长约、不采购全模块、不改院校制度；范围可调，数据权属和退出条款不能后补。",
+              "sizePt": 13.5,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 1080,
+      "y": 684,
+      "w": 136,
+      "h": 16,
+      "paragraphs": [
+        {
+          "align": "right",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "21 / 27",
+              "sizePt": 9,
+              "bold": false,
+              "color": "#8A94A6",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "url": "/Users/sls/Desktop/kelai-web/public/brand/colasoft-logo.png",
+      "x": 1178,
+      "y": 42,
+      "w": 38,
+      "h": 38
+    }
+  ]
+}

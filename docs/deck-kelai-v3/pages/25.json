@@ -1,0 +1,752 @@
+{
+  "title": "附录 A4：16 个能力点的等级与权重",
+  "type": "content",
+  "layout": "two_column_comparison",
+  "background": "#FFFFFF",
+  "elements": [
+    {
+      "type": "text",
+      "x": 64,
+      "y": 46,
+      "w": 520,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "附录 A4",
+              "sizePt": 11,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 72,
+      "w": 1152,
+      "h": 54,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 100,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "16 个能力点的等级与权重",
+              "sizePt": 26,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 138,
+      "w": 1100,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "4 个领域、8 个单元、16 个能力点；每个能力点带 L2—L4 和领域内权重 20—35。",
+              "sizePt": 13.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 170,
+      "w": 1152,
+      "h": 40,
+      "fill": "#123E73"
+    },
+    {
+      "type": "text",
+      "x": 74,
+      "y": 181,
+      "w": 160,
+      "h": 26,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "领域",
+              "sizePt": 10,
+              "bold": true,
+              "color": "#FFFFFF",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 254,
+      "y": 181,
+      "w": 223,
+      "h": 26,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "能力点 1",
+              "sizePt": 10,
+              "bold": true,
+              "color": "#FFFFFF",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 497,
+      "y": 181,
+      "w": 223,
+      "h": 26,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "能力点 2",
+              "sizePt": 10,
+              "bold": true,
+              "color": "#FFFFFF",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 740,
+      "y": 181,
+      "w": 223,
+      "h": 26,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "能力点 3",
+              "sizePt": 10,
+              "bold": true,
+              "color": "#FFFFFF",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 983,
+      "y": 181,
+      "w": 223,
+      "h": 26,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "能力点 4",
+              "sizePt": 10,
+              "bold": true,
+              "color": "#FFFFFF",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 210,
+      "w": 1152,
+      "h": 96,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 74,
+      "y": 218,
+      "w": 160,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "业务问题界定",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 254,
+      "y": 218,
+      "w": 223,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-time\nL3 / 30",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 497,
+      "y": 218,
+      "w": 223,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-object\nL3 / 25",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 740,
+      "y": 218,
+      "w": 223,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-boundary\nL4 / 30",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 983,
+      "y": 218,
+      "w": 223,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-plan\nL3 / 20",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 306,
+      "w": 1152,
+      "h": 96,
+      "fill": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "x": 74,
+      "y": 314,
+      "w": 160,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "链路与流量分析",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 254,
+      "y": 314,
+      "w": 223,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-five-tuple\nL3 / 30",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 497,
+      "y": 314,
+      "w": 223,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-session\nL3 / 25",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 740,
+      "y": 314,
+      "w": 223,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-path\nL4 / 30",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 983,
+      "y": 314,
+      "w": 223,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-transport\nL4 / 27",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 402,
+      "w": 1152,
+      "h": 96,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 74,
+      "y": 410,
+      "w": 160,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "故障定位判断",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 254,
+      "y": 410,
+      "w": 223,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-wait-transport\nL4 / 30",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 497,
+      "y": 410,
+      "w": 223,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-wait-app\nL4 / 27",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 740,
+      "y": 410,
+      "w": 223,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-retrans\nL3 / 25",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 983,
+      "y": 410,
+      "w": 223,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-baseline\nL3 / 25",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 498,
+      "w": 1152,
+      "h": 96,
+      "fill": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "x": 74,
+      "y": 506,
+      "w": 160,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "交付与复盘",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 254,
+      "y": 506,
+      "w": 223,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-evidence-chain\nL4 / 27",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 497,
+      "y": 506,
+      "w": 223,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-visible-boundary\nL4 / 25",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 740,
+      "y": 506,
+      "w": 223,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-report\nL3 / 25",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 983,
+      "y": 506,
+      "w": 223,
+      "h": 82,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-next\nL3 / 20",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 594,
+      "w": 1152,
+      "h": 1,
+      "fill": "#E2E6EC"
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 620,
+      "w": 1080,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "完整考核标准与知识支撑强弱另表维护；主线只讲两套模型和引用现状。",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 1080,
+      "y": 684,
+      "w": 136,
+      "h": 16,
+      "paragraphs": [
+        {
+          "align": "right",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "25 / 27",
+              "sizePt": 9,
+              "bold": false,
+              "color": "#8A94A6",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

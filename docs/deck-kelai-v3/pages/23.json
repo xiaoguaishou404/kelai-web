@@ -1,0 +1,755 @@
+{
+  "title": "附录 A2：编码、ID 与导出",
+  "type": "content",
+  "layout": "two_column_comparison",
+  "background": "#FFFFFF",
+  "elements": [
+    {
+      "type": "text",
+      "x": 64,
+      "y": 46,
+      "w": 520,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "附录 A2",
+              "sizePt": 11,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 72,
+      "w": 1152,
+      "h": 54,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 100,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "编码、ID 与导出",
+              "sizePt": 26,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 138,
+      "w": 1100,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "回答「平台的数据能不能对上、能不能导出」。",
+              "sizePt": 13.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 170,
+      "w": 1152,
+      "h": 40,
+      "fill": "#123E73"
+    },
+    {
+      "type": "text",
+      "x": 74,
+      "y": 181,
+      "w": 230,
+      "h": 26,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "编码 / ID",
+              "sizePt": 10.5,
+              "bold": true,
+              "color": "#FFFFFF",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 324,
+      "y": 181,
+      "w": 280,
+      "h": 26,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "用途",
+              "sizePt": 10.5,
+              "bold": true,
+              "color": "#FFFFFF",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 624,
+      "y": 181,
+      "w": 230,
+      "h": 26,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "当前状态",
+              "sizePt": 10.5,
+              "bold": true,
+              "color": "#FFFFFF",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 874,
+      "y": 181,
+      "w": 332,
+      "h": 26,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "示例",
+              "sizePt": 10.5,
+              "bold": true,
+              "color": "#FFFFFF",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 210,
+      "w": 1152,
+      "h": 66,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 74,
+      "y": 218,
+      "w": 230,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "KL-AB",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 324,
+      "y": 218,
+      "w": 280,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "资源库六维能力编码",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 624,
+      "y": 218,
+      "w": 230,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "规划口径",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 874,
+      "y": 218,
+      "w": 332,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "环境部署、需求理解等",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 276,
+      "w": 1152,
+      "h": 66,
+      "fill": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "x": 74,
+      "y": 284,
+      "w": 230,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "service-ability-1..6",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 324,
+      "y": 284,
+      "w": 280,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "岗位六维 ID",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 624,
+      "y": 284,
+      "w": 230,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "在用",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 874,
+      "y": 284,
+      "w": 332,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "岗位、场景、课程标注",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 342,
+      "w": 1152,
+      "h": 66,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 74,
+      "y": 350,
+      "w": 230,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-*",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 324,
+      "y": 350,
+      "w": 280,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "教学能力模型内部 ID",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 624,
+      "y": 350,
+      "w": 230,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "在用",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 874,
+      "y": 350,
+      "w": 332,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "cp-wait-app、cp-plan",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 408,
+      "w": 1152,
+      "h": 66,
+      "fill": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "x": 74,
+      "y": 416,
+      "w": 230,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "KL-GW/CJ/KC/JC/CP/BZ/MT/ZS/EM",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 324,
+      "y": 416,
+      "w": 280,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "资源编码",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 624,
+      "y": 416,
+      "w": 230,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "部分落地",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 874,
+      "y": 416,
+      "w": 332,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "岗位、场景、课程、教材、测评、标准、素材、证书、方式",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 474,
+      "w": 1152,
+      "h": 66,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 74,
+      "y": 482,
+      "w": 230,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "导出",
+              "sizePt": 9.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 324,
+      "y": 482,
+      "w": 280,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "CSV / 能力点清单 / 画像 PNG",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 624,
+      "y": 482,
+      "w": 230,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "已可用；培养方案、计划、课表待开发",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 874,
+      "y": 482,
+      "w": 332,
+      "h": 52,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "对接教务与审计",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 540,
+      "w": 1152,
+      "h": 1,
+      "fill": "#E2E6EC"
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 570,
+      "w": 1152,
+      "h": 56,
+      "fill": "#E8F0FA"
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 585,
+      "w": 1100,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "编码表是数据对接的语言；没有它，平台之间只能靠人工对表。",
+              "sizePt": 13.5,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 1080,
+      "y": 684,
+      "w": 136,
+      "h": 16,
+      "paragraphs": [
+        {
+          "align": "right",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "23 / 27",
+              "sizePt": 9,
+              "bold": false,
+              "color": "#8A94A6",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "url": "/Users/sls/Desktop/kelai-web/public/brand/colasoft-logo.png",
+      "x": 1178,
+      "y": 42,
+      "w": 38,
+      "h": 38
+    }
+  ]
+}

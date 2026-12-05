@@ -1,0 +1,525 @@
+{
+  "title": "三层缺口：200 万对 2—3 万，91.3% 对 52.4%",
+  "type": "data",
+  "layout": "chart_with_insight",
+  "background": "#FFFFFF",
+  "elements": [
+    {
+      "type": "text",
+      "x": 64,
+      "y": 46,
+      "w": 520,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "01 / 为什么现在",
+              "sizePt": 11,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 72,
+      "w": 1152,
+      "h": 54,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 100,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "三层缺口：200 万对 2—3 万，91.3% 对 52.4%",
+              "sizePt": 26,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 138,
+      "w": 1100,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "数量、经验、培养三层叠加，缺口不是靠扩招能填平的。",
+              "sizePt": 13.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 64,
+      "y": 168,
+      "w": 272,
+      "h": 100,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 84,
+      "y": 182,
+      "w": 232,
+      "h": 40,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "200 万",
+              "sizePt": 28,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 84,
+      "y": 238,
+      "w": 232,
+      "h": 18,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "2025 年缺口",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 352,
+      "y": 168,
+      "w": 272,
+      "h": 100,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 372,
+      "y": 182,
+      "w": 232,
+      "h": 40,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "327 万",
+              "sizePt": 28,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 372,
+      "y": 238,
+      "w": 232,
+      "h": 18,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "2027 年预计",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 640,
+      "y": 168,
+      "w": 272,
+      "h": 100,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 660,
+      "y": 182,
+      "w": 232,
+      "h": 40,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "32 万",
+              "sizePt": 28,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 660,
+      "y": 238,
+      "w": 232,
+      "h": 18,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "持证在岗（2024 年底）",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 928,
+      "y": 168,
+      "w": 272,
+      "h": 100,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 948,
+      "y": 182,
+      "w": 232,
+      "h": 40,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "2—3 万",
+              "sizePt": 28,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 948,
+      "y": 238,
+      "w": 232,
+      "h": 18,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "高校年毕业生",
+              "sizePt": 10,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 64,
+      "y": 292,
+      "w": 352,
+      "h": 200,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 314,
+      "w": 304,
+      "h": 26,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "数量缺口",
+              "sizePt": 16,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 352,
+      "w": 304,
+      "h": 110,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 145,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "企业要能完成完整任务的人；应届生有知识点，缺完整任务经历。",
+              "sizePt": 11,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 448,
+      "y": 292,
+      "w": 352,
+      "h": 200,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 472,
+      "y": 314,
+      "w": 304,
+      "h": 26,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "经验缺口",
+              "sizePt": 16,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 472,
+      "y": 352,
+      "w": 304,
+      "h": 110,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 145,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "28.2% 岗位要求 3—5 年经验；72.2% 企业把实战能力列为筛选重点。",
+              "sizePt": 11,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 832,
+      "y": 292,
+      "w": 352,
+      "h": 200,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 856,
+      "y": 314,
+      "w": 304,
+      "h": 26,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "培养缺口",
+              "sizePt": 16,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 856,
+      "y": 352,
+      "w": 304,
+      "h": 110,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 145,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "792 所高校开专业；91.3% 有实训室，52.4% 有充足实训项目。",
+              "sizePt": 11,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 520,
+      "w": 1152,
+      "h": 56,
+      "fill": "#E8F0FA"
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 535,
+      "w": 1100,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "企业要能完成「发现—定位—复盘」完整链路的人；会配置设备、会背协议，不等于能定位一次真实故障。",
+              "sizePt": 13.5,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 1080,
+      "y": 684,
+      "w": 136,
+      "h": 16,
+      "paragraphs": [
+        {
+          "align": "right",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "02 / 27",
+              "sizePt": 9,
+              "bold": false,
+              "color": "#8A94A6",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "url": "/Users/sls/Desktop/kelai-web/public/brand/colasoft-logo.png",
+      "x": 1178,
+      "y": 42,
+      "w": 38,
+      "h": 38
+    }
+  ]
+}

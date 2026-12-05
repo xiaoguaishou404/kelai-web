@@ -1,0 +1,733 @@
+{
+  "title": "课程与教材：4 章对应 4 个任务，各自有版本",
+  "type": "content",
+  "layout": "two_column_comparison",
+  "background": "#FFFFFF",
+  "elements": [
+    {
+      "type": "text",
+      "x": 64,
+      "y": 46,
+      "w": 520,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "04 / 能力模型",
+              "sizePt": 11,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 72,
+      "w": 1152,
+      "h": 54,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 100,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "课程与教材：4 章对应 4 个任务，各自有版本",
+              "sizePt": 25,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 64,
+      "y": 138,
+      "w": 1100,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "课程解决学习顺序和场景任务，教材解决同一顺序上的概念、方法和复盘；两者分开管理。",
+              "sizePt": 13.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 64,
+      "y": 180,
+      "w": 552,
+      "h": 400,
+      "fill": "#F4F6F9"
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 200,
+      "w": 504,
+      "h": 18,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "课程 course-0",
+              "sizePt": 11,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 226,
+      "w": 504,
+      "h": 28,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "4 章对应 4 个场景任务",
+              "sizePt": 17,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 280,
+      "w": 100,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "第 1 章",
+              "sizePt": 10,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 188,
+      "y": 278,
+      "w": 404,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "业务问题与学习目标",
+              "sizePt": 12.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 188,
+      "y": 302,
+      "w": 404,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "对应 bank-task-1",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 346,
+      "w": 100,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "第 2 章",
+              "sizePt": 10,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 188,
+      "y": 344,
+      "w": 404,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "协议分层与五元组",
+              "sizePt": 12.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 188,
+      "y": 368,
+      "w": 404,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "对应 bank-task-2",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 412,
+      "w": 100,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "第 3 章",
+              "sizePt": 10,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 188,
+      "y": 410,
+      "w": 404,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "样本会话核查",
+              "sizePt": 12.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 188,
+      "y": 434,
+      "w": 404,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "对应 bank-task-3；用 47 秒证据",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 478,
+      "w": 100,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "第 4 章",
+              "sizePt": 10,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 188,
+      "y": 476,
+      "w": 404,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "实操与复盘",
+              "sizePt": 12.5,
+              "bold": true,
+              "color": "#0B0B0B",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 188,
+      "y": 500,
+      "w": 404,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "对应 bank-task-4；说明数据库未采集",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#5B6472",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "roundRect",
+      "x": 664,
+      "y": 180,
+      "w": 552,
+      "h": 400,
+      "fill": "#123E73"
+    },
+    {
+      "type": "text",
+      "x": 688,
+      "y": 200,
+      "w": 504,
+      "h": 18,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "教材《流量分析方法与实战》",
+              "sizePt": 11,
+              "bold": true,
+              "color": "#7FB2E5",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 688,
+      "y": 226,
+      "w": 504,
+      "h": 28,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "3 章，版本 KL-TB-2026-001",
+              "sizePt": 17,
+              "bold": true,
+              "color": "#FFFFFF",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 688,
+      "y": 286,
+      "w": 100,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "第 1 章",
+              "sizePt": 10,
+              "bold": true,
+              "color": "#7FB2E5",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 788,
+      "y": 284,
+      "w": 404,
+      "h": 44,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "从业务问题到流量证据",
+              "sizePt": 12,
+              "bold": false,
+              "color": "#D6E6F7",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 688,
+      "y": 352,
+      "w": 100,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "第 2 章",
+              "sizePt": 10,
+              "bold": true,
+              "color": "#7FB2E5",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 788,
+      "y": 350,
+      "w": 404,
+      "h": 44,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "协议分层与五元组",
+              "sizePt": 12,
+              "bold": false,
+              "color": "#D6E6F7",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 688,
+      "y": 418,
+      "w": 100,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "第 3 章",
+              "sizePt": 10,
+              "bold": true,
+              "color": "#7FB2E5",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 788,
+      "y": 416,
+      "w": 404,
+      "h": 44,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "证据组织与复盘表达",
+              "sizePt": 12,
+              "bold": false,
+              "color": "#D6E6F7",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 688,
+      "y": 484,
+      "w": 100,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "配套",
+              "sizePt": 10,
+              "bold": true,
+              "color": "#7FB2E5",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 788,
+      "y": 482,
+      "w": 404,
+      "h": 44,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "每章 2—3 个素材；目录、正文、素材、版本与审核",
+              "sizePt": 12,
+              "bold": false,
+              "color": "#D6E6F7",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 688,
+      "y": 526,
+      "w": 504,
+      "h": 34,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 140,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "课程与教材各自有版本；教材不替代课程，也不承载任务评分。",
+              "sizePt": 9.5,
+              "bold": false,
+              "color": "#7FB2E5",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 64,
+      "y": 610,
+      "w": 1152,
+      "h": 56,
+      "fill": "#E8F0FA"
+    },
+    {
+      "type": "text",
+      "x": 88,
+      "y": 625,
+      "w": 1100,
+      "h": 24,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "课程和教材分开管理，教材改版才不会打断课程，教师才能组课。",
+              "sizePt": 13.5,
+              "bold": true,
+              "color": "#1C5CAB",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 1080,
+      "y": 684,
+      "w": 136,
+      "h": 16,
+      "paragraphs": [
+        {
+          "align": "right",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "12 / 27",
+              "sizePt": 9,
+              "bold": false,
+              "color": "#8A94A6",
+              "font": "Helvetica Neue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "url": "/Users/sls/Desktop/kelai-web/public/brand/colasoft-logo.png",
+      "x": 1178,
+      "y": 42,
+      "w": 38,
+      "h": 38
+    }
+  ]
+}

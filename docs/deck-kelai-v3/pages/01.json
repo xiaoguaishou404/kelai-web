@@ -1,0 +1,172 @@
+{
+  "title": "岗位标准到教学评价：一条可运行的转化链",
+  "type": "cover",
+  "layout": "cover_full_image_overlay",
+  "background": "#0B1524",
+  "elements": [
+    {
+      "type": "image",
+      "url": "/Users/sls/Desktop/kelai-web/design-assets/kelai-deck/cover-hero.png",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 720,
+      "fill": "#0B1524CC"
+    },
+    {
+      "type": "text",
+      "x": 72,
+      "y": 62,
+      "w": 420,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "COLASOFT · 科来",
+              "sizePt": 12,
+              "bold": true,
+              "color": "#FFFFFF",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 72,
+      "y": 220,
+      "w": 64,
+      "h": 4,
+      "fill": "#EB6834"
+    },
+    {
+      "type": "text",
+      "x": 72,
+      "y": 244,
+      "w": 760,
+      "h": 56,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 125,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "岗位标准到教学评价",
+              "sizePt": 38,
+              "bold": true,
+              "color": "#FFFFFF",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 72,
+      "y": 322,
+      "w": 760,
+      "h": 56,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 125,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "一条可运行的转化链",
+              "sizePt": 38,
+              "bold": true,
+              "color": "#FFFFFF",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 74,
+      "y": 400,
+      "w": 680,
+      "h": 28,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "科来产教融合平台｜职业院校网络技术类专业｜2026",
+              "sizePt": 15,
+              "bold": false,
+              "color": "#D6E6F7",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 74,
+      "y": 444,
+      "w": 680,
+      "h": 22,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "今天只回答一个问题：这条链是否成立。",
+              "sizePt": 12.5,
+              "bold": false,
+              "color": "#A9B6C8",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 72,
+      "y": 648,
+      "w": 760,
+      "h": 20,
+      "paragraphs": [
+        {
+          "align": "left",
+          "lineSpacingPct": 120,
+          "spaceAfterPt": 0,
+          "runs": [
+            {
+              "text": "科来网络技术股份有限公司",
+              "sizePt": 11,
+              "bold": false,
+              "color": "#A9B6C8",
+              "font": "PingFang SC"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
