@@ -38,6 +38,7 @@ import { renderCoursePage } from "./course-panels";
 import { renderAssessmentPage } from "./assessment-panels";
 import { renderServicePage } from "./service-panels";
 import { renderCertificatePage } from "./certificate-panels";
+import { renderCompetencyPage } from "./competency-panel";
 import { renderAffairsPage } from "./affairs";
 
 function toneFor(status: string) {
@@ -100,6 +101,7 @@ export function AcademyConsole({
   const assessmentPanel = renderAssessmentPage(platform.id, pageId, notify);
   const servicePanel = renderServicePage(platform.id, pageId);
   const certificatePanel = renderCertificatePage(platform.id, pageId, notify);
+  const competencyPanel = renderCompetencyPage(platform.id, pageId, notify);
   const affairsPanel = renderAffairsPage(platform.id, pageId, notify, readOnly);
   const linkedTypes =
     platform.id === "career" ? ["岗位"] :
@@ -329,7 +331,7 @@ export function AcademyConsole({
               <Download size={15} />{pageId === "portraits" ? "导出 CSV" : "导出"}
             </button>
           )}
-          {!readOnly && !affairsPanel && !certificatePanel && !servicePanel && !assessmentPanel && !coursePanel && !scenePanel && !careerPanel && !catalogPanel && currentPage.capabilities.includes("create") && pageId !== "learn-roads" && (
+          {!readOnly && !competencyPanel && !affairsPanel && !certificatePanel && !servicePanel && !assessmentPanel && !coursePanel && !scenePanel && !careerPanel && !catalogPanel && currentPage.capabilities.includes("create") && pageId !== "learn-roads" && (
             <button className="ep-button" onClick={createConfiguredItem}>
               <Plus size={15} />新建{currentPage.entity}
             </button>
@@ -343,7 +345,7 @@ export function AcademyConsole({
 
       <div className="ep-academy-main">
 
-          {affairsPanel ? affairsPanel : certificatePanel ? certificatePanel : servicePanel ? servicePanel : assessmentPanel ? assessmentPanel : coursePanel ? coursePanel : scenePanel ? scenePanel : careerPanel ? careerPanel : catalogPanel ? catalogPanel : pageId === "learn-roads" ? (
+          {competencyPanel ? competencyPanel : affairsPanel ? affairsPanel : certificatePanel ? certificatePanel : servicePanel ? servicePanel : assessmentPanel ? assessmentPanel : coursePanel ? coursePanel : scenePanel ? scenePanel : careerPanel ? careerPanel : catalogPanel ? catalogPanel : pageId === "learn-roads" ? (
             <section className="ep-path-editor">
               <div className="ep-path-editor-head">
                 <label className="ep-form">

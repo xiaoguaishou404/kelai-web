@@ -164,54 +164,6 @@
 .ep .ep-standard-grid small {
   grid-column: 1 / -1;
 }
-.ep .ep-knowledge-map {
-  position: relative;
-  min-height: calc(var(--scale-base) * 300);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: calc(var(--scale-base) * 8);
-  background:
-    radial-gradient(circle at center, rgb(18 73 111 / 8%), transparent 32%),
-    linear-gradient(#f1f2ef 1px, transparent 1px),
-    linear-gradient(90deg, #f1f2ef 1px, transparent 1px);
-  background-size: auto, 32px 32px, 32px 32px;
-}
-.ep .ep-knowledge-core {
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: calc(var(--scale-base) * 8);
-  width: calc(var(--scale-base) * 170);
-  padding: calc(var(--scale-base) * 20);
-  color: #fff;
-  text-align: center;
-  background: linear-gradient(135deg, #12496f, #e9ebe6);
-  border-radius: calc(var(--scale-base) * 8);
-  box-shadow: 0 calc(var(--scale-base) * 14) calc(var(--scale-base) * 30) rgb(11 35 56 / 18%);
-}
-.ep .ep-knowledge-nodes {
-  position: absolute;
-  inset: calc(var(--scale-base) * 20);
-}
-.ep .ep-knowledge-nodes span {
-  position: absolute;
-  max-width: calc(var(--scale-base) * 180);
-  padding: calc(var(--scale-base) * 8) calc(var(--scale-base) * 12);
-  color: #344963;
-  background: #fff;
-  border: calc(var(--scale-base) * 1) solid #e7e8e3;
-  border-radius: calc(var(--scale-base) * 999);
-  box-shadow: 0 calc(var(--scale-base) * 5) calc(var(--scale-base) * 14) #1f3b6610;
-  font-size: calc(var(--scale-base) * 12);
-}
-.ep .ep-knowledge-nodes .node-0:nth-child(6n + 1) { left: 2%; top: 8%; }
-.ep .ep-knowledge-nodes .node-1:nth-child(6n + 2) { right: 4%; top: 12%; }
-.ep .ep-knowledge-nodes .node-2:nth-child(6n + 3) { left: 8%; bottom: 12%; }
-.ep .ep-knowledge-nodes span:nth-child(6n + 4) { right: 8%; bottom: 8%; }
-.ep .ep-knowledge-nodes span:nth-child(6n + 5) { left: 2%; top: 48%; }
-.ep .ep-knowledge-nodes span:nth-child(6n + 6) { right: 2%; top: 48%; }
 .ep .ep-scene-accordion {
   border: calc(var(--scale-base) * 1) solid #e5e6e1;
   border-radius: calc(var(--scale-base) * 8);
@@ -1924,58 +1876,6 @@
   margin-left: calc(var(--scale-base) * 8);
   background: #dfe1db;
 }
-.ep .ep-resource-relation-map {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: calc(var(--scale-base) * 12);
-  align-items: center;
-  padding: calc(var(--scale-base) * 18);
-  border-radius: calc(var(--scale-base) * 8);
-  background:
-    linear-gradient(#f1f2ef 1px, transparent 1px),
-    linear-gradient(90deg, #f1f2ef 1px, transparent 1px),
-    #fafbf8;
-  background-size: 28px 28px;
-}
-.ep .ep-resource-relation-map > section {
-  display: grid;
-  gap: calc(var(--scale-base) * 7);
-  padding: calc(var(--scale-base) * 14);
-  border: calc(var(--scale-base) * 1) solid #e7e8e3;
-  border-radius: calc(var(--scale-base) * 8);
-  background: #fff;
-}
-.ep .ep-resource-relation-map > section small {
-  color: #12496f;
-}
-.ep .ep-resource-relation-map > section a {
-  padding: calc(var(--scale-base) * 7) calc(var(--scale-base) * 8);
-  border-radius: calc(var(--scale-base) * 7);
-  color: #3f536c;
-  background: #f7f8f5;
-  font-size: calc(var(--scale-base) * 12);
-}
-.ep .ep-resource-relation-map > i {
-  width: calc(var(--scale-base) * 22);
-  height: calc(var(--scale-base) * 1);
-  background: #f2f3f0;
-}
-.ep .ep-resource-relation-links {
-  display: grid;
-  gap: calc(var(--scale-base) * 8);
-  margin-top: calc(var(--scale-base) * 16);
-}
-.ep .ep-resource-relation-links div {
-  display: grid;
-  grid-template-columns: calc(var(--scale-base) * 180) minmax(0, 1fr);
-  gap: calc(var(--scale-base) * 14);
-  padding: calc(var(--scale-base) * 10) 0;
-  border-top: calc(var(--scale-base) * 1) solid #f1f1ed;
-}
-.ep .ep-resource-relation-links span {
-  color: #74869b;
-  font-size: calc(var(--scale-base) * 12);
-}
 .ep .ep-resource-mode-switch {
   width: fit-content;
   align-self: flex-start;
@@ -2431,14 +2331,6 @@
   }
   .ep .ep-path-node-list > article > label {
     grid-column: 2 / 4;
-  }
-  .ep .ep-resource-relation-map {
-    grid-template-columns: 1fr;
-  }
-  .ep .ep-resource-relation-map > i {
-    width: calc(var(--scale-base) * 1);
-    height: calc(var(--scale-base) * 18);
-    justify-self: center;
   }
 }
 

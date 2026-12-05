@@ -4,7 +4,7 @@ export type ModuleOwner = "platform" | "school";
 
 export function moduleOwner(platformId: string, pageId: string): ModuleOwner {
   if (platformId === "affairs") return "school";
-  if (platformId === "ability" && pageId === "lesson-results") return "school";
+  if (platformId === "ability" && (pageId === "lesson-results" || pageId === "competency-graph" || pageId === "competency-builder")) return "school";
   if (platformId === "system" && pageId === "tenant") return "school";
   return "platform";
 }
