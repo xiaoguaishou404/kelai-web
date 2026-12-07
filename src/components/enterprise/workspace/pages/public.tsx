@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   BookOpen,
   BriefcaseBusiness,
-  CheckCircle2,
   ChevronRight,
   GraduationCap,
   Network,
@@ -30,6 +29,7 @@ import {
 import { ResourceBuilder, ResourcePreview } from "@/components/enterprise/resource-builders";
 import { useWorkspacePage } from "@/components/enterprise/workspace/page-runtime";
 import { ResourceCover } from "@/components/enterprise/workspace/resource-cover";
+import { LearningPathRail } from "@/components/enterprise/workspace/learning-path";
 import { Btn, Card, Empty, History, Metric, RadarView, Tag } from "@/components/enterprise/workspace/ui";
 import { KnowledgeGraph3D } from "@/components/knowledge-graph";
 import {
@@ -470,28 +470,18 @@ export function JobView({ id }: { id?: string }) {
             {state.role === "student" && <Btn secondary onClick={() => toggleFavoriteWithNotice(job.id)}>{state.favorites.includes(job.id) ? "已收藏" : "收藏岗位"}</Btn>}
           </div>
         </div>
-        <div className="ep-job-scene-path" id="job-learning-path">
-          <div className="ep-job-scene-path-head">
-            <b>场景学习路径</b>
-            <Tag tone={path?.completed === path?.total ? "success" : "muted"}>{path?.completed ?? 0}/{path?.total ?? 0} 场景完成</Tag>
+        {pathNodes.length ? (
+          <LearningPathRail
+            id="job-learning-path"
+            className="ep-job-scene-path"
+            title="场景学习路径"
+            nodes={pathNodes}
+          />
+        ) : (
+          <div className="ep-job-scene-path" id="job-learning-path">
+            <Empty>当前岗位还没有可用的场景学习路径。</Empty>
           </div>
-          {pathNodes.length ? (
-            <div className="ep-scene-path-track">
-              {pathNodes.map((item, index) => (
-                <Link
-                  className={`is-${item.progress.status === "已完成" ? "success" : item.progress.status === "待评价" ? "warning" : "muted"}`}
-                  href={`/platform/scene/${item.scene.id}`}
-                  key={item.node.id}
-                >
-                  <span className="ep-scene-path-index">{index === 0 ? "START" : index === pathNodes.length - 1 ? "END" : String(index + 1).padStart(2, "0")}</span>
-                  <i>{item.progress.status === "已完成" ? <CheckCircle2 size={18} /> : index + 1}</i>
-                  <b>{item.scene.name}</b>
-                  <small>{item.node.phase} · {item.progress.completedCount}/{item.progress.taskCount} 任务</small>
-                </Link>
-              ))}
-            </div>
-          ) : <Empty>当前岗位还没有可用的场景学习路径。</Empty>}
-        </div>
+        )}
       </section>
       <div className="ep-stats">
         <Metric label="工作任务" value={relatedScenes.reduce((sum, item) => sum + (item.taskDetails?.length ?? item.tasks.length), 0)} />

@@ -5,7 +5,6 @@ import {
   BookOpen,
   BriefcaseBusiness,
   Building2,
-  CheckCircle2,
   ChevronRight,
   Download,
   LockKeyhole,
@@ -47,6 +46,7 @@ import {
   applicationTone,
 } from "@/components/enterprise/workspace/ui";
 import { DashPanel, StatTile, WorkspaceHead } from "@/components/enterprise/workspace/dashboard";
+import { LearningPathRail } from "@/components/enterprise/workspace/learning-path";
 import { KnowledgeGraph3D } from "@/components/knowledge-graph";
 import { buildSceneKnowledgeGraph, SCENE_NODE_TYPES } from "@/components/knowledge-graph/data";
 import type { KgGraphNode } from "@/components/knowledge-graph/types";
@@ -106,6 +106,7 @@ export function StudentHome() {
             <div className="ep-path-grid">
               {jobPaths.map(({ job, path, progress }) => {
                 const percent = progress.total > 0 ? Math.round((progress.completed / progress.total) * 100) : 0;
+                const next = progress.nodes.find((item) => item.progress.status !== "已完成");
                 return (
                   <Link className="ep-practice-path" href={`/platform/job/${job.id}`} key={path.id}>
                     <header>
@@ -114,29 +115,18 @@ export function StudentHome() {
                         <b>{job.name}</b>
                         <small>{progress.completed}/{progress.total} 个场景{progress.score !== undefined ? ` · ${progress.score} 分` : ""}</small>
                       </span>
-                      <ChevronRight size={16} />
+                      <span className="ep-practice-path-percent">{percent}%</span>
                     </header>
-                    <span className="ep-practice-path-meter" aria-label={`路径完成 ${percent}%`}>
-                      <span style={{ width: `${percent}%` }} />
-                    </span>
-                    <div className="ep-practice-path-track">
-                      {progress.nodes.map((item, index) => {
-                        const nodeClass =
-                          item.progress.status === "已完成"
-                            ? "is-completed"
-                            : item.progress.status === "学习中"
-                              ? "is-learning"
-                              : item.progress.status === "待评价"
-                                ? "is-review"
-                                : "is-pending";
-                        return (
-                          <span className={`ep-practice-path-node ${nodeClass}`} key={item.node.id}>
-                            <i>{item.progress.status === "已完成" ? <CheckCircle2 size={14} /> : index + 1}</i>
-                            <small>{item.node.phase}</small>
-                          </span>
-                        );
-                      })}
-                    </div>
+                    <LearningPathRail
+                      className="ep-practice-path-rail"
+                      nodes={progress.nodes}
+                      variant="compact"
+                    />
+                    <footer className="ep-practice-path-next">
+                      <span>{next ? "下一站" : "路径完成"}</span>
+                      <b>{next ? next.scene.name : "全部场景已通过"}</b>
+                      <ChevronRight size={14} />
+                    </footer>
                   </Link>
                 );
               })}
