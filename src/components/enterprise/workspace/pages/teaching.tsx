@@ -27,6 +27,7 @@ import {
 import { useWorkspacePage } from "@/components/enterprise/workspace/page-runtime";
 import { Btn, Card, Empty, History, Metric, RadarView, Tag } from "@/components/enterprise/workspace/ui";
 import { DashPanel, StatTile, WorkspaceHead } from "@/components/enterprise/workspace/dashboard";
+import { PathStructureDots } from "@/components/enterprise/workspace/learning-path";
 
 export function TeacherHome() {
   const { jobById, sceneById, state } = useWorkspacePage();
@@ -220,7 +221,10 @@ export function TeacherHome() {
                     <small>按岗位任务顺序编排</small>
                   </span>
                   <span>{item.path.version}</span>
-                  <span>{item.nodes} 个</span>
+                  <span className="ep-lp-dots-cell">
+                    <PathStructureDots nodes={item.path.sceneNodes} />
+                    <small>{item.nodes} 个</small>
+                  </span>
                   <span>{item.required} 个</span>
                   <Tag tone={item.ready ? "success" : "muted"}>{item.ready ? "可教学" : "待完善"}</Tag>
                 </Link>
