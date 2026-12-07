@@ -127,7 +127,10 @@ function BuilderEditor({
   };
 
   const openImport = () => {
-    const firstJob = jobs[0];
+    // 默认选一个同时具备场景与课程的岗位，避免导入对话框一打开就不可用
+    const firstJob = jobs.find((job) =>
+      scenes.some((scene) => scene.jobId === job.id) && courses.some((course) => course.jobId === job.id),
+    ) ?? jobs[0];
     setImportJobId(firstJob?.id ?? "");
     setImportSceneId(scenes.find((item) => item.jobId === firstJob?.id)?.id ?? "");
     setImportCourseId(courses.find((item) => item.jobId === firstJob?.id)?.id ?? "");

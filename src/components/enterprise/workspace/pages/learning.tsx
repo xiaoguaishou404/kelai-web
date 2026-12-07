@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   ChevronRight,
   Download,
-  GraduationCap,
   LockKeyhole,
 } from "lucide-react";
 import {
@@ -44,10 +43,10 @@ import {
   Card,
   Empty,
   History,
-  Metric,
   Tag,
   applicationTone,
 } from "@/components/enterprise/workspace/ui";
+import { DashPanel, StatTile, WorkspaceHead } from "@/components/enterprise/workspace/dashboard";
 import { KnowledgeGraph3D } from "@/components/knowledge-graph";
 import { buildSceneKnowledgeGraph, SCENE_NODE_TYPES } from "@/components/knowledge-graph/data";
 import type { KgGraphNode } from "@/components/knowledge-graph/types";
@@ -67,96 +66,178 @@ export function StudentHome() {
       return job ? { job, path, progress } : undefined;
     })
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
+  const totalPathNodes = jobPaths.reduce((sum, item) => sum + item.progress.total, 0);
+  const abilityAverage = Math.round(scores.reduce((sum, item) => sum + item, 0) / dimensions.length);
+  const weakest = dimensions
+    .map((name, index) => ({ name, score: scores[index] }))
+    .sort((a, b) => a.score - b.score)[0];
+  const recentSubmissions = [...state.taskSubmissions]
+    .sort((a, b) => (b.submittedAt ?? b.updatedAt).localeCompare(a.submittedAt ?? a.updatedAt))
+    .slice(0, 6);
   return (
-    <>
-      <Card className="ep-welcome">
-        <div><Tag>MY LEARNING</Tag><h1>{state.resume.name}，向下一项岗位能力出发</h1><p>{state.classroom.name} · {state.resume.education}</p></div>
-        <GraduationCap size={76} strokeWidth={1} />
-      </Card>
-      <div className="ep-stats">
-        <Metric label="学习路径" value={jobPaths.length} />
-        <Metric label="通过任务" value={taskPassed} />
-        <Metric label="完成场景" value={scenesCompleted} />
-        <Metric label="待评价任务" value={taskPending} />
+    <div className="ep-dash">
+      <WorkspaceHead
+        eyebrow="学生学习空间"
+        title={`${state.resume.name}，继续下一项岗位能力`}
+        meta={`${state.classroom.name} · ${state.resume.education} · 2026 学年`}
+        actions={
+          <>
+            <Link className="ep-button secondary" href="/platform/learning/schedule">我的课表</Link>
+            <Link className="ep-button" href="/platform/learning/portrait">能力画像</Link>
+          </>
+        }
+      />
+
+      <div className="ep-kpi-row">
+        <StatTile label="岗位路径" value={jobPaths.length} hint={`${totalPathNodes} 个场景节点`} />
+        <StatTile label="通过任务" value={taskPassed} hint={taskPending > 0 ? `${taskPending} 项待评价` : "暂无待评价任务"} href="/platform/learning/portrait" />
+        <StatTile label="完成场景" value={scenesCompleted} hint={`班级均分 ${metrics.average}`} />
+        <StatTile label="能力均分" value={abilityAverage} hint={`最弱维度 ${weakest.name} ${weakest.score} 分`} tone="accent" href="/platform/learning/portrait" />
       </div>
-      <Card className="ep-practice-paths-card">
-        <h2>岗位实践路径</h2>
-        {jobPaths.length > 0 ? (
-          <div className="ep-practice-path-list">
-            {jobPaths.map(({ job, path, progress }) => {
-              const percent = progress.total > 0 ? Math.round((progress.completed / progress.total) * 100) : 0;
-              return (
-                <Link className="ep-practice-path" href={`/platform/job/${job.id}`} key={path.id}>
-                  <header>
-                    <span className="ep-practice-path-icon"><BriefcaseBusiness size={17} /></span>
-                    <span className="ep-grow">
-                      <b>{job.name}</b>
-                      <small>{progress.completed}/{progress.total} 个场景{progress.score !== undefined ? ` · ${progress.score} 分` : ""}</small>
+
+      <div className="ep-dash-grid">
+        <DashPanel
+          className="ep-col-7"
+          title="岗位实践路径"
+          meta={`${jobPaths.length} 条路径 · 按场景顺序推进`}
+          flush
+        >
+          {jobPaths.length > 0 ? (
+            <div className="ep-path-grid">
+              {jobPaths.map(({ job, path, progress }) => {
+                const percent = progress.total > 0 ? Math.round((progress.completed / progress.total) * 100) : 0;
+                return (
+                  <Link className="ep-practice-path" href={`/platform/job/${job.id}`} key={path.id}>
+                    <header>
+                      <span className="ep-practice-path-icon"><BriefcaseBusiness size={17} /></span>
+                      <span className="ep-grow">
+                        <b>{job.name}</b>
+                        <small>{progress.completed}/{progress.total} 个场景{progress.score !== undefined ? ` · ${progress.score} 分` : ""}</small>
+                      </span>
+                      <ChevronRight size={16} />
+                    </header>
+                    <span className="ep-practice-path-meter" aria-label={`路径完成 ${percent}%`}>
+                      <span style={{ width: `${percent}%` }} />
                     </span>
-                    <ChevronRight size={16} />
-                  </header>
-                  <span className="ep-practice-path-meter" aria-label={`路径完成 ${percent}%`}>
-                    <span style={{ width: `${percent}%` }} />
-                  </span>
-                  <div className="ep-practice-path-track">
-                    {progress.nodes.map((item, index) => {
-                      const nodeClass =
-                        item.progress.status === "已完成"
-                          ? "is-completed"
-                          : item.progress.status === "学习中"
-                            ? "is-learning"
-                            : item.progress.status === "待评价"
-                              ? "is-review"
-                              : "is-pending";
-                      return (
-                        <span className={`ep-practice-path-node ${nodeClass}`} key={item.node.id}>
-                          <i>{item.progress.status === "已完成" ? <CheckCircle2 size={14} /> : index + 1}</i>
-                          <small>{item.node.phase}</small>
-                        </span>
-                      );
-                    })}
+                    <div className="ep-practice-path-track">
+                      {progress.nodes.map((item, index) => {
+                        const nodeClass =
+                          item.progress.status === "已完成"
+                            ? "is-completed"
+                            : item.progress.status === "学习中"
+                              ? "is-learning"
+                              : item.progress.status === "待评价"
+                                ? "is-review"
+                                : "is-pending";
+                        return (
+                          <span className={`ep-practice-path-node ${nodeClass}`} key={item.node.id}>
+                            <i>{item.progress.status === "已完成" ? <CheckCircle2 size={14} /> : index + 1}</i>
+                            <small>{item.node.phase}</small>
+                          </span>
+                        );
+                      })}
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          ) : <div className="ep-panel-empty">暂无岗位实践路径。</div>}
+        </DashPanel>
+
+        <div className="ep-col-5 ep-stack">
+          <DashPanel
+            title="任务成果与反馈"
+            meta={taskPending > 0 ? `${taskPending} 项待评价` : "暂无待评价任务"}
+            action={<Link className="ep-panel-link" href="/platform/learning/portrait">能力画像 <ArrowUpRight size={14} /></Link>}
+            flush
+          >
+            {recentSubmissions.length === 0 ? (
+              <div className="ep-panel-empty">从当前场景任务开始，提交第一份任务成果。</div>
+            ) : (
+              <div className="ep-feed">
+                {recentSubmissions.map((submission) => {
+                  const task = taskDetailById(state, submission.sceneId, submission.taskId);
+                  const review = submission.reviews[submission.reviews.length - 1];
+                  return (
+                    <div className="ep-feed-row" key={submission.id}>
+                      <div className="ep-feed-copy">
+                        <b>{task?.title ?? submission.taskId}</b>
+                        <small>{sceneById(submission.sceneId)?.name ?? "场景任务"} · {review?.comment ?? "等待教师评价"}</small>
+                      </div>
+                      <Tag tone={taskStatusTone(submission.status)}>{submission.status}</Tag>
+                      {["已退回", "草稿"].includes(submission.status) && (
+                        <Link className="ep-panel-link" href={`/platform/scene/${submission.sceneId}`}>继续</Link>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </DashPanel>
+
+          <DashPanel
+            title="能力状态"
+            meta={`个人均分 ${abilityAverage} · 班级均分 ${metrics.average}`}
+          >
+            <div className="ep-ability-dimensions is-wide">
+              {dimensions.map((item, index) => (
+                <div className="ep-ability" key={item}>
+                  <span>{item}</span>
+                  <progress max={100} value={scores[index]} />
+                  <b>{scores[index]}</b>
+                </div>
+              ))}
+            </div>
+            <div className="ep-insight">
+              <span className="ep-insight-tag">提升重点</span>
+              <p>当前最弱维度为 <b>{weakest.name}（{weakest.score} 分）</b>。班级已有 {metrics.learnersWithProgress} 名学员形成通过记录，可结合岗位路径补齐场景任务。</p>
+            </div>
+          </DashPanel>
+        </div>
+
+        <DashPanel
+          className="ep-col-12"
+          title="线下课堂"
+          meta={`${upcomingSessions.length} 场安排 · 签到后进入场景任务`}
+          flush
+        >
+          {upcomingSessions.length ? (
+            <div className="ep-session-list">
+              {upcomingSessions.map((session) => {
+                const checkedIn = state.attendanceRecords.some((item) => item.sessionId === session.id && item.studentId === state.activeStudentId);
+                return (
+                  <div className="ep-session" key={session.id}>
+                    <span className="ep-session-icon"><Building2 size={17} /></span>
+                    <div className="ep-session-copy">
+                      <b>{session.title}</b>
+                      <small>{session.startAt} · {session.location} · {sceneById(session.sceneId)?.name}</small>
+                    </div>
+                    {checkedIn ? <Tag tone="success">已签到</Tag> : <Btn secondary onClick={() => { checkInSession(session.id); notify("课堂签到成功"); }}>签到</Btn>}
+                    <Link className="ep-panel-link" href={`/platform/scene/${session.sceneId}${session.taskId ? `?task=${session.taskId}` : ""}`}>查看任务</Link>
                   </div>
-                </Link>
-              );
-            })}
-          </div>
-        ) : <Empty>暂无岗位实践路径。</Empty>}
-      </Card>
-      <div className="ep-split">
-        <Card>
-          <h2>线下课堂</h2>
-          {upcomingSessions.length ? upcomingSessions.map((session) => {
-            const checkedIn = state.attendanceRecords.some((item) => item.sessionId === session.id && item.studentId === state.activeStudentId);
-            return (
-              <div className="ep-row" key={session.id}>
-                <span className="ep-icon"><Building2 size={18} /></span>
-                <div className="ep-grow"><b>{session.title}</b><p>{session.startAt} · {session.location} · {sceneById(session.sceneId)?.name}</p></div>
-                {checkedIn ? <Tag tone="success">已签到</Tag> : <Btn secondary onClick={() => { checkInSession(session.id); notify("课堂签到成功"); }}>签到</Btn>}
-                <Link href={`/platform/scene/${session.sceneId}${session.taskId ? `?task=${session.taskId}` : ""}`}>查看任务</Link>
-              </div>
-            );
-          }) : <Empty>暂无课堂安排。</Empty>}
-          <h2>能力状态</h2>
-          {dimensions.map((item, index) => <div className="ep-ability" key={item}><span>{item}</span><progress max={100} value={scores[index]} /><b>{scores[index]}</b></div>)}
-        </Card>
-        <Card>
-          <h2>任务成果与反馈 {taskPending > 0 && <small>{taskPending} 项待评价</small>}</h2>
-          {state.taskSubmissions.length === 0 ? <Empty>从当前场景任务开始，提交第一份任务成果。</Empty> : state.taskSubmissions.slice(0, 8).map((submission) => {
-            const task = taskDetailById(state, submission.sceneId, submission.taskId);
-            const review = submission.reviews[submission.reviews.length - 1];
-            return (
-              <div className="ep-row" key={submission.id}>
-                <div className="ep-grow"><b>{task?.title ?? submission.taskId}</b><p>{review?.comment ?? "等待教师评价"}</p><small>{sceneById(submission.sceneId)?.name}</small></div>
-                <Tag tone={taskStatusTone(submission.status)}>{submission.status}</Tag>
-                {["已退回", "草稿"].includes(submission.status) && <Link href={`/platform/scene/${submission.sceneId}`}>继续</Link>}
-              </div>
-            );
-          })}
-          {state.works.length > 0 && <details><summary>历史场景成果 {state.works.length}</summary>{state.works.map((work) => <div className="ep-row" key={work.id}><span className="ep-grow">{sceneById(work.sceneId)?.name}</span><Tag>{work.status}</Tag></div>)}</details>}
-          <h2>班级进度</h2><p>已有 {metrics.learnersWithProgress} 名学员形成通过记录，班级平均 {metrics.average} 分。</p>
-        </Card>
+                );
+              })}
+            </div>
+          ) : <div className="ep-panel-empty">暂无课堂安排。</div>}
+        </DashPanel>
+
+        {state.works.length > 0 && (
+          <DashPanel className="ep-col-12" title="历史场景成果" meta={`${state.works.length} 项场景级成果`} flush>
+            <div className="ep-feed">
+              {state.works.map((work) => (
+                <div className="ep-feed-row" key={work.id}>
+                  <div className="ep-feed-copy">
+                    <b>{sceneById(work.sceneId)?.name ?? work.sceneId}</b>
+                    <small>{work.analysis}</small>
+                  </div>
+                  <Tag tone={work.status === "已通过" ? "success" : work.status === "已退回" ? "danger" : "warning"}>{work.status}</Tag>
+                </div>
+              ))}
+            </div>
+          </DashPanel>
+        )}
       </div>
-    </>
+    </div>
   );
 }
 

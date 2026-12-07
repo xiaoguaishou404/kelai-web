@@ -132,7 +132,10 @@ export class KnowledgeGraphController {
   init(container: HTMLElement) {
     if (!container.clientWidth || !container.clientHeight) return false;
 
+    // destroy 会重置环绕状态，初始化前先保留用户当前的开关
+    const resumeOrbit = this.autoOrbitEnabled;
     this.destroy();
+    this.autoOrbitEnabled = resumeOrbit;
 
     const instance = new ForceGraph3D(container, {
       controlType: "trackball",

@@ -22,9 +22,10 @@ export interface CatalogColumn<T> {
 
 export function PanelTitle({ title, description }: { title: string; description?: string }) {
   const { pageTitle } = useConsoleAccess();
+  if (title === pageTitle) return null;
   return (
     <div>
-      {title !== pageTitle && <h3>{title}</h3>}
+      <h3>{title}</h3>
       {description && <p>{description}</p>}
     </div>
   );
@@ -78,18 +79,8 @@ export function CatalogPanel<T extends { id: string }>({
   };
   return (
     <section className="ep-catalog-panel">
-      <div className="ep-catalog-head">
-        <PanelTitle title={title} description={description} />
-        <div className="ep-catalog-head-actions">
-          <span>{items.length} 条</span>
-          {!readOnly && (
-            <button className="ep-button" onClick={() => setDraft(blank())}>
-              <Plus size={15} />新建
-            </button>
-          )}
-        </div>
-      </div>
       <div className="ep-catalog-toolbar">
+        <PanelTitle title={title} description={description} />
         <label className="ep-search">
           <Search size={15} />
           <input
@@ -98,6 +89,12 @@ export function CatalogPanel<T extends { id: string }>({
             placeholder={`搜索${title}`}
           />
         </label>
+        <span className="ep-catalog-count">{rows.length} / {items.length} 条</span>
+        {!readOnly && (
+          <button className="ep-button" onClick={() => setDraft(blank())}>
+            <Plus size={15} />新建
+          </button>
+        )}
       </div>
       <div className="ep-tablewrap ep-academy-table">
         <table>

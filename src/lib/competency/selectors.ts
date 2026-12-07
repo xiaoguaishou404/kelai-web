@@ -2,6 +2,7 @@ import {
   abilityScores,
   classMetrics,
   dimensions,
+  publishedCourses,
   taskSubmissionFor,
   type EnterpriseWorkspaceState,
 } from "@/lib/enterprise-workspace";
@@ -77,6 +78,13 @@ export function indexModel(model: CompetencyModel): CompetencyIndex {
   return index;
 }
 
+/** 能力模型对应的课程章节，优先读取当前项目已发布课程，缺失时回退到种子章节 */
+function modelChapters(state: EnterpriseWorkspaceState, model: CompetencyModel) {
+  return publishedCourses(state)
+    .find((course) => course.id === model.courseId)
+    ?.chapters.map((chapter) => chapter.title) ?? COURSE_CHAPTERS;
+}
+
 function getDomainOfPoint(index: CompetencyIndex, point: CompetencyPoint) {
   const unit = index.unitById.get(point.unitId);
   return unit ? index.domainById.get(unit.domainId) : undefined;
@@ -112,13 +120,13 @@ function getPointKnowledge(index: CompetencyIndex, pointId: string) {
   return [...byName.values()].sort((a, b) => order[a.strength] - order[b.strength]);
 }
 
-function getPointCourseChapters(index: CompetencyIndex, pointId: string) {
-  const chapters = new Set<string>();
+function getPointCourseChapters(index: CompetencyIndex, pointId: string, chapters: string[]) {
+  const titles = new Set<string>();
   getPointSkills(index, pointId).forEach((skill) => {
-    const title = COURSE_CHAPTERS[skill.courseChapterIndex];
-    if (title) chapters.add(title);
+    const title = chapters[skill.courseChapterIndex];
+    if (title) titles.add(title);
   });
-  return [...chapters];
+  return [...titles];
 }
 
 function getPointAssessments(index: CompetencyIndex, pointId: string) {
@@ -194,6 +202,7 @@ export function buildMatrixRows(
   state: EnterpriseWorkspaceState,
   studentId: string,
 ): MatrixRow[] {
+  const chapters = modelChapters(state, model);
   return model.points
     .map((point) => {
       const unit = index.unitById.get(point.unitId);
@@ -202,7 +211,7 @@ export function buildMatrixRows(
       const tasks = getPointTasks(index, point.id);
       const skills = getPointSkills(index, point.id);
       const knowledge = getPointKnowledge(index, point.id);
-      const chapters = getPointCourseChapters(index, point.id);
+      const courseChapters = getPointCourseChapters(index, point.id, chapters);
       const assessments = getPointAssessments(index, point.id);
       const mastery = getPointMastery(index, point, state, studentId);
       return {
@@ -212,7 +221,7 @@ export function buildMatrixRows(
         tasks,
         skills,
         knowledge,
-        courseChapter: chapters.join(" / "),
+        courseChapter: courseChapters.join(" / "),
         assessments,
         mastery,
         status: closureStatus(mastery, tasks, skills, assessments),
@@ -228,6 +237,7 @@ export function getDiagnostics(
   studentId: string,
 ): CompetencyDiagnostics {
   const rows = buildMatrixRows(model, index, state, studentId);
+  const chapters = modelChapters(state, model);
   const modelIssues: CompetencyIssue[] = [];
   const studentGaps: CompetencyIssue[] = [];
 
@@ -290,7 +300,7 @@ export function getDiagnostics(
     }
   });
 
-  COURSE_CHAPTERS.forEach((title, chapterIndex) => {
+  chapters.forEach((title, chapterIndex) => {
     if (!model.skills.some((skill) => skill.courseChapterIndex === chapterIndex)) {
       modelIssues.push({
         id: `issue-chapter-${chapterIndex}`,
@@ -388,6 +398,20 @@ export const ABILITY_GRAPH_NODE_TYPES: NodeTypeMeta[] = [
 
 export function nodeId(kind: string, id: string) {
   return `${kind}:${id}`;
+}
+
+/** 选中节点可能来自另一个模型，解析为当前模型可命中的节点 */
+export function resolveActiveNodeId(model: CompetencyModel, selectedId: string) {
+  const known = new Set([
+    nodeId("job", model.jobId),
+    ...model.domains.map((item) => nodeId("domain", item.id)),
+    ...model.units.map((item) => nodeId("unit", item.id)),
+    ...model.points.map((item) => nodeId("point", item.id)),
+  ]);
+  if (known.has(selectedId)) return selectedId;
+  if (model.points[0]) return nodeId("point", model.points[0].id);
+  if (model.domains[0]) return nodeId("domain", model.domains[0].id);
+  return "";
 }
 
 export function buildAbilityGraph(
@@ -497,6 +521,7 @@ export function getNodeDetail(
 ): NodeDetail | undefined {
   const [kind, ...rest] = nodeIdValue.split(":");
   const id = rest.join(":");
+  const chapters = modelChapters(state, model);
 
   if (kind === "job") {
     const score = pointScoreMetrics(index, state, studentId, model.points);
@@ -574,7 +599,7 @@ export function getNodeDetail(
     const tasks = getPointTasks(index, point.id);
     const skills = getPointSkills(index, point.id);
     const knowledge = getPointKnowledge(index, point.id);
-    const chapters = getPointCourseChapters(index, point.id);
+    const courseChapters = getPointCourseChapters(index, point.id, chapters);
     const assessments = getPointAssessments(index, point.id);
     const mastery = getPointMastery(index, point, state, studentId);
     return {
@@ -596,7 +621,7 @@ export function getNodeDetail(
         { label: "考核标准", items: [{ name: point.assessmentStandard }] },
         {
           label: "关联任务",
-          items: tasks.map((task) => ({ name: task.name, note: COURSE_CHAPTERS[task.courseChapterIndex] })),
+          items: tasks.map((task) => ({ name: task.name, note: chapters[task.courseChapterIndex] })),
         },
         {
           label: "技能点",
@@ -609,7 +634,7 @@ export function getNodeDetail(
         {
           label: "课程与评价",
           items: [
-            ...chapters.map((chapter) => ({ name: chapter, note: "课程章节" })),
+            ...courseChapters.map((chapter) => ({ name: chapter, note: "课程章节" })),
             ...assessments.map((method) => ({ name: method, note: "评价方式" })),
           ],
         },

@@ -333,9 +333,19 @@ export function ResourcesView() {
 }
 
 export function ResourceCard({ resource, showCover = false, href }: { resource: Resource; showCover?: boolean; href?: string }) {
+  const resourceContent = resource.publishedContent ?? resource.draftContent;
+  const jobProfile = resourceContent.kind === "job" ? resourceContent.data : undefined;
+  const sceneProfile = resourceContent.kind === "scene" ? resourceContent.data : undefined;
   const content = (
     <>
-      {showCover && <ResourceCover id={resource.id} kind={resource.type === "岗位" ? "job" : "scene"} />}
+      {showCover && (
+        <ResourceCover
+          id={resource.id}
+          kind={resource.type === "岗位" ? "job" : "scene"}
+          category={jobProfile?.category}
+          industry={jobProfile?.industry ?? sceneProfile?.industry}
+        />
+      )}
       <div className="ep-cardbody">
         <Tag>{resource.type}</Tag>
         <h2>{resource.name}</h2>

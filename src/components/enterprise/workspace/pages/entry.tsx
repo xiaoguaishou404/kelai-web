@@ -36,7 +36,6 @@ export function LoginView() {
       </div>
       <Card>
         <h2>登录场景化产教融合平台</h2>
-        <p>选择演示身份进入工作空间</p>
         {roles.map((item) => (
           <button
             key={item.role}

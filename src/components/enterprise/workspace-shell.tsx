@@ -71,6 +71,7 @@ function WorkspaceShell({ path }: { path: string[] }) {
   const { state, hydrated, setRole, markGuideSeen } = useWorkspace();
   const [notice, setNotice] = useState("");
   const [accountOpen, setAccountOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const accountRef = useRef<HTMLDivElement>(null);
   const page = path.join("/") || "industry";
   const title = pageTitle(page);
@@ -94,6 +95,10 @@ function WorkspaceShell({ path }: { path: string[] }) {
   const immersivePage = fullBleedPages.has(page) || page.startsWith("job/");
   const requiredRole = consolePage ? null : workspaceAreaForPath(page);
   const showWorkspaceSidebar = Boolean(requiredRole && state.role === requiredRole) || showConsoleSidebar;
+  const rendersOwnHeader =
+    (page === "manage" && state.role === "manage") ||
+    (page === "teacher" && state.role === "teacher") ||
+    ((page === "admin" || page.startsWith("admin/")) && !consoleBlocked);
   const accountName =
     state.role === "teacher"
       ? "周启明"
@@ -219,11 +224,11 @@ function WorkspaceShell({ path }: { path: string[] }) {
         </nav>
       )}
       {page === "login" ? content : (
-        <div className={"ep-layout " + (showWorkspaceSidebar ? "with-sidebar " : "") + (consolePage ? "is-console" : "")}>
+        <div className={"ep-layout " + (showWorkspaceSidebar ? "with-sidebar " : "") + (consolePage ? "is-console " : "") + (showConsoleSidebar && sidebarCollapsed ? "is-sidebar-collapsed" : "")}>
           {showWorkspaceSidebar && (
-            <aside className={"ep-sidebar " + (showConsoleSidebar ? "ep-console-sidebar-aside" : "")}>
+            <aside className={"ep-sidebar " + (showConsoleSidebar ? "ep-console-sidebar-aside " : "") + (showConsoleSidebar && sidebarCollapsed ? "is-collapsed" : "")}>
               {showConsoleSidebar ? (
-                <ConsoleSidebar path={path} />
+                <ConsoleSidebar path={path} collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed((value) => !value)} />
               ) : (
                 <>
                   <small>{state.role === "manage" ? "科来企业服务台" : state.role === "schoolAdmin" ? "院校管理服务台" : state.role === "teacher" ? "院校教学服务" : "学生学习空间"}</small>
@@ -246,7 +251,7 @@ function WorkspaceShell({ path }: { path: string[] }) {
             </aside>
           )}
           <main className="ep-main">
-            {!immersivePage && page !== "learning" && !portraitPage && (
+            {!immersivePage && page !== "learning" && !portraitPage && !rendersOwnHeader && (
               <div className="ep-pageheading">
                 <h1>{title}</h1>
                 <span>2026 学年 · 企业版</span>

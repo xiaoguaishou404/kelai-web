@@ -19,6 +19,7 @@ import {
   getStudentOptions,
   indexModel,
   nodeId,
+  resolveActiveNodeId,
   type DetailItem,
   type NodeDetail,
 } from "@/lib/competency/selectors";
@@ -48,16 +49,10 @@ export function CompetencyGraphPanel({ notify }: { notify: (message: string) => 
   const rows = useMemo(() => buildMatrixRows(model, index, state, studentId), [model, index, state, studentId]);
   const diagnostics = useMemo(() => getDiagnostics(model, index, state, studentId), [model, index, state, studentId]);
   const evidence = useMemo(() => getEvidenceItems(model, state, studentId), [model, state, studentId]);
-  const knownNodeIds = useMemo(() => new Set([
-    nodeId("job", model.jobId),
-    ...model.domains.map((item) => nodeId("domain", item.id)),
-    ...model.units.map((item) => nodeId("unit", item.id)),
-    ...model.points.map((item) => nodeId("point", item.id)),
-  ]), [model]);
-  const fallbackNodeId = model.points[0]
-    ? nodeId("point", model.points[0].id)
-    : model.domains[0] ? nodeId("domain", model.domains[0].id) : "";
-  const activeSelectedId = knownNodeIds.has(selectedId) ? selectedId : fallbackNodeId;
+  const activeSelectedId = useMemo(
+    () => resolveActiveNodeId(model, selectedId),
+    [model, selectedId],
+  );
   const detail = useMemo(
     () => getNodeDetail(model, index, state, activeSelectedId, studentId),
     [model, index, state, activeSelectedId, studentId],

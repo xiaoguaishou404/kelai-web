@@ -1,10 +1,18 @@
 import { Link } from "@/components/router/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { platformDefinitions } from "@/lib/platform-admin/definitions";
 
 const platformOrder = ["career", "scene", "course", "ability", "resource", "affairs", "alliance", "system"];
 
-export function ConsoleSidebar({ path }: { path: string[] }) {
+export function ConsoleSidebar({
+  path,
+  collapsed = false,
+  onToggle,
+}: {
+  path: string[];
+  collapsed?: boolean;
+  onToggle?: () => void;
+}) {
   const platformId = path[0] === "admin" ? path[1] : undefined;
   const currentPlatform = platformDefinitions.find((item) => item.id === platformId)
     ?? (path[0] === "admin" ? platformDefinitions.find((item) => item.id === "career") : undefined);
@@ -13,16 +21,36 @@ export function ConsoleSidebar({ path }: { path: string[] }) {
     : currentPlatform?.groups[0]?.pages[0]?.id;
 
   return (
-    <div className="ep-console-tree">
-      <small>业务平台</small>
-      <Link className={path[0] === "manage" ? "active" : ""} href="/platform/manage">企业看板</Link>
+    <div className={"ep-console-tree" + (collapsed ? " is-collapsed" : "")}>
+      <div className="ep-console-tree-headrow">
+        <small>业务平台</small>
+        {onToggle && (
+          <button
+            className="ep-sidebar-toggle"
+            type="button"
+            onClick={onToggle}
+            aria-label={collapsed ? "展开侧边导航" : "折叠侧边导航"}
+            title={collapsed ? "展开侧边导航" : "折叠侧边导航"}
+          >
+            {collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
+          </button>
+        )}
+      </div>
+      <Link
+        className={"ep-console-tree-home" + (path[0] === "manage" ? " active" : "")}
+        href="/platform/manage"
+        title="企业看板"
+      >
+        <span className="ep-console-tree-home-full">企业看板</span>
+        <span className="ep-console-tree-home-short">看板</span>
+      </Link>
       {platformOrder
         .map((id) => platformDefinitions.find((item) => item.id === id))
         .filter((item): item is NonNullable<typeof item> => Boolean(item))
         .map((platform) => {
           const firstPage = platform.groups[0]?.pages[0];
           if (!firstPage) return null;
-          const open = platform.id === currentPlatform?.id;
+          const open = !collapsed && platform.id === currentPlatform?.id;
           return (
             <div className={"ep-console-tree-group" + (open ? " is-open" : "")} key={platform.id}>
               <Link
@@ -30,7 +58,7 @@ export function ConsoleSidebar({ path }: { path: string[] }) {
                 href={`/platform/admin/${platform.id}/${firstPage.id}`}
                 title={platform.label}
               >
-                <span>{platform.short}</span>
+                <span>{collapsed ? platform.short.slice(0, 2) : platform.short}</span>
                 <ChevronRight size={14} />
               </Link>
               {open && (
