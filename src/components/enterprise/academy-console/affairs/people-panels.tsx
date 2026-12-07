@@ -2,9 +2,9 @@ import { useState } from "react";
 import { GraduationCap, Pencil, Plus, Trash2, UserRoundCheck } from "lucide-react";
 import { useWorkspace } from "@/components/enterprise/workspace-store";
 import type { SchoolMajor, StudentRecord, TeacherRecord } from "@/lib/enterprise-workspace/types";
+import { nameOf } from "@/lib/affairs";
 import { EmptyLine, Field, PanelHead, SearchBox, Segmented, StatRow, StatusTag, type Notify } from "./shared";
 
-const nameOf = (list: { id: string; name: string }[], id: string) => list.find((item) => item.id === id)?.name ?? id;
 
 export function AffairsMajorsPanel({ notify, readOnly }: { notify: Notify; readOnly: boolean }) {
   const { state, saveCatalogItem, removeCatalogItem } = useWorkspace();
@@ -174,7 +174,8 @@ export function AffairsStudentsPanel({ notify, readOnly }: { notify: Notify; rea
   const save = () => {
     if (!draft) return;
     if (!draft.name.trim() || !draft.studentNo.trim()) return notify("请填写学号与姓名");
-    saveCatalogItem("studentRecords", draft);
+    const classMajorId = state.classGroups.find((item) => item.id === draft.classId)?.majorId;
+    saveCatalogItem("studentRecords", classMajorId ? { ...draft, majorId: classMajorId } : draft);
     notify("学生信息已保存");
     setDraft(null);
   };
@@ -357,7 +358,11 @@ export function AffairsTeachersPanel({ notify, readOnly }: { notify: Notify; rea
     if (!draft.name.trim() || !draft.teacherNo.trim()) return notify("请填写工号与姓名");
     saveCatalogItem("teacherRecords", {
       ...draft,
-      title: draft.titleIds?.length ? nameOf(state.affairs.titles, draft.titleIds[0]) : "",
+      title: draft.titleIds === undefined
+        ? draft.title
+        : draft.titleIds.length
+          ? nameOf(state.affairs.titles, draft.titleIds[0])
+          : "",
     });
     notify("教职工信息已保存");
     setDraft(null);
@@ -411,6 +416,9 @@ export function AffairsTeachersPanel({ notify, readOnly }: { notify: Notify; rea
                       }}>{item.status === "在职" ? "离职" : "恢复"}</button>
                       <button onClick={() => {
                         if (state.affairs.schedules.some((schedule) => schedule.teacherId === item.id)) return notify("教师已有排课记录，无法删除");
+                        if (state.affairs.teachingPlans.some((plan) => plan.entries.some((entry) => entry.teacherId === item.id))) {
+                          return notify("教师已被教学计划引用，无法删除");
+                        }
                         removeCatalogItem("teacherRecords", item.id);
                         notify("教职工已删除");
                       }}><Trash2 size={13} /></button>

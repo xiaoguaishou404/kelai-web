@@ -3,6 +3,7 @@ import { ArrowLeft, Pencil, Plus, Send, Trash2 } from "lucide-react";
 import { useWorkspace } from "@/components/enterprise/workspace-store";
 import { Link } from "@/components/router/link";
 import {
+  nameOf,
   nextSequenceCode,
   submitTarget,
   withdrawTarget,
@@ -12,7 +13,6 @@ import {
 } from "@/lib/affairs";
 import { EmptyLine, Field, PanelHead, SearchBox, Segmented, StatRow, StatusTag, type Notify } from "./shared";
 
-const nameOf = (list: { id: string; name: string }[], id: string) => list.find((item) => item.id === id)?.name ?? id;
 const statusOptions = ["全部", "草稿", "审批中", "已通过", "已驳回", "已发布", "已归档"] as const;
 
 export function AffairsTeachingPlansPanel({ notify, readOnly }: { notify: Notify; readOnly: boolean }) {
@@ -24,14 +24,15 @@ export function AffairsTeachingPlansPanel({ notify, readOnly }: { notify: Notify
   const [viewOnly, setViewOnly] = useState(false);
   const [creating, setCreating] = useState(false);
   const publishedPrograms = affairs.programs.filter((program) => program.status === "已发布");
-  const classesForProgram = (program?: AffairsProgram) =>
-    state.classGroups
-      .filter((group) => group.majorId === program?.majorId)
-      .sort((a, b) => {
-        const aHasStudents = state.studentRecords.some((student) => student.classId === a.id) ? 1 : 0;
-        const bHasStudents = state.studentRecords.some((student) => student.classId === b.id) ? 1 : 0;
-        return bHasStudents - aHasStudents;
-      });
+  const classesForProgram = (program?: AffairsProgram) => {
+    const all = state.classGroups.filter((group) => group.majorId === program?.majorId);
+    const sameYear = all.filter((group) => !group.entryYear || group.entryYear === program?.entryYear);
+    return (sameYear.length > 0 ? sameYear : all).sort((a, b) => {
+      const aHasStudents = state.studentRecords.some((student) => student.classId === a.id) ? 1 : 0;
+      const bHasStudents = state.studentRecords.some((student) => student.classId === b.id) ? 1 : 0;
+      return bHasStudents - aHasStudents;
+    });
+  };
   const initialProgram = publishedPrograms[0];
   const [createDraft, setCreateDraft] = useState({
     programId: initialProgram?.id ?? "",
@@ -115,6 +116,9 @@ export function AffairsTeachingPlansPanel({ notify, readOnly }: { notify: Notify
     replaceAffairs({
       ...affairs,
       teachingPlans: [plan, ...affairs.teachingPlans.filter((item) => item.id !== existing?.id)],
+      approvals: existing
+        ? affairs.approvals.filter((item) => !(item.targetType === "plan" && item.targetId === existing.id))
+        : affairs.approvals,
     });
     setCreating(false);
     setViewOnly(false);
@@ -133,10 +137,14 @@ export function AffairsTeachingPlansPanel({ notify, readOnly }: { notify: Notify
     notify("教学计划已发布，可进入排课");
   };
 
+  const hasActiveSchedules = (plan: AffairsTeachingPlan) =>
+    affairs.schedules.some((schedule) =>
+      plan.entries.some((entry) => entry.id === schedule.planEntryId) &&
+      (schedule.status === "草稿" || schedule.version === (affairs.publishedVersions[schedule.termId] ?? 0)),
+    );
+
   const unpublish = (plan: AffairsTeachingPlan) => {
-    if (affairs.schedules.some((schedule) => plan.entries.some((entry) => entry.id === schedule.planEntryId))) {
-      return notify("该计划已有排课记录，请先清理排课");
-    }
+    if (hasActiveSchedules(plan)) return notify("该计划仍有排课记录，请先在排课管理撤下已发布课表或删除草稿");
     replaceAffairs({
       ...affairs,
       teachingPlans: affairs.teachingPlans.map((item) => item.id === plan.id ? { ...item, status: "已通过", confirmedAt: undefined } : item),
@@ -145,11 +153,13 @@ export function AffairsTeachingPlansPanel({ notify, readOnly }: { notify: Notify
   };
 
   const remove = (plan: AffairsTeachingPlan) => {
-    if (affairs.schedules.some((schedule) => plan.entries.some((entry) => entry.id === schedule.planEntryId))) {
-      return notify("该计划已有排课记录，无法删除");
-    }
+    if (hasActiveSchedules(plan)) return notify("该计划仍有排课记录，无法删除");
     if (plan.status === "已发布") return notify("已发布计划请先取消发布");
-    replaceAffairs({ ...affairs, teachingPlans: affairs.teachingPlans.filter((item) => item.id !== plan.id) });
+    replaceAffairs({
+      ...affairs,
+      teachingPlans: affairs.teachingPlans.filter((item) => item.id !== plan.id),
+      approvals: affairs.approvals.filter((item) => !(item.targetType === "plan" && item.targetId === plan.id)),
+    });
     notify("教学计划已删除");
   };
 
@@ -335,6 +345,8 @@ function PlanEditor({ plan, notify, onDone, viewOnly = false }: { plan: AffairsT
         </div>
         <StatusTag status={draft.status} />
         {!viewOnly && <button className="ep-button" onClick={() => {
+          const invalid = draft.entries.find((entry) => entry.startWeek < 1 || entry.endWeek < entry.startWeek || entry.weekHours < 1);
+          if (invalid) return notify(`「${invalid.name}」的起止周或周学时无效`);
           const next = { ...draft };
           replaceAffairs({ ...affairs, teachingPlans: affairs.teachingPlans.map((item) => item.id === next.id ? next : item) });
           notify("教学计划已保存");

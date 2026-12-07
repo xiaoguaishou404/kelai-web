@@ -72,18 +72,8 @@ export function CatalogPanel<T extends { id: string }>({
   };
   return (
     <section className="ep-catalog-panel">
-      <div className="ep-catalog-head">
-        <PanelTitle title={title} />
-        <div className="ep-catalog-head-actions">
-          <span>{items.length} 条</span>
-          {!readOnly && (
-            <button className="ep-button" onClick={() => setDraft(blank())}>
-              <Plus size={15} />新建
-            </button>
-          )}
-        </div>
-      </div>
       <div className="ep-catalog-toolbar">
+        <PanelTitle title={title} />
         <label className="ep-search">
           <Search size={15} />
           <input
@@ -92,6 +82,12 @@ export function CatalogPanel<T extends { id: string }>({
             placeholder={`搜索${title}`}
           />
         </label>
+        <span className="ep-catalog-count">{rows.length} / {items.length} 条</span>
+        {!readOnly && (
+          <button className="ep-button" onClick={() => setDraft(blank())}>
+            <Plus size={15} />新建
+          </button>
+        )}
       </div>
       <div className="ep-tablewrap ep-academy-table">
         <table>

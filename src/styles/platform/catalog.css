@@ -2345,7 +2345,7 @@
     display: none;
   }
   .ep .ep-header-right {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
   .ep .ep-detail-hero,
   .ep .ep-academy-head,

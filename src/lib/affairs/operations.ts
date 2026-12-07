@@ -129,3 +129,6 @@ export function nextSequenceCode(prefix: string, values: string[], pad = 3) {
 export function periodNames(ids: string[], slots: PeriodSlot[]) {
   return ids.map((id) => slots.find((slot) => slot.id === id)?.name ?? id);
 }
+
+export const nameOf = (list: { id: string; name: string }[], id: string) =>
+  list.find((item) => item.id === id)?.name ?? id;

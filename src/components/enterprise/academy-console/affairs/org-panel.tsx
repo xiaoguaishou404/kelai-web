@@ -127,7 +127,7 @@ export function AffairsOrgPanel({ notify, readOnly }: { notify: Notify; readOnly
         majorId: major.id,
         schoolId: school?.id ?? state.activeSchoolId,
         teacherId: state.teacherRecords[0]?.id ?? "",
-        studentIds: [],
+        entryYear: new Date().getFullYear(),
         status: "在读",
       },
     });
@@ -156,9 +156,15 @@ export function AffairsOrgPanel({ notify, readOnly }: { notify: Notify; readOnly
       removeCatalogItem("departments", node.id);
     } else if (node.kind === "major") {
       if (state.studentRecords.some((item) => item.majorId === node.id)) return notify("专业下仍有学生，无法删除");
+      if (state.affairs.programs.some((item) => item.majorId === node.id)) return notify("专业已有培养方案引用，无法删除");
+      if (state.affairs.teachingPlans.some((item) => item.majorId === node.id)) return notify("专业已有教学计划引用，无法删除");
       removeCatalogItem("schoolMajors", node.id);
     } else if (node.kind === "class") {
       if (state.studentRecords.some((item) => item.classId === node.id)) return notify("班级下仍有学生，无法删除");
+      if (state.affairs.teachingPlans.some((plan) => plan.entries.some((entry) => entry.classIds.includes(node.id)))) {
+        return notify("班级已被教学计划引用，无法删除");
+      }
+      if (state.affairs.schedules.some((schedule) => schedule.classIds.includes(node.id))) return notify("班级已有排课，无法删除");
       removeCatalogItem("classGroups", node.id);
     } else {
       return;
@@ -171,7 +177,16 @@ export function AffairsOrgPanel({ notify, readOnly }: { notify: Notify; readOnly
     if (!draft.item.name.trim()) return notify("请填写名称");
     if (draft.kind === "department") saveCatalogItem("departments", draft.item);
     if (draft.kind === "major") saveCatalogItem("schoolMajors", draft.item);
-    if (draft.kind === "class") saveCatalogItem("classGroups", draft.item);
+    if (draft.kind === "class") {
+      const existing = state.classGroups.find((item) => item.id === draft.item.id);
+      const referenced = state.studentRecords.some((item) => item.classId === draft.item.id) ||
+        state.affairs.teachingPlans.some((plan) => plan.entries.some((entry) => entry.classIds.includes(draft.item.id))) ||
+        state.affairs.schedules.some((schedule) => schedule.classIds.includes(draft.item.id));
+      if (existing && existing.majorId !== draft.item.majorId && referenced) {
+        return notify("班级已有学生或教学计划引用，不能直接修改所属专业");
+      }
+      saveCatalogItem("classGroups", draft.item);
+    }
     notify("组织架构已更新");
     setDraft(null);
   };
@@ -269,7 +284,7 @@ export function AffairsOrgPanel({ notify, readOnly }: { notify: Notify; readOnly
                     {state.departments.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}
                   </select>
                 </Field>
-                <Field label="别名"><input value={draft.item.alias ?? ""} onChange={(event) => setDraft({ ...draft, item: { ...draft.item, alias: event.target.value } })} placeholder="如：土木" /></Field>
+                <Field label="别名"><input value={draft.item.alias ?? ""} onChange={(event) => setDraft({ ...draft, item: { ...draft.item, alias: event.target.value } })} placeholder="如：网工" /></Field>
                 <Field label="状态">
                   <select value={draft.item.status} onChange={(event) => setDraft({ ...draft, item: { ...draft.item, status: event.target.value as "启用" | "停用" } })}>
                     <option>启用</option><option>停用</option>

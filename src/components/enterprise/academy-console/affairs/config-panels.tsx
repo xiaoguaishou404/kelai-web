@@ -51,14 +51,15 @@ const configsFromSlots = (slots: PeriodSlot[]): Record<PeriodType, SlotConfig> =
   return result;
 };
 
-const buildSlots = (type: PeriodType, config: SlotConfig, orderStart: number): PeriodSlot[] => {
+const buildSlots = (type: PeriodType, config: SlotConfig, orderStart: number, existing: PeriodSlot[]): PeriodSlot[] => {
+  const existingOfType = existing.filter((slot) => slot.type === type).sort((a, b) => a.sortOrder - b.sortOrder);
   let cursor = toMinutes(config.start);
   return Array.from({ length: config.count }, (_, index) => {
     const start = cursor;
     const end = start + config.duration;
     cursor = end + config.gap;
     return {
-      id: `period-${type}-${index + 1}`,
+      id: existingOfType[index]?.id ?? crypto.randomUUID(),
       name: `${periodTypeLabels[type]} ${index + 1}`,
       type,
       sortOrder: orderStart + index,
@@ -81,11 +82,11 @@ export function AffairsConfigPanel({ notify, readOnly }: { notify: Notify; readO
   const preview = useMemo(() => {
     let order = 0;
     return (Object.keys(periodTypeLabels) as PeriodType[]).flatMap((type) => {
-      const generated = buildSlots(type, configs[type], order);
+      const generated = buildSlots(type, configs[type], order, state.affairs.periodSlots);
       order += configs[type].count;
       return generated;
     });
-  }, [configs]);
+  }, [configs, state.affairs.periodSlots]);
   const previewChanged = JSON.stringify(preview.map((item) => [item.name, item.startTime, item.endTime])) !==
     JSON.stringify(slots.map((item) => [item.name, item.startTime, item.endTime]));
 
@@ -250,6 +251,9 @@ export function AffairsConfigPanel({ notify, readOnly }: { notify: Notify; readO
               {!readOnly && <button className="ep-button secondary" onClick={() => setConfigs(defaultConfigs)}>恢复默认</button>}
               {!readOnly && (
                 <button className="ep-button" disabled={!previewChanged} onClick={() => {
+                  const usedIds = new Set(state.affairs.schedules.flatMap((schedule) => schedule.periodIds));
+                  const removed = state.affairs.periodSlots.filter((slot) => usedIds.has(slot.id) && !preview.some((item) => item.id === slot.id));
+                  if (removed.length > 0) return notify(`节次「${removed.map((slot) => slot.name).join("、")}」已被排课引用，请先清理相关课表`);
                   replaceAffairs({ ...state.affairs, periodSlots: preview });
                   notify("节次配置已保存，排课网格已同步");
                 }}>保存配置</button>
@@ -302,7 +306,7 @@ export function AffairsConfigPanel({ notify, readOnly }: { notify: Notify; readO
             </table>
           </div>
           {previewChanged && (
-            <p className="affairs-note">修改参数会重新生成节次并分配新的节次 ID；已排课仍引用旧节次，减少或删除节次前请先确认相关课表。</p>
+            <p className="affairs-note">修改参数会调整节次时间并保留已有节次 ID；减少或删除节次前请先确认相关课表。</p>
           )}
         </>
       )}

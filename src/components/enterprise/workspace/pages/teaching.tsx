@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   BookOpen,
   CheckCircle2,
+  ChevronRight,
   GraduationCap,
   Plus,
   ShieldCheck,
@@ -13,6 +14,7 @@ import {
   abilityScores,
   classMetrics,
   dimensions,
+  jobLearningReadiness,
   learningPathForJob,
   nowLabel,
   taskDetailById,
@@ -24,47 +26,210 @@ import {
 } from "@/lib/enterprise-workspace";
 import { useWorkspacePage } from "@/components/enterprise/workspace/page-runtime";
 import { Btn, Card, Empty, History, Metric, RadarView, Tag } from "@/components/enterprise/workspace/ui";
+import { DashPanel, StatTile, WorkspaceHead } from "@/components/enterprise/workspace/dashboard";
 
 export function TeacherHome() {
-  const { jobById, state } = useWorkspacePage();
+  const { jobById, sceneById, state } = useWorkspacePage();
   const metrics = classMetrics(state);
-  const passedTasks = state.taskSubmissions.filter((item) => item.status === "已通过").length;
+  const activePassed =
+    state.taskSubmissions.filter((item) => item.status === "已通过").length +
+    (state.taskSubmissions.length ? 0 : state.works.filter((item) => item.status === "已通过").length);
+  const activePending = state.taskSubmissions.filter((item) => item.status === "待评价").length;
+  const activeReturned = state.taskSubmissions.filter((item) => item.status === "已退回").length;
   const completedScenes = state.sceneCompletions.filter((item) => item.status === "已完成").length;
+  const pendingSubmissions = state.taskSubmissions
+    .filter((item) => item.status === "待评价")
+    .sort((a, b) => (b.submittedAt ?? b.updatedAt).localeCompare(a.submittedAt ?? a.updatedAt));
+  const paths = state.learningPaths.map((path) => {
+    const job = jobById(path.jobId);
+    const readiness = job ? jobLearningReadiness(state, path.jobId) : { ready: false, reason: "" };
+    return {
+      path,
+      name: job?.name ?? path.name,
+      nodes: path.sceneNodes.length,
+      required: path.sceneNodes.filter((node) => node.required).length,
+      ready: readiness.ready,
+      reason: readiness.reason,
+    };
+  });
+  const totalNodes = paths.reduce((sum, item) => sum + item.nodes, 0);
+  const cohort = [
+    {
+      id: state.activeStudentId,
+      name: state.resume.name,
+      passed: activePassed,
+      pending: activePending,
+      returned: activeReturned,
+      active: true,
+    },
+    ...state.classmates.map((learner) => ({
+      id: learner.id,
+      name: learner.name,
+      passed: learner.passed,
+      pending: learner.pending,
+      returned: learner.returned,
+      active: false,
+    })),
+  ];
+  const brackets = [
+    { label: "尚未通过", min: -1, max: 0 },
+    { label: "通过 1–2 项", min: 1, max: 2 },
+    { label: "通过 3–5 项", min: 3, max: 5 },
+    { label: "通过 6 项以上", min: 6, max: Infinity },
+  ].map((bracket) => ({
+    ...bracket,
+    count: cohort.filter((item) => item.passed > bracket.min && item.passed <= bracket.max).length,
+  }));
+  const bracketMax = Math.max(...brackets.map((item) => item.count), 1);
   return (
-    <>
-      <div className="ep-stats">
-        <Metric label="授课班级" value="1" />
-        <Metric label="班级学生" value={state.classroom.studentIds.length} />
-        <Metric label="待评价" value={metrics.pending} />
-        <Metric label="班级均分" value={metrics.average} />
+    <div className="ep-dash">
+      <WorkspaceHead
+        eyebrow="院校教学服务"
+        title={state.classroom.name}
+        meta={`${state.classroom.teacherName} · ${state.classroom.major} · ${state.classroom.schedule} · ${state.classroom.studentIds.length} 名学生`}
+        actions={
+          <>
+            <Link className="ep-button secondary" href="/platform/teacher/classroom">课堂教学</Link>
+            <Link className="ep-button secondary" href="/platform/teacher/classes">查看学生</Link>
+            <Link className="ep-button" href="/platform/teacher/reviews">成果评价{pendingSubmissions.length > 0 && <span className="ep-button-badge">{pendingSubmissions.length}</span>}</Link>
+          </>
+        }
+      />
+
+      <div className="ep-kpi-row">
+        <StatTile
+          label="班级学生"
+          value={state.classroom.studentIds.length}
+          hint={`${metrics.learnersWithProgress} 人已形成通过记录`}
+          href="/platform/teacher/classes"
+        />
+        <StatTile
+          label="待评价成果"
+          value={pendingSubmissions.length}
+          hint={pendingSubmissions.length > 0 ? "评价后自动回写场景进度" : "当前无待处理评价"}
+          tone={pendingSubmissions.length > 0 ? "warn" : ""}
+          href="/platform/teacher/reviews"
+        />
+        <StatTile
+          label="班级均分"
+          value={metrics.average}
+          hint={`最弱维度 ${metrics.weak.name} ${metrics.weak.score} 分`}
+        />
+        <StatTile
+          label="场景完成"
+          value={completedScenes}
+          hint={`${paths.length} 条岗位路径 · ${totalNodes} 个场景节点`}
+          tone="accent"
+        />
       </div>
-      <div className="ep-split">
-        <Card>
-          <h2>{state.classroom.name}</h2><p>{state.classroom.teacherName} · {state.classroom.major} · {state.classroom.schedule}</p>
-          <div className="ep-actions"><Link className="ep-button" href="/platform/teacher/classes">查看学生</Link><Link className="ep-button secondary" href="/platform/teacher/classroom">课堂教学</Link><Link className="ep-button secondary" href="/platform/teacher/reviews">成果评价</Link></div>
-          <h2>岗位学习路径</h2>
-          {state.learningPaths.map((path) => <div className="ep-row" key={path.id}><span className="ep-grow">{jobById(path.jobId)?.name ?? path.name}</span><Tag tone="success">{path.sceneNodes.length} 个场景</Tag></div>)}
-        </Card>
-        <Card>
-          <div className="ep-section-title">
-            <div><h2>班级成效</h2></div>
-            <Btn secondary onClick={() => window.print()}>导出报告</Btn>
+
+      <div className="ep-dash-grid">
+        <DashPanel
+          className="ep-col-7"
+          title="班级能力结构"
+          meta={`六维能力 · 通过覆盖 ${metrics.passRate}%`}
+          action={<Btn secondary onClick={() => window.print()}>导出报告</Btn>}
+        >
+          <div className="ep-ability-split">
+            <RadarView values={metrics.abilities} />
+            <div className="ep-ability-dimensions">
+              {dimensions.map((item, index) => (
+                <div className="ep-ability" key={item}>
+                  <span>{item}</span>
+                  <progress max={100} value={metrics.abilities[index]} />
+                  <b>{metrics.abilities[index]}</b>
+                </div>
+              ))}
+            </div>
           </div>
-          <RadarView values={metrics.abilities} />
-          <p>最弱维度 {metrics.weak.name} {metrics.weak.score} 分 · 通过覆盖 {metrics.passRate}%</p>
-          {dimensions.map((item, index) => <div className="ep-ability" key={item}><span>{item}</span><progress max={100} value={metrics.abilities[index]} /><b>{metrics.abilities[index]}</b></div>)}
-          <h2>教学判断</h2>
-          <p>班级最弱维度为 {metrics.weak.name}（{metrics.weak.score} 分）。建议优先检查证据来源、不可见边界和结论表达的对应关系。</p>
-        </Card>
-      </div>
-      <Card>
-        <div className="ep-section-title">
-          <div><h2>学生学习概览</h2></div>
-          <Link className="ep-link" href="/platform/teacher/reviews">进入任务评价 <ArrowUpRight size={15} /></Link>
+          <div className="ep-insight">
+            <span className="ep-insight-tag">教学判断</span>
+            <p>
+              最弱维度为 <b>{metrics.weak.name}（{metrics.weak.score} 分）</b>，建议优先检查证据来源、不可见边界和结论表达的对应关系。
+              全班 {metrics.learnersWithProgress} 名学生已形成通过记录。
+            </p>
+          </div>
+        </DashPanel>
+
+        <div className="ep-col-5 ep-stack">
+          <DashPanel
+            title="评价待办"
+            meta={`${pendingSubmissions.length} 项待评价 · ${activeReturned} 项已退回`}
+            action={<Link className="ep-panel-link" href="/platform/teacher/reviews">全部评价 <ArrowUpRight size={14} /></Link>}
+            flush
+          >
+            {pendingSubmissions.length === 0 ? (
+              <div className="ep-panel-empty">当前没有待评价成果，学生提交后会出现在这里。</div>
+            ) : (
+              <div className="ep-todo-list">
+                {pendingSubmissions.slice(0, 5).map((submission) => {
+                  const task = taskDetailById(state, submission.sceneId, submission.taskId);
+                  return (
+                    <Link className="ep-todo is-active" href="/platform/teacher/reviews" key={submission.id}>
+                      <span className="ep-todo-avatar">{submission.studentName.slice(0, 1)}</span>
+                      <span className="ep-todo-copy">
+                        <b>{task?.title ?? submission.taskId}</b>
+                        <small>{submission.studentName} · {sceneById(submission.sceneId)?.name ?? "场景任务"} · {submission.submittedAt ?? submission.updatedAt}</small>
+                      </span>
+                      <ChevronRight size={15} />
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </DashPanel>
+
+          <DashPanel
+            title="学生任务进度"
+            meta={`${cohort.length} 名学生 · 通过覆盖 ${metrics.passRate}%`}
+          >
+            <div className="ep-brackets">
+              {brackets.map((bracket) => (
+                <div className="ep-bracket" key={bracket.label}>
+                  <span>{bracket.label}</span>
+                  <span className="ep-bracket-track">
+                    <i style={{ width: `${(bracket.count / bracketMax) * 100}%` }} />
+                  </span>
+                  <b>{bracket.count}</b>
+                </div>
+              ))}
+            </div>
+            <div className="ep-cohort-summary">
+              <div><b>{metrics.passed}</b><span>通过任务</span></div>
+              <div><b>{metrics.pending}</b><span>待评价</span></div>
+              <div><b>{metrics.returned}</b><span>已退回</span></div>
+            </div>
+          </DashPanel>
         </div>
-        <p>{state.resume.name} 提交 {state.taskSubmissions.length} 个任务成果，通过 {passedTasks} 个任务，完成 {completedScenes} 个场景。</p>
-      </Card>
-    </>
+
+        <DashPanel
+          className="ep-col-12"
+          title="岗位学习路径"
+          meta={`${paths.length} 条路径 · 覆盖 ${totalNodes} 个场景节点`}
+          flush
+        >
+          <div className="ep-density-scroll">
+            <div className="ep-density-table">
+              <div className="ep-density-row is-head is-5">
+                <span>岗位</span><span>版本</span><span>场景节点</span><span>必做</span><span>教学状态</span>
+              </div>
+              {paths.map((item) => (
+                <Link className="ep-density-row is-5" href={`/platform/job/${item.path.jobId}`} key={item.path.id}>
+                  <span className="ep-density-main">
+                    <b>{item.name}</b>
+                    <small>按岗位任务顺序编排</small>
+                  </span>
+                  <span>{item.path.version}</span>
+                  <span>{item.nodes} 个</span>
+                  <span>{item.required} 个</span>
+                  <Tag tone={item.ready ? "success" : "muted"}>{item.ready ? "可教学" : "待完善"}</Tag>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </DashPanel>
+      </div>
+    </div>
   );
 }
 export function ClassesView() {

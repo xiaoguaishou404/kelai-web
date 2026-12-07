@@ -5,6 +5,7 @@ import { useWorkspace } from "@/components/enterprise/workspace-store";
 import {
   autoScheduleEntries,
   conflictScope,
+  nameOf,
   periodNames,
   planCredits,
   scheduleConflicts,
@@ -12,7 +13,6 @@ import {
 } from "@/lib/affairs";
 import { dayLabel, EmptyLine, PanelHead, Segmented, StatRow, type Notify } from "./shared";
 
-const nameOf = (list: { id: string; name: string }[], id: string) => list.find((item) => item.id === id)?.name ?? id;
 
 export function AffairsSchedulingPanel({ notify, readOnly }: { notify: Notify; readOnly: boolean }) {
   const { state, replaceAffairs } = useWorkspace();
@@ -84,6 +84,10 @@ export function AffairsSchedulingPanel({ notify, readOnly }: { notify: Notify; r
     }
     const classIds = selectedEntry.classIds.length > 0 ? selectedEntry.classIds : [effectiveClassId];
     if (classIds.length === 0 || !classIds[0]) return notify("该课程还没有授课班级");
+    const currentVenue = affairs.venues.find((item) => item.id === effectiveVenueId);
+    const venueId = selectedEntry.venueType && currentVenue?.type !== selectedEntry.venueType
+      ? affairs.venues.find((item) => item.type === selectedEntry.venueType)?.id ?? effectiveVenueId
+      : effectiveVenueId;
     const candidate: AffairsSchedule = {
       id: crypto.randomUUID(),
       termId: plan.termId,
@@ -98,7 +102,7 @@ export function AffairsSchedulingPanel({ notify, readOnly }: { notify: Notify; r
       startWeek: selectedEntry.startWeek,
       endWeek: selectedEntry.endWeek,
       weekPattern: selectedEntry.weekPattern,
-      venueId: effectiveVenueId,
+      venueId,
       status: "草稿",
       source: "手动",
       version: 1,
@@ -148,8 +152,11 @@ export function AffairsSchedulingPanel({ notify, readOnly }: { notify: Notify; r
     notify(`已自动安排 ${created.length} 门课程，剩余 ${pendingEntries.length - created.length} 门待排`);
   };
 
+  const isActiveSchedule = (schedule: AffairsSchedule) =>
+    schedule.status === "草稿" || schedule.version === (affairs.publishedVersions[schedule.termId] ?? 0);
+
   const removeSchedule = (schedule: AffairsSchedule) => {
-    if (schedule.status === "已发布") return notify("已发布课表不可直接删除，请重新发布新版本");
+    if (schedule.status === "已发布") return notify("已发布课表不可直接删除，请在已发布列表中撤下");
     const nextSchedules = affairs.schedules.filter((item) => item.id !== schedule.id);
     replaceAffairs({
       ...affairs,
@@ -158,7 +165,7 @@ export function AffairsSchedulingPanel({ notify, readOnly }: { notify: Notify; r
         ? {
             ...item,
             entries: item.entries.map((entry) =>
-              entry.id === schedule.planEntryId && !nextSchedules.some((child) => child.planEntryId === entry.id)
+              entry.id === schedule.planEntryId && !nextSchedules.some((child) => child.planEntryId === entry.id && isActiveSchedule(child))
                 ? { ...entry, status: "待排课" }
                 : entry,
             ),
@@ -172,23 +179,64 @@ export function AffairsSchedulingPanel({ notify, readOnly }: { notify: Notify; r
     const drafts = termSchedules.filter((schedule) => schedule.status === "草稿");
     if (drafts.length === 0) return notify("当前学期没有待发布的草稿排课");
     const version = latestVersion + 1;
-    const published = drafts.map((schedule) => ({
-      ...schedule,
-      id: crypto.randomUUID(),
-      status: "已发布" as const,
-      version,
-    }));
+    const draftEntryIds = new Set(drafts.map((schedule) => schedule.planEntryId));
+    const carried = termSchedules
+      .filter((schedule) =>
+        schedule.status === "已发布" &&
+        schedule.version === latestVersion &&
+        !draftEntryIds.has(schedule.planEntryId),
+      )
+      .map((schedule) => ({ ...schedule, id: crypto.randomUUID(), version }));
+    const published = [
+      ...carried,
+      ...drafts.map((schedule) => ({
+        ...schedule,
+        id: crypto.randomUUID(),
+        status: "已发布" as const,
+        version,
+      })),
+    ];
     replaceAffairs({
       ...affairs,
       schedules: [...affairs.schedules, ...published],
       publishedVersions: { ...affairs.publishedVersions, [plan.termId]: version },
     });
-    notify(`课表已发布为 v${version}，共 ${drafts.length} 节；草稿保留，可继续调整后再次发布`);
+    notify(`课表已发布为 v${version}，共 ${published.length} 节（本次新增或调整 ${drafts.length} 节）；草稿保留，可继续调整后再次发布`);
+  };
+
+  const withdrawPublished = (schedule: AffairsSchedule) => {
+    const version = latestVersion + 1;
+    const carried = termSchedules
+      .filter((item) => item.status === "已发布" && item.version === latestVersion && item.id !== schedule.id)
+      .map((item) => ({ ...item, id: crypto.randomUUID(), version }));
+    const nextSchedules = [...affairs.schedules.filter((item) => item.id !== schedule.id), ...carried];
+    replaceAffairs({
+      ...affairs,
+      schedules: nextSchedules,
+      publishedVersions: { ...affairs.publishedVersions, [schedule.termId]: version },
+      teachingPlans: affairs.teachingPlans.map((item) => ({
+        ...item,
+        entries: item.entries.map((entry) => entry.id === schedule.planEntryId
+          ? {
+              ...entry,
+              status: nextSchedules.some((child) =>
+                child.planEntryId === entry.id &&
+                (child.status === "草稿" || child.version === version),
+              ) ? "已排课" : "待排课",
+            }
+          : entry),
+      })),
+    });
+    notify(`已撤下「${schedule.courseName}」并发布为 v${version}，其余已发布课表保持不变`);
   };
 
   const restoreDrafts = () => {
-    const published = termSchedules.filter((schedule) => schedule.status === "已发布" && schedule.version === latestVersion);
-    if (published.length === 0) return notify("当前学期没有可复制的已发布课表");
+    const published = termSchedules.filter((schedule) =>
+      schedule.status === "已发布" &&
+      schedule.version === latestVersion &&
+      planEntryIds.has(schedule.planEntryId),
+    );
+    if (published.length === 0) return notify("当前计划没有可复制的已发布课表");
     const drafts = published.map((schedule) => ({
       ...schedule,
       id: crypto.randomUUID(),
@@ -197,14 +245,14 @@ export function AffairsSchedulingPanel({ notify, readOnly }: { notify: Notify; r
       source: "手动" as const,
     }));
     replaceAffairs({ ...affairs, schedules: [...affairs.schedules, ...drafts] });
-    notify(`已把 v${latestVersion} 课表复制为 ${drafts.length} 条草稿，可调整后重新发布`);
+    notify(`已把本计划 v${latestVersion} 课表复制为 ${drafts.length} 条草稿，可调整后重新发布`);
   };
 
   const publishedSchedules = termSchedules.filter((schedule) => schedule.status === "已发布" && schedule.version === latestVersion);
   const scheduledCount = plan.entries.filter((entry) => entry.status === "已排课").length;
 
   return (
-    <section className="affairs-panel affairs-scheduling">
+    <section className="affairs-panel">
       <PanelHead
         title="排课管理"
         meta={plan ? `${plan.name} · ${nameOf(affairs.terms, plan.termId)} · ${nameOf(state.schoolMajors, plan.majorId)} ${plan.entryYear} 级` : undefined}
@@ -382,7 +430,7 @@ export function AffairsSchedulingPanel({ notify, readOnly }: { notify: Notify; r
             <header><b>已排课程</b><span>{publishedSchedules.length} 节</span></header>
             <div className="ep-tablewrap ep-academy-table affairs-table">
               <table>
-                <thead><tr><th>课程</th><th>班级</th><th>教师</th><th>时间</th><th>场地</th><th>版本</th></tr></thead>
+                <thead><tr><th>课程</th><th>班级</th><th>教师</th><th>时间</th><th>场地</th><th>版本</th>{!readOnly && <th>操作</th>}</tr></thead>
                 <tbody>
                   {publishedSchedules.map((schedule) => (
                     <tr key={schedule.id}>
@@ -392,6 +440,11 @@ export function AffairsSchedulingPanel({ notify, readOnly }: { notify: Notify; r
                       <td>{dayLabel(schedule.dayOfWeek)} {periodNames(schedule.periodIds, slots).join("、")}</td>
                       <td>{nameOf(affairs.venues, schedule.venueId)}</td>
                       <td>v{schedule.version}</td>
+                      {!readOnly && (
+                        <td>
+                          <button onClick={() => withdrawPublished(schedule)}>撤下</button>
+                        </td>
+                      )}
                     </tr>
                   ))}
                 </tbody>

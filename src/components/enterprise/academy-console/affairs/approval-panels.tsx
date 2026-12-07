@@ -3,15 +3,15 @@ import { Check, Plus, Send, Trash2, X } from "lucide-react";
 import { useWorkspace } from "@/components/enterprise/workspace-store";
 import { approvalIdentityLabels, type ApprovalIdentity } from "@/lib/platform-admin";
 import {
-  approvalTone,
   identityLabel,
+  nameOf,
   reviewApproval,
+  statusTone,
   type AffairsBatch,
   type AffairsWorkflow,
 } from "@/lib/affairs";
 import { EmptyLine, Field, PanelHead, Segmented, StatRow, type Notify } from "./shared";
 
-const nameOf = (list: { id: string; name: string }[], id: string) => list.find((item) => item.id === id)?.name ?? id;
 
 export function AffairsBatchesPanel({ notify, readOnly }: { notify: Notify; readOnly: boolean }) {
   const { state, replaceAffairs } = useWorkspace();
@@ -327,7 +327,7 @@ export function AffairsApprovalsPanel({ notify, readOnly }: { notify: Notify; re
             <thead><tr><th>审核对象</th><th>提交人</th><th>提交时间</th><th>当前节点</th><th>状态</th></tr></thead>
             <tbody>
               {rows.map((approval) => {
-                const step = approval.steps[approval.status === "审批中" ? approval.currentStep : approval.steps.length - 1];
+                const step = approval.steps[approval.currentStep] ?? approval.steps[approval.steps.length - 1];
                 return (
                   <tr key={approval.id} className={selected?.id === approval.id ? "is-selected" : ""} onClick={() => setSelectedId(approval.id)}>
                     <td>
@@ -337,7 +337,7 @@ export function AffairsApprovalsPanel({ notify, readOnly }: { notify: Notify; re
                     <td>{approval.submittedBy}</td>
                     <td><small>{approval.submittedAt}</small></td>
                     <td>{step?.name ?? "-"}</td>
-                    <td><span className={`ep-tag is-${approvalTone(approval.status)}`}>{approval.status}</span></td>
+                    <td><span className={`ep-tag is-${statusTone(approval.status)}`}>{approval.status}</span></td>
                   </tr>
                 );
               })}
@@ -352,7 +352,7 @@ export function AffairsApprovalsPanel({ notify, readOnly }: { notify: Notify; re
                 <h3>{selected.targetName}</h3>
                 <small>{selected.code}</small>
               </div>
-              <span className={`ep-tag is-${approvalTone(selected.status)}`}>{selected.status}</span>
+              <span className={`ep-tag is-${statusTone(selected.status)}`}>{selected.status}</span>
             </header>
             <div className="affairs-approval-steps">
               {selected.steps.map((step, index) => (

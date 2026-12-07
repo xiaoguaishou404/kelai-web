@@ -3,6 +3,7 @@ import {
   WORKSPACE_STORAGE_KEY,
   LEGACY_WORKSPACE_STORAGE_KEY,
   seedWorkspace,
+  WORKSPACE_SCHEMA_VERSION,
   type Application,
   type ApplicationStatus,
   type CatalogEntityMap,
@@ -103,11 +104,11 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       if (saved) {
         const parsed = stripTrainingData(JSON.parse(saved) as LegacyWorkspaceData);
         const savedVersion = Number((parsed as { schemaVersion?: number }).schemaVersion);
-        if (savedVersion >= 16) {
+        if (savedVersion >= 5 && savedVersion <= WORKSPACE_SCHEMA_VERSION) {
           const base = seedWorkspace();
           const mergingExpandedCatalog = savedVersion < 9;
           const mergingSeedResources = savedVersion < 14;
-          const mergingAffairsClasses = savedVersion < 17;
+          const mergingAffairsClasses = savedVersion < WORKSPACE_SCHEMA_VERSION;
           const savedResourceIds = new Set((parsed.resources ?? []).map((item) => item.id));
           const savedPostingIds = new Set((parsed.jobPostings ?? []).map((item) => item.id));
           const savedProjectIds = new Set((parsed.projects ?? []).map((item) => item.id));
@@ -120,7 +121,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
             state: {
               ...base,
               ...parsed,
-              schemaVersion: 17,
+              schemaVersion: WORKSPACE_SCHEMA_VERSION,
               resources: mergingExpandedCatalog || mergingSeedResources
                 ? [
                     ...base.resources.filter((item) => !savedResourceIds.has(item.id)),

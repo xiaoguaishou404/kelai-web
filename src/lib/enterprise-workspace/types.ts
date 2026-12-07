@@ -635,7 +635,6 @@ export interface ClassGroup {
   majorId: string;
   schoolId: string;
   teacherId: string;
-  studentIds: string[];
   entryYear?: number;
   status: "在读" | "已毕业";
 }
@@ -693,8 +692,10 @@ export type CatalogEntityMap = {
   lessonResults: LessonResult;
 };
 
+export const WORKSPACE_SCHEMA_VERSION = 17;
+
 export interface EnterpriseWorkspaceState {
-  schemaVersion: 17;
+  schemaVersion: typeof WORKSPACE_SCHEMA_VERSION;
   role: Role | null;
   activeSchoolId: string;
   activeStudentId: string;

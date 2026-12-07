@@ -1,15 +1,20 @@
 import { Link } from "@/components/router/link";
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import {
+  effectiveRightsStatus,
   jobLearningReadiness,
   resourceRightsReady,
   rightsSummary,
+  type ResourceType,
 } from "@/lib/enterprise-workspace";
 import { jobStatusOptions, projectStatusOptions } from "@/components/enterprise/workspace-store";
 import { useWorkspacePage } from "@/components/enterprise/workspace/page-runtime";
 import { useConsoleAccess } from "@/components/enterprise/console-access";
-import { Btn, Card, Empty, History, Metric, Tag, applicationTone } from "@/components/enterprise/workspace/ui";
+import { Btn, Card, Empty, History, Tag, applicationTone } from "@/components/enterprise/workspace/ui";
+import { DashPanel, StatTile, WorkspaceHead } from "@/components/enterprise/workspace/dashboard";
+
+const resourceTypes: ResourceType[] = ["岗位", "场景", "课程", "教材", "测评", "评价标准"];
 
 export function ManageHome() {
   const { state } = useWorkspacePage();
@@ -18,38 +23,221 @@ export function ManageHome() {
   const rightsAttention = rights.pending + rights.reviewing + rights.rejected + rights.expired;
   const projectApplications = state.applications.filter((item) => item.kind === "project").length;
   const jobApplications = state.applications.filter((item) => item.kind === "job").length;
+  const activeSchools = state.schools.filter((item) => item.status === "服务中").length;
+  const pendingSchools = state.schools.filter((item) => item.status !== "服务中");
+  const totalResources = state.resources.length;
+  const typeCounts = resourceTypes.map((type) => ({
+    type,
+    count: state.resources.filter((item) => item.type === type).length,
+  }));
+  const compositionTotal = typeCounts.reduce((sum, item) => sum + item.count, 0) || 1;
+  const rightsTotal = rights.confirmed + rights.reviewing + rights.pending + rights.rejected + rights.expired || 1;
+  const rightsWatch = state.resources
+    .filter((item) => effectiveRightsStatus(item.rights) !== "已确权")
+    .slice(0, 4);
+  const todos = [
+    {
+      key: "review",
+      label: "资源审核",
+      count: pendingResources,
+      note: "岗位、场景与课程等待审核",
+      href: "/platform/admin/career/approvals",
+    },
+    {
+      key: "rights",
+      label: "权属处理",
+      count: rightsAttention,
+      note: "待确权、审核中或已过期",
+      href: "/platform/admin/resource/knowledge",
+    },
+    {
+      key: "project",
+      label: "项目验收",
+      count: projectApplications,
+      note: "产业项目申请与交付",
+      href: "/platform/admin/alliance/projects",
+    },
+    {
+      key: "job",
+      label: "人才投递",
+      count: jobApplications,
+      note: "招聘岗位的学生投递",
+      href: "/platform/admin/alliance/employment-job",
+    },
+  ];
   return (
-    <>
-      <div className="ep-stats is-three">
-        <Metric label="合作院校" value={state.schools.filter((item) => item.status === "服务中").length} />
-        <Metric label="待处理资源" value={pendingResources + rightsAttention} />
-        <Metric label="待处理申请" value={projectApplications + jobApplications} />
+    <div className="ep-dash">
+      <WorkspaceHead
+        eyebrow="企业服务工作台"
+        title="企业看板"
+        meta={`中建科工 · 2026 学年 · 服务 ${activeSchools} 所院校`}
+        actions={
+          <>
+            <Link className="ep-button secondary" href="/platform/admin/system/tenant">合作院校 <ArrowRight size={15} /></Link>
+            <Link className="ep-button" href="/platform/admin/career/positions">进入业务后台</Link>
+          </>
+        }
+      />
+
+      <div className="ep-kpi-row">
+        <StatTile
+          label="合作院校"
+          value={activeSchools}
+          hint={`${pendingSchools.length} 所洽谈中 · 共 ${state.schools.length} 所`}
+          href="/platform/admin/system/tenant"
+        />
+        <StatTile
+          label="在库资源"
+          value={totalResources}
+          hint={`${resourceTypes.length} 类 · ${rights.confirmed} 项已确权`}
+          href="/platform/admin/resource/knowledge"
+        />
+        <StatTile
+          label="待办事项"
+          value={pendingResources + rightsAttention}
+          hint={`审核 ${pendingResources} · 权属 ${rightsAttention}`}
+          tone={pendingResources + rightsAttention > 0 ? "warn" : ""}
+          href="/platform/admin/career/approvals"
+        />
+        <StatTile
+          label="人才交付"
+          value={projectApplications + jobApplications}
+          hint={`项目 ${projectApplications} · 岗位 ${jobApplications}`}
+          tone="accent"
+          href="/platform/admin/alliance/employment-job"
+        />
       </div>
-      <div className="ep-split">
-        <Card>
-          <h2>业务待办</h2>
-          <Link className="ep-row" href="/platform/admin/career/positions"><div className="ep-grow"><b>资源审核</b><p>{pendingResources} 项等待审核</p></div><ArrowUpRight /></Link>
-          <Link className="ep-row" href="/platform/admin/alliance/projects"><div className="ep-grow"><b>项目验收</b><p>{projectApplications} 条项目申请记录</p></div><ArrowUpRight /></Link>
-          <Link className="ep-row" href="/platform/admin/alliance/employment-job"><div className="ep-grow"><b>人才投递</b><p>{jobApplications} 条岗位投递记录</p></div><ArrowUpRight /></Link>
-        </Card>
-        <Card>
-          <h2>最近操作</h2>
-          {state.auditEvents.length === 0 ? <Empty>完成资源、教学或申请操作后会显示审计记录。</Empty> : state.auditEvents.slice(0, 8).map((event) => <div className="ep-row" key={event.id}><div className="ep-grow"><b>{event.action}</b><p>{event.actor} · {event.target}</p></div><small>{event.at.slice(5)}</small></div>)}
-        </Card>
+
+      <div className="ep-dash-grid">
+        <DashPanel
+          className="ep-col-5"
+          title="业务待办"
+          meta="按处理优先级排列"
+          flush
+        >
+          <div className="ep-todo-list">
+            {todos.map((item) => (
+              <Link className={"ep-todo" + (item.count > 0 ? " is-active" : "")} href={item.href} key={item.key}>
+                <span className="ep-todo-count">{item.count}</span>
+                <span className="ep-todo-copy">
+                  <b>{item.label}</b>
+                  <small>{item.note}</small>
+                </span>
+                <ChevronRight size={15} />
+              </Link>
+            ))}
+          </div>
+        </DashPanel>
+
+        <DashPanel
+          className="ep-col-7"
+          title="资源构成"
+          meta={`${totalResources} 项在库资源`}
+          action={<Link className="ep-panel-link" href="/platform/admin/resource/knowledge">资源库 <ArrowRight size={14} /></Link>}
+        >
+          <div className="ep-composition" aria-hidden="true">
+            {typeCounts.map((item, index) => (
+              <span
+                className={`ep-composition-seg seg-${index + 1}`}
+                key={item.type}
+                style={{ width: `${(item.count / compositionTotal) * 100}%` }}
+                title={`${item.type} ${item.count}`}
+              />
+            ))}
+          </div>
+          <div className="ep-composition-legend">
+            {typeCounts.map((item, index) => (
+              <div className="ep-composition-item" key={item.type}>
+                <i className={`seg-${index + 1}`} />
+                <span>{item.type}</span>
+                <b>{item.count}</b>
+                <small>{Math.round((item.count / compositionTotal) * 100)}%</small>
+              </div>
+            ))}
+          </div>
+          <div className="ep-resource-status">
+            {(["已发布", "待审核", "草稿", "已下线", "已驳回"] as const).map((status) => (
+              <div className={`ep-resource-status-item is-${status === "已发布" ? "ok" : status === "待审核" ? "warn" : "muted"}`} key={status}>
+                <span>{status}</span>
+                <b>{state.resources.filter((item) => item.status === status).length}</b>
+              </div>
+            ))}
+          </div>
+        </DashPanel>
+
+        <DashPanel
+          className="ep-col-7"
+          title="合作院校"
+          meta={`${activeSchools} 所服务中 · ${pendingSchools.length} 所推进中`}
+          action={<Link className="ep-panel-link" href="/platform/admin/system/tenant">全部院校 <ArrowRight size={14} /></Link>}
+          flush
+        >
+          <div className="ep-density-table">
+            <div className="ep-density-row is-head">
+              <span>院校</span><span>合作方案</span><span>联系人</span><span>状态</span>
+            </div>
+            {state.schools.map((school) => (
+              <div className="ep-density-row" key={school.id}>
+                <span className="ep-density-main">
+                  <b>{school.name}</b>
+                  <small>{school.college}</small>
+                </span>
+                <span>{school.plan}</span>
+                <span>{school.contact}</span>
+                <Tag tone={school.status === "服务中" ? "success" : "warning"}>{school.status}</Tag>
+              </div>
+            ))}
+          </div>
+        </DashPanel>
+
+        <DashPanel
+          className="ep-col-5"
+          title="权属与合规"
+          meta={`${rights.confirmed}/${rightsTotal} 项已确权`}
+        >
+          <div className="ep-rights-meter" aria-hidden="true">
+            <span className="is-confirmed" style={{ width: `${(rights.confirmed / rightsTotal) * 100}%` }} />
+            <span className="is-reviewing" style={{ width: `${((rights.reviewing + rights.pending) / rightsTotal) * 100}%` }} />
+            <span className="is-risk" style={{ width: `${((rights.rejected + rights.expired) / rightsTotal) * 100}%` }} />
+          </div>
+          <div className="ep-rights-legend">
+            <div><i className="is-confirmed" /><span>已确权</span><b>{rights.confirmed}</b></div>
+            <div><i className="is-reviewing" /><span>审核中 / 待确权</span><b>{rights.reviewing + rights.pending}</b></div>
+            <div><i className="is-risk" /><span>驳回 / 过期</span><b>{rights.rejected + rights.expired}</b></div>
+          </div>
+          {rightsWatch.length > 0 && (
+            <div className="ep-watch-list">
+              {rightsWatch.map((resource) => {
+                const status = effectiveRightsStatus(resource.rights);
+                return (
+                  <Link className="ep-watch-item" href={`/platform/resource/${resource.id}`} key={resource.id}>
+                    <span className="ep-grow">
+                      <b>{resource.name}</b>
+                      <small>{resource.type} · {resource.rights.ownership}</small>
+                    </span>
+                    <Tag tone={status === "已驳回" || status === "已过期" ? "danger" : "warning"}>{status}</Tag>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </DashPanel>
+
+        {state.auditEvents.length > 0 && (
+          <DashPanel className="ep-col-12" title="最近操作" meta={`${state.auditEvents.length} 条审计记录`} flush>
+            <div className="ep-activity-list">
+              {state.auditEvents.slice(0, 6).map((event) => (
+                <div className="ep-activity" key={event.id}>
+                  <i />
+                  <div className="ep-grow"><b>{event.action}</b><small>{event.actor} · {event.target}</small></div>
+                  <time>{event.at.slice(5)}</time>
+                </div>
+              ))}
+            </div>
+          </DashPanel>
+        )}
       </div>
-      <Card>
-        <h2>资源概况</h2>
-        <div className="ep-stats">
-          {(["岗位", "场景", "课程", "教材", "测评", "评价标准"] as const).map((type) => <Metric key={type} label={type} value={state.resources.filter((item) => item.type === type).length} />)}
-        </div>
-        <div className="ep-rights-stats">
-          <div><b>{rights.confirmed}</b><span>已确权</span></div>
-          <div><b>{rights.reviewing}</b><span>审核中</span></div>
-          <div><b>{rights.pending}</b><span>待确权</span></div>
-          <div><b>{rights.rejected + rights.expired}</b><span>驳回 / 过期</span></div>
-        </div>
-      </Card>
-    </>
+    </div>
   );
 }
 

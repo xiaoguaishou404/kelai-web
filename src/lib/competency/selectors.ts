@@ -36,6 +36,8 @@ interface CompetencyIndex {
   skillById: Map<string, SkillPoint>;
   unitsByDomain: Map<string, CompetencyUnit[]>;
   pointsByUnit: Map<string, CompetencyPoint[]>;
+  processesByTask: Map<string, WorkProcess[]>;
+  skillsByProcess: Map<string, SkillPoint[]>;
   skillsByPoint: Map<string, string[]>;
   knowledgeBySkill: Map<string, KnowledgeLink[]>;
 }
@@ -56,14 +58,21 @@ export function indexModel(model: CompetencyModel): CompetencyIndex {
     skillById: new Map(model.skills.map((item) => [item.id, item])),
     unitsByDomain: new Map(),
     pointsByUnit: new Map(),
+    processesByTask: new Map(),
+    skillsByProcess: new Map(),
     skillsByPoint: new Map(),
     knowledgeBySkill: new Map(),
   };
 
   model.units.forEach((item) => pushToMap(index.unitsByDomain, item.domainId, item));
   model.points.forEach((item) => pushToMap(index.pointsByUnit, item.unitId, item));
+  model.processes.forEach((item) => pushToMap(index.processesByTask, item.taskId, item));
   model.skills.forEach((item) => {
+    pushToMap(index.skillsByProcess, item.processId, item);
     item.abilityPointIds.forEach((pointId) => pushToMap(index.skillsByPoint, pointId, item.id));
+  });
+  model.processes.forEach((item) => {
+    index.skillsByProcess.set(item.id, index.skillsByProcess.get(item.id) ?? []);
   });
   model.knowledgeLinks.forEach((item) => pushToMap(index.knowledgeBySkill, item.skillId, item));
   return index;

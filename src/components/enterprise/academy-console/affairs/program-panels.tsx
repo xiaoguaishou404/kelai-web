@@ -3,6 +3,7 @@ import { ArrowLeft, Copy, Pencil, Plus, Send, Trash2 } from "lucide-react";
 import { useWorkspace } from "@/components/enterprise/workspace-store";
 import { publishedCourses, publishedJobs, publishedScenes } from "@/lib/enterprise-workspace";
 import {
+  nameOf,
   nextSequenceCode,
   programCredits,
   programHours,
@@ -16,7 +17,6 @@ import { EmptyLine, Field, PanelHead, SearchBox, Segmented, StatRow, StatusTag, 
 
 const itemTypes: ProgramItemType[] = ["课程", "场景", "实践"];
 
-const nameOf = (list: { id: string; name: string }[], id: string) => list.find((item) => item.id === id)?.name ?? id;
 
 const statusOptions = ["全部", "草稿", "审批中", "已通过", "已驳回", "已发布", "已归档"] as const;
 
@@ -110,11 +110,16 @@ export function AffairsProgramsPanel({ notify, readOnly }: { notify: Notify; rea
   const remove = (program: AffairsProgram) => {
     if (affairs.teachingPlans.some((plan) => plan.programId === program.id)) return notify("已有教学计划引用该方案，无法删除");
     if (program.status === "已发布") return notify("已发布方案请先取消发布");
-    replaceAffairs({ ...affairs, programs: affairs.programs.filter((item) => item.id !== program.id) });
+    replaceAffairs({
+      ...affairs,
+      programs: affairs.programs.filter((item) => item.id !== program.id),
+      approvals: affairs.approvals.filter((item) => !(item.targetType === "program" && item.targetId === program.id)),
+    });
     notify("方案已删除");
   };
 
   const submit = (program: AffairsProgram) => {
+    if (program.items.length === 0) return notify("方案还没有课程、场景或实践模块，无法提交审批");
     const result = submitTarget({
       state: affairs,
       targetType: "program",
@@ -373,7 +378,7 @@ function ProgramEditor({ program, notify, onDone, viewOnly = false }: { program:
           ]} />
         </div>
       ) : (
-        <div className="affairs-program-items">
+        <div>
           <div className="affairs-subhead">
             <h4>课程、场景与实践设置</h4>
             <span className="affairs-count">共 {draft.items.length} 项 · {totalCredits} 学分 · {totalHours} 学时</span>

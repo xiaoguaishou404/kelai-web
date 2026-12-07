@@ -1,23 +1,17 @@
+import { approvalIdentityLabels } from "@/lib/platform-admin";
 import type { ApprovalIdentity } from "@/lib/platform-admin/types";
 import type { AffairsApproval, AffairsState, AffairsWorkflow, ApprovalTargetType } from "./types";
 
-const label: Record<ApprovalIdentity, string> = {
-  departmentLead: "院系负责人",
-  majorLead: "专业负责人",
-  academicAffairs: "教务管理员",
-  resourceManager: "资源管理员",
-  expert: "行业专家",
-  finance: "财务审核",
-};
-
-export const identityLabel = (identity: ApprovalIdentity) => label[identity];
+export const identityLabel = (identity: ApprovalIdentity) => approvalIdentityLabels[identity];
 
 /** 审批流程按专业匹配；批次只是分组，不再作为提交前置。 */
 function applicableWorkflows(state: AffairsState, majorId: string): AffairsWorkflow[] {
-  return state.workflows.filter((workflow) =>
-    workflow.status === "启用" &&
-    (workflow.majorIds.length === 0 || workflow.majorIds.includes(majorId)),
-  );
+  return state.workflows
+    .filter((workflow) =>
+      workflow.status === "启用" &&
+      (workflow.majorIds.length === 0 || workflow.majorIds.includes(majorId)),
+    )
+    .sort((a, b) => Number(b.majorIds.includes(majorId)) - Number(a.majorIds.includes(majorId)));
 }
 
 export function submitTarget(input: {
@@ -154,10 +148,4 @@ export function reviewApproval(input: {
         ? "审批已通过"
         : `已通过，流转至${nextStep ? identityLabel(nextStep.identity) : "下一节点"}`,
   };
-}
-
-export function approvalTone(status: string) {
-  if (status === "已通过") return "success";
-  if (status === "已驳回") return "danger";
-  return "warning";
 }

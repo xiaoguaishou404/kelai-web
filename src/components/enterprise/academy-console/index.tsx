@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "@/components/router/link";
 import {
   Archive,
   ArrowDown,
@@ -7,8 +8,9 @@ import {
   ChevronRight,
   Download,
   Eye,
+  Info,
   Plus,
-  Settings2,
+  Search,
   ShieldCheck,
   Trash2,
   X,
@@ -78,6 +80,7 @@ export function AcademyConsole({
     saveLearningPath,
   } = useWorkspace();
   const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("全部");
   const [editing, setEditing] = useState<PlatformRecord | null>(null);
   const [creating, setCreating] = useState(false);
   const [approvalView, setApprovalView] = useState<"pending" | "done">("pending");
@@ -110,13 +113,27 @@ export function AcademyConsole({
           platform.id === "ability" && ["question-banks", "exams"].includes(pageId) ? ["测评"] :
             [];
   const linkedResources = state.resources.filter((item) => linkedTypes.includes(item.type));
-  const records = state.platformAdmin.records.filter(
+  const customPanel = Boolean(
+    competencyPanel || affairsPanel || certificatePanel || servicePanel || assessmentPanel ||
+    coursePanel || scenePanel || careerPanel || catalogPanel,
+  );
+  const pageRecords = state.platformAdmin.records.filter(
+    (item) => item.platformId === platform.id && item.pageId === pageId,
+  );
+  const statusTabs = Array.from(new Set(pageRecords.map((item) => item.status)));
+  const records = pageRecords.filter(
     (item) =>
-      item.platformId === platform.id &&
-      item.pageId === pageId &&
+      (statusFilter === "全部" || item.status === statusFilter) &&
       `${item.name}${item.code}${item.owner}${item.status}`.toLowerCase().includes(query.toLowerCase()),
   );
   const identity = state.platformAdmin.reviewerIdentity;
+  const pageKey = `${platform.id}/${pageId}`;
+  const [activePageKey, setActivePageKey] = useState(pageKey);
+  if (activePageKey !== pageKey) {
+    setActivePageKey(pageKey);
+    setQuery("");
+    setStatusFilter("全部");
+  }
   const platformApprovals = useMemo(
     () => state.platformAdmin.approvals.filter((item) => item.platformId === platform.id),
     [state.platformAdmin.approvals, platform.id],
@@ -306,41 +323,78 @@ export function AcademyConsole({
   return (
     <ConsoleAccessProvider value={{ readOnly, owner, pageTitle: currentPage.label }}>
     <div className="ep-academy">
-      <div className="ep-console-toolbar">
-        <span>{platform.label}</span>
-        <div className="ep-actions">
-          {pageId === "approvals" && (
-            <label className="ep-reviewer-switch">
-              <ShieldCheck size={16} />
-              <span>审批身份</span>
-              <select
-                value={identity}
-                onChange={(event) => {
-                  setApprovalIdentity(event.target.value as ApprovalIdentity);
-                  notify(`已切换为${approvalIdentityLabels[event.target.value as ApprovalIdentity]}`);
-                }}
-              >
-                {(Object.entries(approvalIdentityLabels) as [ApprovalIdentity, string][]).map(([key, value]) => (
-                  <option value={key} key={key}>{value}</option>
-                ))}
-              </select>
-            </label>
-          )}
-          {platform.id !== "affairs" && currentPage.capabilities.includes("export") && (
-            <button className="ep-button secondary" onClick={() => downloadCsv(currentPage.label, records)}>
-              <Download size={15} />{pageId === "portraits" ? "导出 CSV" : "导出"}
-            </button>
-          )}
-          {!readOnly && !competencyPanel && !affairsPanel && !certificatePanel && !servicePanel && !assessmentPanel && !coursePanel && !scenePanel && !careerPanel && !catalogPanel && currentPage.capabilities.includes("create") && pageId !== "learn-roads" && (
-            <button className="ep-button" onClick={createConfiguredItem}>
-              <Plus size={15} />新建{currentPage.entity}
-            </button>
-          )}
+      <header className="ep-console-head">
+        <nav className="ep-console-crumbs" aria-label="当前位置">
+          <span>业务平台</span>
+          <ChevronRight size={12} />
+          <span>{platform.label}</span>
+          <ChevronRight size={12} />
+          <span>{definition.group?.label ?? currentPage.label}</span>
+        </nav>
+        <div className="ep-console-title-row">
+          <div>
+            <h1>{currentPage.label}</h1>
+            <p>{currentPage.description}</p>
+          </div>
+          <div className="ep-console-head-actions">
+            {pageId === "approvals" && (
+              <label className="ep-reviewer-switch">
+                <ShieldCheck size={16} />
+                <span>审批身份</span>
+                <select
+                  value={identity}
+                  onChange={(event) => {
+                    setApprovalIdentity(event.target.value as ApprovalIdentity);
+                    notify(`已切换为${approvalIdentityLabels[event.target.value as ApprovalIdentity]}`);
+                  }}
+                >
+                  {(Object.entries(approvalIdentityLabels) as [ApprovalIdentity, string][]).map(([key, value]) => (
+                    <option value={key} key={key}>{value}</option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {platform.id !== "affairs" && currentPage.capabilities.includes("export") && (
+              <button className="ep-button secondary" onClick={() => downloadCsv(currentPage.label, records)}>
+                <Download size={15} />{pageId === "portraits" ? "导出 CSV" : "导出"}
+              </button>
+            )}
+            {!readOnly && !customPanel && currentPage.capabilities.includes("create") && pageId !== "learn-roads" && (
+              <button className="ep-button" onClick={createConfiguredItem}>
+                <Plus size={15} />新建{currentPage.entity}
+              </button>
+            )}
+          </div>
         </div>
-      </div>
+      </header>
 
       {readOnly && (
-        <p className="ep-status warn">当前身份只读：该模块由{ownerLabel(moduleOwner(platform.id, pageId))}维护。</p>
+        <p className="ep-console-notice">当前身份只读：该模块由{ownerLabel(moduleOwner(platform.id, pageId))}维护。</p>
+      )}
+
+      {!customPanel && statusTabs.length > 0 && (
+        <div className="ep-console-statusbar">
+          <div className="ep-status-tabs" aria-label="按状态筛选">
+            <button
+              className={statusFilter === "全部" ? "active" : ""}
+              onClick={() => setStatusFilter("全部")}
+              aria-pressed={statusFilter === "全部"}
+            >
+              全部<b>{pageRecords.length}</b>
+            </button>
+            {statusTabs.map((status) => (
+              <button
+                className={statusFilter === status ? "active" : ""}
+                onClick={() => setStatusFilter(status)}
+                aria-pressed={statusFilter === status}
+                key={status}
+              >
+                {status}<b>{pageRecords.filter((item) => item.status === status).length}</b>
+              </button>
+            ))}
+          </div>
+          <span className="ep-console-count">{records.length} / {pageRecords.length} 条</span>
+        </div>
       )}
 
       <div className="ep-academy-main">
@@ -584,25 +638,10 @@ export function AcademyConsole({
             </section>
           ) : (
             <>
-              <div className="ep-status warn">演示占位：该页面仍为通用业务记录，功能待接入真实数据。</div>
-              {linkedResources.length > 0 && (
-                <section className="ep-linked-resources">
-                  <div className="ep-section-title"><div><h3>已在公开资源馆使用的{linkedTypes.join("、")}资源</h3><p>进入资源详情可继续维护内容、权属和审核状态。</p></div></div>
-                  <div className="ep-grid">
-                    {linkedResources.map((resource) => (
-                      <article key={resource.id}>
-                        <span className={`ep-tag is-${toneFor(resource.status)}`}>{resource.status}</span>
-                        <h3>{resource.name}</h3>
-                        <p>{resource.description}</p>
-                        <div><small>{resource.version} · {resource.rights.ownership}</small><a href={`/platform/resource/${resource.id}`}>维护资源<ChevronRight size={13} /></a></div>
-                      </article>
-                    ))}
-                  </div>
-                </section>
-              )}
+              <p className="ep-console-note"><Info size={14} />演示占位：该页面仍为通用业务记录，功能待接入真实数据。</p>
               <div className="ep-admin-toolbar">
                 <label className="ep-search">
-                  <Settings2 size={15} />
+                  <Search size={15} />
                   <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={`搜索${currentPage.entity}名称、编码或负责人`} />
                 </label>
                 <span>{records.length} 条记录</span>
@@ -637,6 +676,24 @@ export function AcademyConsole({
                 </table>
                 {records.length === 0 && <div className="ep-empty">当前页面还没有业务记录。</div>}
               </div>
+              {linkedResources.length > 0 && (
+                <section className="ep-linked-resources">
+                  <div className="ep-linked-head">
+                    <h3>已在公开资源馆使用的{linkedTypes.join("、")}资源</h3>
+                    <span>{linkedResources.length} 项 · 进入资源详情可继续维护内容、权属与审核状态</span>
+                  </div>
+                  <div className="ep-linked-list">
+                    {linkedResources.map((resource) => (
+                      <Link className="ep-linked-item" href={`/platform/resource/${resource.id}`} key={resource.id}>
+                        <span className={`ep-tag is-${toneFor(resource.status)}`}>{resource.status}</span>
+                        <b>{resource.name}</b>
+                        <small>{resource.version} · {resource.rights.ownership}</small>
+                        <ChevronRight size={14} />
+                      </Link>
+                    ))}
+                  </div>
+                </section>
+              )}
             </>
           )}
       </div>

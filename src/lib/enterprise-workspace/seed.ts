@@ -33,7 +33,7 @@ import {
   TeacherRecord,
   TeachingMaterial,
 } from "./types";
-import { dimensions } from "./types";
+import { dimensions, WORKSPACE_SCHEMA_VERSION } from "./types";
 
 const createdAt = "2026-11-10 09:00";
 
@@ -462,7 +462,6 @@ function buildClassGroups(): ClassGroup[] {
       majorId: "major-network-engineering",
       schoolId: "school-1",
       teacherId: "teacher-zhou",
-      studentIds: ["student-lin", ...classmates.map((item) => item.id)],
       entryYear: 2024,
       status: "在读",
     },
@@ -473,7 +472,6 @@ function buildClassGroups(): ClassGroup[] {
       majorId: "major-network-engineering",
       schoolId: "school-1",
       teacherId: "teacher-wang",
-      studentIds: [],
       entryYear: 2024,
       status: "在读",
     },
@@ -484,7 +482,6 @@ function buildClassGroups(): ClassGroup[] {
       majorId: "major-cyber-security",
       schoolId: "school-1",
       teacherId: "teacher-wang",
-      studentIds: [],
       entryYear: 2024,
       status: "在读",
     },
@@ -495,7 +492,6 @@ function buildClassGroups(): ClassGroup[] {
       majorId: "major-computer",
       schoolId: "school-1",
       teacherId: "teacher-li",
-      studentIds: [],
       entryYear: 2024,
       status: "在读",
     },
@@ -623,7 +619,7 @@ function seedTaskSubmissions(): TaskSubmission[] {
 export function seedWorkspace(): EnterpriseWorkspaceState {
   const resources = initialResources();
   return {
-    schemaVersion: 17,
+    schemaVersion: WORKSPACE_SCHEMA_VERSION,
     role: null,
     activeSchoolId: "school-1",
     activeStudentId: "student-lin",
